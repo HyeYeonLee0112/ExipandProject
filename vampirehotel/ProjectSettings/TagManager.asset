@@ -3,7 +3,8 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 2
-  tags: []
+  tags:
+  - Room
   layers:
   - Default
   - TransparentFX
@@ -41,17 +42,17 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
-  - name: New Layer 1
-    uniqueID: 4085665771
-    locked: 0
-  - name: New Layer 2
-    uniqueID: 3018215931
-    locked: 0
-  - name: New Layer 3
+  - name: Ground
     uniqueID: 66276459
     locked: 0
-  - name: New Layer 4
+  - name: Hotel
     uniqueID: 2724288319
+    locked: 0
+  - name: Room
+    uniqueID: 4085665771
+    locked: 0
+  - name: Charactors
+    uniqueID: 3018215931
     locked: 0
   - name: New Layer 5
     uniqueID: 567194387

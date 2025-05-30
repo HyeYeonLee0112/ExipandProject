@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Managers : MonoBehaviour
@@ -68,7 +69,10 @@ public class Managers : MonoBehaviour
     void Start()
     {
         savePath = Application.persistentDataPath + "/SaveData.json";
-        Init();
+        Game.Init();
+        //Time.InitTime();
+
+
     }
 
 
@@ -100,10 +104,16 @@ public class Managers : MonoBehaviour
             DontDestroyOnLoad(go); //삭제 방지
             _instance = go.GetComponent<Managers>();
 
-            init += () => { GameObject.Find("@Scene").AddComponent<GameScene>(); };
+            //init += () => { GameObject.Find("@Scene").AddComponent<GameScene>(); };
         }
 
-        //Time.InitTime();
+
+        GameObject go2 = GameObject.Find("@GameObject");
+        go2.GetOrAddComponent<GameObjectController>();
+
+
+
+
     }
 
     private IEnumerator PreloadData()

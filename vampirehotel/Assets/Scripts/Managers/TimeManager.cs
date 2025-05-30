@@ -38,7 +38,6 @@ public class TimeManager
     {
         //인게임 시간 흐름 제어
         delta += Time.deltaTime;
-        Debug.Log($"{delta}초 경과");
 
     }
 
