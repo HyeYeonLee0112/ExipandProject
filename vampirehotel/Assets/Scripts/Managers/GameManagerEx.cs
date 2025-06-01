@@ -143,9 +143,9 @@ public class GameManagerEx
         _delta += Time.deltaTime * gameSpeed;
 
         int totalMinutes = (int)_delta;
-        int currentDay = totalMinutes / (60 * 24);
+        int currentDay = totalMinutes / (60 * 24);//며칠지났는지 계산
 
-        if (currentDay > 0)
+        if (currentDay > 0)//하루 이상 지났는가
         {
             _delta -= currentDay * 60 * 24;
             AdvanceDays(currentDay);
@@ -230,7 +230,7 @@ public class GameManagerEx
         year = startData.year;
         month = startData.month;
         day = 1;
-        _delta = 8 * 60f;
+        _delta = 8 * 60f;//시작시간 8시로 설정
         timeState = TimeState.morning;
 
     }
