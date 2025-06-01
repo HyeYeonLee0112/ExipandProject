@@ -19,7 +19,14 @@ public enum Indentity
     human,
     vampire,
 }
-
+public enum TimeState
+{
+    //시간대
+    morning,
+    day,
+    evening,
+    night
+}
 
 
 public class Customer {
@@ -69,7 +76,7 @@ public class GameData{
 
     #endregion
 
-    public int hour;
+    //public int hour;
     public int year;
     public int month;
     public int day;
@@ -93,7 +100,11 @@ public class GameManagerEx
     #endregion
 
     #region 2. 시간
+    private float _delta = 0f;
+    public int gameSpeed = 600;//임시
+    public TimeState timeState { get; private set; }
 
+    int[] MonthDays = { 0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
     public int day
     {
         get { return SaveData.day; }
@@ -111,16 +122,66 @@ public class GameManagerEx
         set { SaveData.year = value; }
     }
 
-    public int hour
+    public int hour//시 계산
     {
-        get { return (int)Managers.Time.delta/60; }
-        set { SaveData.hour = value; }
+        get { return (int)(_delta/60)%24; }
+        set { }
+            //int totalMinutes = value * 60 + minute;
+            //_delta = totalMinutes;
+            //SaveData.hour = value; 없애는게 낫대서 주석처리해봄
     }
-    public int _minute;
-    public int minute
+    public int minute//분 계산
     {
-        get { return (int)Managers.Time.delta % 60; }
-        set { _minute = value; }
+        get { return (int)_delta % 60; }
+        set { }
+            //int totalMinutes = hour * 60 + value;
+            //_delta = totalMinutes; }
+    }
+
+    public void UpdateTime()//시간갱신
+    {
+        _delta += Time.deltaTime * gameSpeed;
+
+        int totalMinutes = (int)_delta;
+        int currentDay = totalMinutes / (60 * 24);
+
+        if (currentDay > 0)
+        {
+            _delta -= currentDay * 60 * 24;
+            AdvanceDays(currentDay);
+        }
+
+        UpdateTimeState();
+    }
+
+    void AdvanceDays(int days)//날짜변경
+    {
+        for (int i = 0; i < days; i++)
+        {
+            day++;
+            if (day > MonthDays[month])
+            {
+                day = 1;
+                month++;
+                //if (month > 12) 연도 계산인데 필요한지 모르겠음
+                //{
+                //    month = 1;
+                //    year++;
+                //}
+            }
+        }
+    }
+
+    void UpdateTimeState()
+    {//시간대 갱신
+        if (hour >= 8 && hour < 9)
+            timeState = TimeState.morning;
+        else if (hour >= 9 && hour < 16)
+            timeState = TimeState.day;
+        else if (hour >= 16 && hour < 20)
+            timeState = TimeState.evening;
+        else
+            timeState = TimeState.night;
     }
 
     public Room[] rooms
@@ -168,6 +229,10 @@ public class GameManagerEx
 
         year = startData.year;
         month = startData.month;
+        day = 1;
+        _delta = 8 * 60f;
+        timeState = TimeState.morning;
+
     }
 
     #region Save&Load

@@ -14,7 +14,7 @@ public class Managers : MonoBehaviour
     SceneManagerEx _scene = new SceneManagerEx();
     DataManager _data = new DataManager();
     GameManagerEx _game = new GameManagerEx();
-    TimeManager _time = new TimeManager();
+    //TimeManager _time = new TimeManager();
     StoryManager _story = new StoryManager();
     StatManager _stat = new StatManager();
 
@@ -25,7 +25,7 @@ public class Managers : MonoBehaviour
     public static SceneManagerEx Scene { get { return Instance._scene; } }
     public static DataManager Data { get { return Instance._data; } }
     public static GameManagerEx Game { get { return Instance._game; } }
-    public static TimeManager Time { get {  return Instance._time; } }
+    //public static TimeManager Time { get {  return Instance._time; } }
     public static StoryManager Story { get { return Instance._story; } }
     public static StatManager Stat { get { return Instance._stat; } }
 
@@ -75,7 +75,8 @@ public class Managers : MonoBehaviour
     void Update()
     {
         _input.OnUpdate();
-        Time.SimulateTime();
+        Game.UpdateTime();
+        //Time.SimulateTime();
     }
 
     static void Init()

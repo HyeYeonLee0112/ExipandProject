@@ -9,7 +9,7 @@ public class UI_Game : MonoBehaviour
 
     void Start()
     {
-        Managers.Time.InitTime();
+        //Managers.Game.UpdateTime();
         TextMeshProUGUI[] texts = GetComponentsInChildren<TextMeshProUGUI>();
         if (texts.Length >= 2)
         {
@@ -22,14 +22,12 @@ public class UI_Game : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        Managers.Time.SimulateTime();
+        Managers.Game.UpdateTime();
         // 시간 흐름에 따라 시간대 갱신
-        int hour = Managers.Game.hour;
-        int minute = Managers.Game.minute;
-        string state = Managers.Time.state.ToString();
+        string state = Managers.Game.timeState.ToString();
 
-        TimeText.text = $"{Managers.Game.year}/{Managers.Game.month}/{Managers.Game.day}\n{hour:D2}:{minute:D2}";
-        TimeStateText.text = GetKoreanTimeState(Managers.Time.state);
+        TimeText.text = $"{Managers.Game.year}/{Managers.Game.month}/{Managers.Game.day}\n{Managers.Game.hour}:{Managers.Game.minute}";
+        TimeStateText.text = GetKoreanTimeState(Managers.Game.timeState);
     }
     private string GetKoreanTimeState(TimeState state)
         //state 한글로 띄우기
