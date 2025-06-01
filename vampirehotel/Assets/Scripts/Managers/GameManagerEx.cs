@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using JetBrains.Annotations;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -68,7 +69,7 @@ public class GameData{
 
     #endregion
 
-
+    public int hour;
     public int year;
     public int month;
     public int day;
@@ -108,6 +109,18 @@ public class GameManagerEx
     {
         get { return SaveData.year; }
         set { SaveData.year = value; }
+    }
+
+    public int hour
+    {
+        get { return (int)Managers.Time.delta/60; }
+        set { SaveData.hour = value; }
+    }
+    public int _minute;
+    public int minute
+    {
+        get { return (int)Managers.Time.delta % 60; }
+        set { _minute = value; }
     }
 
     public Room[] rooms
