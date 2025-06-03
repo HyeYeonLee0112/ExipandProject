@@ -76,7 +76,7 @@ public class UI_TitlePopup : UI_Popup
 
     public void startNewGame()
     {
-        Managers.Game.Init();
+        //Managers.Game.Init();
         Managers.Game.SaveGame();
         //Managers.Time.Init();
         //Managers.Data.Init();
