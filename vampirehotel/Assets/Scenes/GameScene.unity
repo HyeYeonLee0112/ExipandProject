@@ -609,6 +609,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a4f3ffe1e59d3544c9050a2e68a17f5f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  GameSpeed: 2
   Write: 0
   coeffient: 0.5
 --- !u!1001 &1050474659

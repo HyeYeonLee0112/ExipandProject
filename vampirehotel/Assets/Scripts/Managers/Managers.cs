@@ -14,7 +14,6 @@ public class Managers : MonoBehaviour
     SceneManagerEx _scene = new SceneManagerEx();
     DataManager _data = new DataManager();
     GameManagerEx _game = new GameManagerEx();
-    //TimeManager _time = new TimeManager();
     StoryManager _story = new StoryManager();
     StatManager _stat = new StatManager();
 
@@ -25,15 +24,17 @@ public class Managers : MonoBehaviour
     public static SceneManagerEx Scene { get { return Instance._scene; } }
     public static DataManager Data { get { return Instance._data; } }
     public static GameManagerEx Game { get { return Instance._game; } }
-    //public static TimeManager Time { get {  return Instance._time; } }
     public static StoryManager Story { get { return Instance._story; } }
     public static StatManager Stat { get { return Instance._stat; } }
 
     #endregion
 
     #region 디버깅 모드 관리
+    public int GameSpeed = 2;
+
     [Header("Data")]
     public bool Write = false;
+
 
 
 
@@ -69,6 +70,10 @@ public class Managers : MonoBehaviour
     {
         savePath = Application.persistentDataPath + "/SaveData.json";
         Init();
+
+        //임시적으로 여기에 둠..
+        //나중에 게임 로드하는 부분으로 아래 코드 이동 필요할 거 같므
+        Game.Init();
     }
 
 
