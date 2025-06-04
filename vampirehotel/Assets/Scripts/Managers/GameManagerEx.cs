@@ -230,6 +230,7 @@ public class GameManagerEx
     //혜연: 메서드와 필드 위치 분리해야 보기 편함
     public void UpdateTime()//시간갱신
     {
+        //if shouldStop = true        return; 이게 보기가편할수도있고아닐수도있고....
         _delta += Time.deltaTime * gameSpeed * Managers.Instance.GameSpeed;
         /*맨 뒤에 붙인 Managers.Instance.GameSpeed: 
         인스펙터창에서 속도조절해가며 디버깅 해면 편함
@@ -262,9 +263,6 @@ public class GameManagerEx
                 day = 1;
                 month++;
 
-                /*년이 바뀌면 month를 다시 1로 데려와야 배열 탐색 가능
-                근데 month도 시분초처럼 %로 바꿀 수 있을 것같긴 하지만 보류
-                 */
                 if (month > 12)
                 {
                     month = 1;
