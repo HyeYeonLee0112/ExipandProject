@@ -110,19 +110,19 @@ public class GameManagerEx
 
     public int hour//시 계산
     {
-        get { return startHour + (int)(_delta/60)%24; }
+        get { return /*startHour +*/ (int)(_delta/60)%24; }
         set { }
-            //int totalMinutes = value * 60 + minute;
-            //_delta = totalMinutes;
-            //SaveData.hour = value; 없애는게 낫대서 주석처리해봄
     }
     public int minute//분 계산
     {
         get { return (int)_delta % 60; }
         set { }
-            //int totalMinutes = hour * 60 + value;
-            //_delta = totalMinutes; }
     }
+
+    int morningStart = 8;
+    int dayStart = 9;
+    int eveningStart = 16;
+    int nightStart = 20;
     #endregion
 
     #region 3. 호텔
@@ -184,7 +184,7 @@ public class GameManagerEx
         year = 1592;
         month = 1;
         day = 1;
-        _delta = 0;
+        _delta = 8*60f;//8시 시작(나중에 교체)
         timeState = TimeState.morning;
 
     }
@@ -227,7 +227,6 @@ public class GameManagerEx
     }
     #endregion
 
-    //혜연: 메서드와 필드 위치 분리해야 보기 편함
     public void UpdateTime()//시간갱신
     {
         //if shouldStop = true        return; 이게 보기가편할수도있고아닐수도있고....
@@ -252,8 +251,6 @@ public class GameManagerEx
     void AdvanceDays(int days)//날짜변경
     {
         int[] MonthDays = { 0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
-        //혜연: 이 메서드에서만 쓰는 배열이라서 이 메서드 안으로 옮겼어요.
-        //제가 전에 잘못 피드백한 부분이에요 죄숑합니다
 
         for (int i = 0; i < days; i++)
         {
@@ -275,19 +272,12 @@ public class GameManagerEx
     void UpdateTimeState()
     {//시간대 갱신
 
-        //하드코딩 지양해야 함
-        //이런 숫자 8같은건 나중에 기획중 변경이 잦으니
-        //상단에 상수 변수(const)로 적어두고 
-        //숫자 말고 변수명으로 바꾸는 것이 좋음 
-        //Ex. morningStartTime = 8; morningEndTime = 9;
-        //if (hour >= morningStartTime && hour < morningEndTime)
 
-
-        if (hour >= 8 && hour < 9)
+        if (hour >= morningStart && hour < dayStart)
             timeState = TimeState.morning;
-        else if (hour >= 9 && hour < 16)
+        else if (hour >= dayStart && hour < eveningStart)
             timeState = TimeState.day;
-        else if (hour >= 16 && hour < 20)
+        else if (hour >= eveningStart && hour < nightStart)
             timeState = TimeState.evening;
         else
             timeState = TimeState.night;
