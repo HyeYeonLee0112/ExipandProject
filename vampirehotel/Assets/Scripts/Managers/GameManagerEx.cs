@@ -283,8 +283,5 @@ public class GameManagerEx
             timeState = TimeState.night;
     }
 
-    public void InstantiateCustomer()
-    {
 
-    }
 }

@@ -38,7 +38,7 @@ public class ResourceManager
         GameObject prefab = Load<GameObject>($"1Prefabs/{path}");
         if(prefab == null)
         {
-            Debug.Log($"[���ҽ� �Ŵ���]실패 to load prefab: {path}");
+            Debug.Log($"[Instantiate]실패 to load prefab: {path}");
             return null;
         }
 

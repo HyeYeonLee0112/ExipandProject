@@ -185,13 +185,7 @@ public abstract class UI_Base : MonoBehaviour
 
     }
 
-    public virtual void Bind()
-    {
-    }
 
-    public virtual void Gets()
-    {
-    }
     
 
 }
