@@ -76,14 +76,6 @@ public class Managers : MonoBehaviour
         Game.Init();
     }
 
-
-/*    void Update()
-    {
-        _input.OnUpdate();
-        Game.UpdateTime();
-        //Time.SimulateTime();
-    }
-*/
     static void Init()
     {
 
@@ -101,6 +93,10 @@ public class Managers : MonoBehaviour
             {
                 scene = new GameObject { name = "@Scene" };
                 DontDestroyOnLoad(scene); //삭제 방지
+
+                //추후 수정 필요
+                scene.AddComponent<GameScene>(); //오류 발생 예견
+
             }
 
             DontDestroyOnLoad(go); //삭제 방지
@@ -110,7 +106,6 @@ public class Managers : MonoBehaviour
             init += () => { GameObject.Find("@Scene").AddComponent<GameScene>(); };
         }
 
-        //Time.InitTime();
     }
 
     private IEnumerator PreloadData()

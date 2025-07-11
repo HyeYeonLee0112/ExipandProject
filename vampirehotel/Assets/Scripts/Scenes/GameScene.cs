@@ -11,8 +11,11 @@ public class GameScene : BaseScene
             return false;
 
         SceneType = Define.Scene.Game;
-        Managers.UI.ShowSceneUI<UI_Title>();
-        Managers.UI.ShowPopupUI<UI_TitlePopup>(); 
+/*        Managers.UI.ShowSceneUI<UI_Title>();
+        Managers.UI.ShowPopupUI<UI_TitlePopup>(); */
+
+        Managers.UI.ShowSceneUI<UI_Home>();
+
         return true;
     }
 
