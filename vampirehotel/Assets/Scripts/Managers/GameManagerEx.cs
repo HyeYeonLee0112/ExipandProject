@@ -11,14 +11,14 @@ public enum Record
     Done
 }
 
-public enum Indentity
+/*public enum Identity
 {
     //손님의 정체성
     human,
     vampire,
-}
+}*/
 
-
+/*
 
 public class Customer {
     public Indentity indentity;
@@ -38,30 +38,30 @@ public class Room
 
 
     
-}
+}*/
 
 [Serializable]
 public class GameData{
 
-    #region 1. 호텔
-    public int money;
-    public int reputation;
-    public Room[] rooms;
+    public int stage;
+    public int day;
 
+    #region 능력치
 
     #endregion
-
-
-    public int year;
-    public int month;
-    public int day;
 
 }
 
 public class GameManagerEx
 {
     GameData _gameData = new GameData();
-    public GameData SaveData { get { return _gameData; } set { _gameData = value; } }
+    public GameData SaveData 
+    { get { return _gameData; } 
+        set { _gameData = value; } }
+
+/*    const int startHour = 8; //시작 시간 8시로 설정
+    private float _delta = 0f;*/
+    public int gameSpeed = 1;//임시 
 
     #region 1. 능력치
     public int _day = 1;
@@ -72,15 +72,15 @@ public class GameManagerEx
 
     #endregion
 
-    #region 2. 시간
-
     public int day
     {
         get { return _gameData.day; }
         set { _gameData.day = value; }
     }
 
-    public int month
+
+
+/*    public int month
     {
         get { return _gameData.month; }
         set { _gameData.month = value; }
@@ -101,7 +101,7 @@ public class GameManagerEx
         get { return maxStat; }
         set { maxStat = value; }
     }
-    #endregion
+    #endregion */
 
     public void Init()
     {
@@ -114,8 +114,8 @@ public class GameManagerEx
             return;
         }
 
-        year = startData.year;
-        month = startData.month;
+/*        year = startData.year;
+        month = startData.month;*/
     }
 
     #region Save&Load

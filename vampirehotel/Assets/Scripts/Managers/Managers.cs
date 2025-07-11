@@ -69,15 +69,21 @@ public class Managers : MonoBehaviour
     {
         savePath = Application.persistentDataPath + "/SaveData.json";
         Init();
+
+        //임시적으로 여기에 둠..
+        //나중에 게임 로드하는 부분으로 아래 코드 이동 필요할 거 같음
+        PreloadData();
+        Game.Init();
     }
 
 
-    void Update()
+/*    void Update()
     {
         _input.OnUpdate();
-        Time.SimulateTime();
+        Game.UpdateTime();
+        //Time.SimulateTime();
     }
-
+*/
     static void Init()
     {
 
@@ -99,6 +105,7 @@ public class Managers : MonoBehaviour
 
             DontDestroyOnLoad(go); //삭제 방지
             _instance = go.GetComponent<Managers>();
+
 
             init += () => { GameObject.Find("@Scene").AddComponent<GameScene>(); };
         }
