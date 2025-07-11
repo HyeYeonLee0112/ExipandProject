@@ -27,7 +27,7 @@ public abstract class UI_Base : MonoBehaviour
 
     #region Bind계열 메서드
     //UI프리팹의 오브젝트를 딕셔너리에 넣는 메서드
-    protected void Bind<T>(Type type, bool includeInactive = true) where T : UnityEngine.Object
+    protected void Bind<T>(Type type, bool includeInactive = false) where T : UnityEngine.Object
     {
         string[] names = Enum.GetNames(type); //사실상 type은 enum이다
 

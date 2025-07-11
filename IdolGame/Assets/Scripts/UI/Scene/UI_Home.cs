@@ -7,7 +7,6 @@ using UnityEngine.UI;
 public class UI_Home : UI_Scene
 {
     #region 화면 요소
-
     enum Btns
     {
         ScheduleButton,
@@ -16,36 +15,54 @@ public class UI_Home : UI_Scene
         SNSButton,
     }
 
+    enum Panels
+    {
+        BasicPanel,
+        SubUI_Schedule,
+        SubUI_Stat,
+    }
     #endregion
 
     string[] texts = new string[]
     {
-        "1버튼",
-        "2버튼",
-        "3버튼",
-        "4버튼",
+        "스케쥴",
+        "능력치",
+        "헤메코",
+        "SNS",
     };
     public override bool Init()
     {
         if (base.Init() == false)
             return false;
 
-        Bind<Button>(typeof(Btns));
-        BindNested<TextMeshProUGUI>(typeof(Btns), "Text (TMP)");
-
+        Bind<GameObject>(typeof(Panels), true);
+        Bind<Button>(typeof(Btns), true);
+        BindNested<TextMeshProUGUI>(typeof(Btns), "Text (TMP)", true);
 
         //테스트
-        
         for (int i = 0; i < Util.GetEnumCount<Btns>(); ++i)
         {
-            //GetButton(i)
             AddUIEvent(GetButton(i).gameObject, ScheduleButtonFunc);
             GetText(i).text = texts[i];
 
         }
 
+        Reset();
+
 
         return true;
+    }
+
+    private void Reset()
+    {
+        for(int i = 0; i < Util.GetEnumCount<Panels>(); ++i)
+        {
+            if(i == (int)Panels.BasicPanel) 
+                GetObject(i).SetActive(true);
+            else
+                GetObject(i).SetActive(false);
+
+        }
     }
 
     #region 버튼 함수
