@@ -72,7 +72,7 @@ public class Managers : MonoBehaviour
 
         //임시적으로 여기에 둠..
         //나중에 게임 로드하는 부분으로 아래 코드 이동 필요할 거 같음
-        PreloadData();
+        StartCoroutine(PreloadData());
         Game.Init();
     }
 

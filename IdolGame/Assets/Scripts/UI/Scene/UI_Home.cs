@@ -1,4 +1,3 @@
-using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -30,6 +29,7 @@ public class UI_Home : UI_Scene
         "헤메코",
         "SNS",
     };
+
     public override bool Init()
     {
         if (base.Init() == false)
@@ -40,22 +40,20 @@ public class UI_Home : UI_Scene
         BindNested<TextMeshProUGUI>(typeof(Btns), "Text (TMP)", true);
 
         //테스트
-        for (int i = 0; i < Util.GetEnumCount<Btns>(); ++i)
-        {
-            AddUIEvent(GetButton(i).gameObject, ScheduleButtonFunc);
+        for (int i = 0; i < Util.GetEnumSize<Btns>(); ++i)
             GetText(i).text = texts[i];
 
-        }
+        AddUIEvent(GetButton((int)Btns.ScheduleButton).gameObject, ScheduleButtonFunc);
+        AddUIEvent(GetButton((int)Btns.ScheduleButton).gameObject, StatButtonFunc);
 
         Reset();
-
 
         return true;
     }
 
     private void Reset()
     {
-        for(int i = 0; i < Util.GetEnumCount<Panels>(); ++i)
+        for(int i = 0; i < Util.GetEnumSize<Panels>(); ++i)
         {
             if(i == (int)Panels.BasicPanel) 
                 GetObject(i).SetActive(true);

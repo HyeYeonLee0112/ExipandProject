@@ -40,6 +40,8 @@ public class DataManager
         TextAsset _textAsset = Managers.Resource.Load<TextAsset>($"{JsonPath}/StartData");
         Start = JsonUtility.FromJson<StartData>(_textAsset.text);
 
+        /*
+
         yield return Managers.StartCoroutineStatic(LoadData("UITextData", (json) =>
         {
             UITexts = JsonUtility.FromJson<UITextDataLoader>(json).MakeDict();
@@ -73,7 +75,7 @@ public class DataManager
 
             }
         }));
-
+*/
         /*yield return Managers.StartCoroutineStatic(LoadData("EffectData", (json) =>
         {
             Effects = JsonUtility.FromJson<EffectDataLoader>(json).MakeDict();
