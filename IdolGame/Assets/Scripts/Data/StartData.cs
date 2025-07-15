@@ -8,11 +8,7 @@ public class StartData
     public int stage;
     public int day;
 
-    public float Vocal;
-    public float Dance;
-    public float Rap;
-    public float Expression;
-    public float Visual;
-    public float Personality;
+    public float[] Stats;
+
 }
 

@@ -18,7 +18,9 @@ public class GameData{
     public int stage;
     public int day;
 
+    public float[] Stats;
     #region 능력치
+
     public int Vocal;
     public int Dance;
     public int Rap;
@@ -33,8 +35,10 @@ public class GameManagerEx
 {
     GameData _gameData = new GameData();
     public GameData SaveData 
-    { get { return _gameData; } 
-        set { _gameData = value; } }
+    { 
+        get { return _gameData; } 
+        set { _gameData = value; } 
+    }
 
     public int gameSpeed = 1;//임시 
     /*    public int statMaxValue = 100;
@@ -83,6 +87,9 @@ public class GameManagerEx
         set { _gameData.Personality = value; }
     }
 
+    public float[] Stats = {
+            //SaveData.Dance,
+        };
     #endregion
 
 
@@ -97,6 +104,13 @@ public class GameManagerEx
         {
             Debug.Log("[GameManagerEx] StartData가 로드되지 않았습니다!");
             return;
+        }
+
+        //능력 초기화
+        for (int i = 0; i < Stats.Length; i++)
+        {
+            startData.Stats[i] = 15;
+
         }
 
     }

@@ -37,9 +37,15 @@ public class DataManager
     public IEnumerator Init()
     {
 
+        Debug.Log("데이터 이닛 시작");
+
         TextAsset _textAsset = Managers.Resource.Load<TextAsset>($"{JsonPath}/StartData");
         Start = JsonUtility.FromJson<StartData>(_textAsset.text);
 
+        if(Util.IsNull(Start, "스타트 데이터") == false)
+        {
+            Debug.Log($"{Start}");
+        }
         /*
 
         yield return Managers.StartCoroutineStatic(LoadData("UITextData", (json) =>
