@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -31,7 +32,8 @@ public class SubUI_Stat : UI_Popup
         Bind<Button>(typeof(Btns));
         Bind<GameObject>(typeof(SlidersGO));
         BindNested<Slider>(typeof(SlidersGO), "Slider");
-        BindNested<TextMeshProUGUI>(typeof(SlidersGO), "Text (TMP)");
+        BindNested<TextMeshProUGUI>(typeof(SlidersGO), "TypeText");
+        BindNested<TextMeshProUGUI>(typeof(SlidersGO), "ValueText");
 
             
         AddUIEvent(GetButton((int)Btns.ExitButton).gameObject,
@@ -52,11 +54,12 @@ public class SubUI_Stat : UI_Popup
 
     void SliderReset()
     {
-        for(int i = 0; i < _objects[typeof(Slider)].Length ;  ++i)
+        int size = _objects[typeof(Slider)].Length;
+        for (int i = 0; i < size ;  ++i)
         {
             GetText(i).text = Define.StatText[i];
-            Get<Slider>(i).value 
-                = Managers.Game.Stats[i];
+            GetText(i + size).text = Managers.Game.Stats[i].ToString();
+            Get<Slider>(i).value  = Managers.Game.Stats[i];
 
         }
     }
