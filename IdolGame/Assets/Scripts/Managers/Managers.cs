@@ -89,24 +89,27 @@ public class Managers : MonoBehaviour
                 go.AddComponent<Managers>();
             }
 
-            GameObject scene = GameObject.Find("@Scene");
-            if (scene == null)
-            {
-                scene = new GameObject { name = "@Scene" };
-                DontDestroyOnLoad(scene); //삭제 방지
 
-                //추후 수정 필요
-                scene.AddComponent<GameScene>(); //오류 발생 예견
-
-            }
 
             DontDestroyOnLoad(go); //삭제 방지
+
             _instance = go.GetComponent<Managers>();
 
 
-            init += () => { 
-                
-                GameObject.Find("@Scene").AddComponent<GameScene>(); 
+            init += () =>
+            {
+                GameObject scene = GameObject.Find("@Scene");
+                if (scene == null)
+                {
+                    scene = new GameObject { name = "@Scene" };
+
+                    //추후 수정 필요
+                    scene.AddComponent<GameScene>(); //오류 발생 예견
+
+                }
+
+                DontDestroyOnLoad(scene); //삭제 방지
+
                 Game.Init();
 
             };

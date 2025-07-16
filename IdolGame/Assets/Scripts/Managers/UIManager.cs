@@ -79,6 +79,13 @@ public class UIManager
         return popup;
     }
 
+    public void addPopupUI<T>(T popup)
+        where T : UI_Popup
+    {
+        _popupStack.Push(popup);
+
+    }
+
     public void ClosePopupUI(UI_Popup popup)
     {
         //명시적으로 확인해서 삭제하는 버전

@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -33,11 +34,15 @@ public class UI_Home : UI_Scene
         "SNS",
     };
     int curPanel = (int)Panels.BasicPanel;
+    static public Action tabToHome = null;
 
     public override bool Init()
     {
         if (base.Init() == false)
             return false;
+
+        tabToHome -= goHome;
+        tabToHome += goHome;
 
         Bind<GameObject>(typeof(Panels), true);
         Bind<Button>(typeof(Btns), true);
@@ -74,13 +79,23 @@ public class UI_Home : UI_Scene
     #region 버튼 함수
     void togglePanel(int panel)
     {
-        Debug.Log($"{ (Panels)curPanel} => {(Panels)panel}");
+        Debug.Log($"전: { (Panels)curPanel} ");
 
         GetObject(curPanel).SetActive(false);
         curPanel = panel;
+        Debug.Log($"후: {(Panels)curPanel} ");
+
         GetObject(curPanel).SetActive(true);
+
+
     }
 
+    public void goHome()
+    {
+        Debug.Log($"현재: {(Panels)curPanel} ");
+
+        togglePanel((int)Panels.BasicPanel);
+    }
 
     #endregion
 }
