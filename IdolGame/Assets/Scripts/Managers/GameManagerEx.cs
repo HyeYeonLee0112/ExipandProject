@@ -55,6 +55,9 @@ public class GameManagerEx
     }
     #endregion
 
+    int maxValue = 100; //능력치 최대값
+    int minDelta = 3; //능력치 증분값 최소값
+    int maxDelta = 7; //능력치 증분값 최대값+1, 6이라고 보면 됨
 
     public void Init()
     {
@@ -85,6 +88,32 @@ public class GameManagerEx
 
     }
 
+    public float Training(int statType)
+    {
+        
+        //별명
+        ref float stat = ref Stats[statType];
+
+        //도입 체크
+        if (stat > maxValue)
+            return maxValue;
+
+        //증가율 랜덤
+        float value = UnityEngine.Random.Range(minDelta, maxDelta);
+
+        Debug.Log($"{(Define.StatType)statType} : {stat} += {value}");
+
+        //능력치 증가
+        stat += value;
+
+        //게임 로직 상 예외처리
+        if (stat >= maxValue)
+            stat = maxValue;
+
+        return stat;
+    }
+    
+    
     #region Save&Load
 
     public void SaveGame()

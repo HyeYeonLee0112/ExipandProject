@@ -29,14 +29,25 @@ public class SubUI_Schedule : UI_Popup
         Bind<Button>(typeof(Btns));
         BindNested<TextMeshProUGUI>(typeof(Btns), "Text (TMP)");
 
-        //초기화
+        //텍스트 초기화
         for(int i = 0; i < Define.StatText.Length; ++i)
             GetText(i).text = Define.StatText[i];
 
+        //버튼 초기화
         AddUIEvent(GetButton((int)Btns.ExitButton).gameObject,
             (PointerEventData e) => {
-                UI_Home.tabToHome?.Invoke();
-            });
+                UI_Home.tabToHome?.Invoke(); }
+        );
+
+        for (int i = 0; i < (int)Define.StatType.Max; ++i)
+        {
+            int capture = i;
+            AddUIEvent(
+                GetButton(i).gameObject,
+                (PointerEventData e) => { Managers.Game.Training(capture); }
+            );
+        }
+
 
         return true;
     }

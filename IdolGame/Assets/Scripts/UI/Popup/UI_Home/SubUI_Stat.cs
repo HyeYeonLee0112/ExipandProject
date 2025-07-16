@@ -22,8 +22,12 @@ public class SubUI_Stat : UI_Popup
     }
     #endregion
 
+
     public override bool Init()
     {
+
+        Debug.Log("SubUI_Stat 초기화");
+
         Bind<Button>(typeof(Btns));
         Bind<GameObject>(typeof(SlidersGO));
         BindNested<Slider>(typeof(SlidersGO), "Slider");
@@ -37,6 +41,13 @@ public class SubUI_Stat : UI_Popup
         SliderReset();
 
         return true;
+    }
+
+
+    //활성화될때마다 시행됨
+    private void OnEnable()
+    {
+        SliderReset();
     }
 
     void SliderReset()

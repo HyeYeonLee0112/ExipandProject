@@ -16,8 +16,6 @@ public class Managers : MonoBehaviour
     GameManagerEx _game = new GameManagerEx();
     TimeManager _time = new TimeManager();
     StoryManager _story = new StoryManager();
-    StatManager _stat = new StatManager();
-
 
     public static ResourceManager Resource { get { return Instance._resource; } }
     public static InputManager Input { get { return Instance._input; } }
@@ -27,7 +25,6 @@ public class Managers : MonoBehaviour
     public static GameManagerEx Game { get { return Instance._game; } }
     public static TimeManager Time { get {  return Instance._time; } }
     public static StoryManager Story { get { return Instance._story; } }
-    public static StatManager Stat { get { return Instance._stat; } }
 
     #endregion
 
