@@ -1,7 +1,6 @@
 using System;
 using System.IO;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 [Serializable]
 public enum Record
@@ -34,22 +33,27 @@ public class GameManagerEx
     }
 
     public int gameSpeed = 1;//¿”Ω√ 
-    /*    public int statMaxValue = 100;
-    public int personalityMaxValue = 5;*/
-    public int day
+
+    #region _gameData¿« getter&setter
+
+    public int Stage
+    {
+        get { return _gameData.stage; }
+        set { _gameData.stage = value; }
+    }
+
+    public int Day
     {
         get { return _gameData.day; }
         set { _gameData.day = value; }
     }
-
 
     public float[] Stats 
     {
         get { return _gameData.Stats; }
         set { _gameData.Stats = value;}
     }
-
-
+    #endregion
 
 
     public void Init()

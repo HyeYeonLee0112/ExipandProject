@@ -32,7 +32,6 @@ public class SubUI_Stat : UI_Popup
             
         AddUIEvent(GetButton((int)Btns.ExitButton).gameObject,
             (PointerEventData e) => { UI_Home.tabToHome?.Invoke();}
-
             );
 
         SliderReset();
