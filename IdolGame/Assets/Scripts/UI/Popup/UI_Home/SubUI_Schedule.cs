@@ -9,6 +9,7 @@ public class SubUI_Schedule : UI_Popup
     #region È­¸é
     enum Btns
     {
+
         ExitButton,
     }
     #endregion

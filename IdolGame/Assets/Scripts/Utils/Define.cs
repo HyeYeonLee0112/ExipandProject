@@ -28,9 +28,16 @@ public class Define
         Expression,
         Visual,
         Personality,
+        Max,
     }
 
-
+    public static string[] HomeButtonText = 
+    {
+            "스케쥴",
+            "능력치",
+            "헤메코",
+            "SNS",
+    };
     public static readonly string[] StatText = {
         "보컬",
         "댄스",

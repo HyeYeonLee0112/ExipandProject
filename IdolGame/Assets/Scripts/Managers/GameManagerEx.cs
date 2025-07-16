@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 [Serializable]
 public enum Record
@@ -19,15 +20,7 @@ public class GameData{
     public int day;
 
     public float[] Stats;
-    #region 능력치
-
-    public int Vocal;
-    public int Dance;
-    public int Rap;
-    public int Expression;
-    public int Visual;
-    public int Personality;
-    #endregion
+    
 
 }
 
@@ -49,48 +42,12 @@ public class GameManagerEx
         set { _gameData.day = value; }
     }
 
-    #region 1. 능력치
-    public int Vocal
+
+    public float[] Stats 
     {
-        get { return _gameData.Vocal; }
-        set { _gameData.Vocal = value; }
-
+        get { return _gameData.Stats; }
+        set { _gameData.Stats = value;}
     }
-
-    public int Dance
-    {
-        get { return _gameData.Dance; }
-        set { _gameData.Dance = value; }
-    }
-
-    public int Rap
-    {
-        get { return _gameData.Rap; }
-        set { _gameData.Rap = value; }
-    }
-
-    public int Expression
-    {
-        get { return _gameData.Expression; }
-        set { _gameData.Expression = value; }
-    }
-
-    public int Visual
-    {
-        get { return _gameData.Visual; }
-        set { _gameData.Visual = value; }
-    }
-
-    public int Personality
-    {
-        get { return _gameData.Personality; }
-        set { _gameData.Personality = value; }
-    }
-
-    public float[] Stats = {
-            //SaveData.Dance,
-        };
-    #endregion
 
 
 
@@ -106,12 +63,21 @@ public class GameManagerEx
             return;
         }
 
-        //능력 초기화
-        for (int i = 0; i < Stats.Length; i++)
-        {
-            startData.Stats[i] = 15;
 
-        }
+
+        //startData 초기화
+        startData.Stats = new float[(int)Define.StatType.Max];
+        Array.Fill(startData.Stats, 0f);
+
+        //***********************
+        //_gameData 초기화 : 시작 데이터 복사
+        _gameData.stage = startData.stage;
+        _gameData.day = startData.day;
+        _gameData.Stats = new float[(int)Define.StatType.Max];
+        Array.Copy(startData.Stats, _gameData.Stats, startData.Stats.Length);
+
+
+        Debug.Log($"스탯 개수: {SaveData.Stats.Length}");
 
     }
 

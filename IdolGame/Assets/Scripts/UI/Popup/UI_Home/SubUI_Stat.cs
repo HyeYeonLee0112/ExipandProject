@@ -1,10 +1,13 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class SubUI_Stat : UI_Popup
 {
-    enum SlidersGO{
+    #region 화면 열거 요소
+    enum SlidersGO
+    {
         VocalSlider,
         DanceSlider,
         RapSlider,
@@ -13,11 +16,24 @@ public class SubUI_Stat : UI_Popup
         PersonalitySlider,
     }
 
+    enum Btns
+    {
+        ExitButton
+    }
+    #endregion
+
     public override bool Init()
     {
+        Bind<Button>(typeof(Btns));
         Bind<GameObject>(typeof(SlidersGO));
-        BindNested<Slider>(typeof(SlidersGO));
-        BindNested<TextMeshProUGUI>(typeof(SlidersGO));
+        BindNested<Slider>(typeof(SlidersGO), "Slider");
+        BindNested<TextMeshProUGUI>(typeof(SlidersGO), "Text (TMP)");
+
+            
+        AddUIEvent(GetButton((int)Btns.ExitButton).gameObject,
+            (PointerEventData e) => { UI_Home.tabToHome?.Invoke();}
+
+            );
 
         SliderReset();
 
@@ -26,13 +42,12 @@ public class SubUI_Stat : UI_Popup
 
     void SliderReset()
     {
-
-
-        for(int i = 0; i < Util.GetEnumSize<SlidersGO>();  ++i)
+        for(int i = 0; i < _objects[typeof(Slider)].Length ;  ++i)
         {
-            Get<Slider>(i).value = Managers.Game.Stats[i];
             GetText(i).text = Define.StatText[i];
-            //GetText()
+            Get<Slider>(i).value 
+                = Managers.Game.Stats[i];
+
         }
     }
 }
