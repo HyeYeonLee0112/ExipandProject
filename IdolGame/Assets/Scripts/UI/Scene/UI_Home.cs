@@ -16,9 +16,12 @@ public class UI_Home : UI_Scene
 
     enum Panels
     {
-        BasicPanel,
         SubUI_Schedule,
         SubUI_Stat,
+        SubUI_Clothes,
+        SubUI_SNS,
+        BasicPanel,
+
     }
     #endregion
 
@@ -29,6 +32,7 @@ public class UI_Home : UI_Scene
         "헤메코",
         "SNS",
     };
+    int curPanel = (int)Panels.BasicPanel;
 
     public override bool Init()
     {
@@ -39,12 +43,16 @@ public class UI_Home : UI_Scene
         Bind<Button>(typeof(Btns), true);
         BindNested<TextMeshProUGUI>(typeof(Btns), "Text (TMP)", true);
 
-        //테스트
+        //초기화
         for (int i = 0; i < Util.GetEnumSize<Btns>(); ++i)
             GetText(i).text = texts[i];
 
-        AddUIEvent(GetButton((int)Btns.ScheduleButton).gameObject, ScheduleButtonFunc);
-        AddUIEvent(GetButton((int)Btns.ScheduleButton).gameObject, StatButtonFunc);
+        for (int i = 0; i < Util.GetEnumSize<Btns>(); ++i)
+        {
+            int idx = i; // 람다(익명함수) 매개변수 캡처
+            AddUIEvent(GetButton(idx).gameObject, (PointerEventData e) => { togglePanel(idx); });
+        }
+
 
         Reset();
 
@@ -53,9 +61,9 @@ public class UI_Home : UI_Scene
 
     private void Reset()
     {
-        for(int i = 0; i < Util.GetEnumSize<Panels>(); ++i)
+        for (int i = 0; i < Util.GetEnumSize<Panels>(); ++i)
         {
-            if(i == (int)Panels.BasicPanel) 
+            if (i == (int)Panels.BasicPanel)
                 GetObject(i).SetActive(true);
             else
                 GetObject(i).SetActive(false);
@@ -64,24 +72,15 @@ public class UI_Home : UI_Scene
     }
 
     #region 버튼 함수
-    void ScheduleButtonFunc(PointerEventData data)
+    void togglePanel(int panel)
     {
-        Debug.Log("ScheduleButton 버튼 클릭");
+        Debug.Log($"{ (Panels)curPanel} => {(Panels)panel}");
+
+        GetObject(curPanel).SetActive(false);
+        curPanel = panel;
+        GetObject(curPanel).SetActive(true);
     }
 
-    void StatButtonFunc(PointerEventData data)
-    {
-        Debug.Log("StatButton 버튼 클릭");
-    }
-
-/*    void ScheduleButtonFunc(PointerEventData data)
-    {
-        Debug.Log("스케쥴 버튼 클릭");
-    }
-    void ScheduleButtonFunc(PointerEventData data)
-    {
-        Debug.Log("스케쥴 버튼 클릭");
-    }*/
 
     #endregion
 }
