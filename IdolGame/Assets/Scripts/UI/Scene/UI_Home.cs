@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -5,7 +6,7 @@ using UnityEngine.UI;
 
 public class UI_Home : UI_Scene
 {
-    #region 화면 요소
+    #region 화면 요소 열거
     enum Btns
     {
         ScheduleButton,
@@ -25,19 +26,16 @@ public class UI_Home : UI_Scene
     }
     #endregion
 
-    string[] texts = new string[]
-    {
-        "스케쥴",
-        "능력치",
-        "헤메코",
-        "SNS",
-    };
-    int curPanel = (int)Panels.BasicPanel;
+    int curPanel = (int)Panels.BasicPanel; //현재 켜진 패널
+    static public Action tabToHome = null; //홈패널로 가는 액션, 외부 클래스에서 사용
 
     public override bool Init()
     {
         if (base.Init() == false)
             return false;
+
+        tabToHome -= goHome;
+        tabToHome += goHome;
 
         Bind<GameObject>(typeof(Panels), true);
         Bind<Button>(typeof(Btns), true);
@@ -45,14 +43,13 @@ public class UI_Home : UI_Scene
 
         //초기화
         for (int i = 0; i < Util.GetEnumSize<Btns>(); ++i)
-            GetText(i).text = texts[i];
+            GetText(i).text = Define.HomeButtonText[i];
 
         for (int i = 0; i < Util.GetEnumSize<Btns>(); ++i)
         {
             int idx = i; // 람다(익명함수) 매개변수 캡처
             AddUIEvent(GetButton(idx).gameObject, (PointerEventData e) => { togglePanel(idx); });
         }
-
 
         Reset();
 
@@ -74,13 +71,20 @@ public class UI_Home : UI_Scene
     #region 버튼 함수
     void togglePanel(int panel)
     {
-        Debug.Log($"{ (Panels)curPanel} => {(Panels)panel}");
+        //Debug.Log($"전: { (Panels)curPanel} ");
 
         GetObject(curPanel).SetActive(false);
         curPanel = panel;
         GetObject(curPanel).SetActive(true);
+
+        //Debug.Log($"후: {(Panels)curPanel} ");
+
     }
 
+    public void goHome()
+    {
+        togglePanel((int)Panels.BasicPanel);
+    }
 
     #endregion
 }
