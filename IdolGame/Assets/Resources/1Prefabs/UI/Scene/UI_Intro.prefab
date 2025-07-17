@@ -65,10 +65,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uC2DC\uC791\uD558\uAE30\n"
+  m_text: dd
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 33cd3e3a82cc5324287b5f0b008cbf1d, type: 2}
-  m_sharedMaterial: {fileID: 2066484225251161700, guid: 33cd3e3a82cc5324287b5f0b008cbf1d, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d00c45a3ca467b747ad614f8379c41d9, type: 2}
+  m_sharedMaterial: {fileID: 153425122842007815, guid: d00c45a3ca467b747ad614f8379c41d9, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

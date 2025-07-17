@@ -6,6 +6,8 @@ using UnityEngine.UI;
 //기능성 함수들을 다 넣음
 public class Util 
 {
+
+    #region Find 계열
     //컴포넌트 맵핑 함수 (최상위부모 go, 찾는 obj이름, 재귀적 탐색 여부)
     //*여기서 재귀적 탐색은 부모의 자식만 찾는 게 아니고, 자식의 자식도 찾는 걸 의미=>(트루로 하는 게 좋지)
     public static T FindChild<T> (GameObject go, string name= null, bool recursive = false, bool includeInactive = false) where T : UnityEngine.Object
@@ -98,6 +100,8 @@ public class Util
         return component;
     }
 
+    #endregion
+
     public static T GetOrAddComponent<T>(GameObject go) where T : UnityEngine.Component
     {
         T component = go.GetComponent<T>();
@@ -124,13 +128,22 @@ public class Util
     }
     
     //Enum크기 반환
-    public static int GetEnumCount<T>() where T : Enum
+    public static int GetEnumSize<T>() where T : Enum
     {
         return Enum.GetNames(typeof(T)).Length;
     }
 
-    public static void ApplySliderEffect(Slider slider, int startValue, int deltaValue)
+    //널인지 확인하는 코드 => 디버깅 편하게...
+    public static bool IsNull<T>(T target, string comment = null)
     {
+        if(target != null)
+            return true;
+        else
+        {
+            Debug.Log($"NULL: {comment}");
+            return false;
+        }
 
     }
+ 
 }

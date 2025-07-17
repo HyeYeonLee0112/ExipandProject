@@ -11,34 +11,6 @@ public enum Record
     Done
 }
 
-/*public enum Identity
-{
-    //손님의 정체성
-    human,
-    vampire,
-}*/
-
-/*
-
-public class Customer {
-    public Indentity indentity;
-    public string name;
-    public Room room; //할당받은 방
-    public int satisfy; //만족도
-    //단서 배열 
-
-    //손님을 특정 룸에 할당하는 메서드
-
-    //손님이 요청하는 메서드
-}
-
-public class Room
-{
-    Customer customer; //입실한 손님
-
-
-    
-}*/
 
 [Serializable]
 public class GameData{
@@ -46,8 +18,15 @@ public class GameData{
     public int stage;
     public int day;
 
+    public float[] Stats;
     #region 능력치
 
+    public int Vocal;
+    public int Dance;
+    public int Rap;
+    public int Expression;
+    public int Visual;
+    public int Personality;
     #endregion
 
 }
@@ -56,52 +35,65 @@ public class GameManagerEx
 {
     GameData _gameData = new GameData();
     public GameData SaveData 
-    { get { return _gameData; } 
-        set { _gameData = value; } }
+    { 
+        get { return _gameData; } 
+        set { _gameData = value; } 
+    }
 
-/*    const int startHour = 8; //시작 시간 8시로 설정
-    private float _delta = 0f;*/
     public int gameSpeed = 1;//임시 
-
-    #region 1. 능력치
-    public int _day = 1;
-
-    public int statMaxValue = 100;
-    public int personalityMaxValue = 5;
-
-
-    #endregion
-
+    /*    public int statMaxValue = 100;
+    public int personalityMaxValue = 5;*/
     public int day
     {
         get { return _gameData.day; }
         set { _gameData.day = value; }
     }
 
-
-
-/*    public int month
+    #region 1. 능력치
+    public int Vocal
     {
-        get { return _gameData.month; }
-        set { _gameData.month = value; }
-    }
-    public int year
-    {
-        get { return _gameData.year; }
-        set { _gameData.year = value; }
+        get { return _gameData.Vocal; }
+        set { _gameData.Vocal = value; }
+
     }
 
+    public int Dance
+    {
+        get { return _gameData.Dance; }
+        set { _gameData.Dance = value; }
+    }
 
+    public int Rap
+    {
+        get { return _gameData.Rap; }
+        set { _gameData.Rap = value; }
+    }
 
+    public int Expression
+    {
+        get { return _gameData.Expression; }
+        set { _gameData.Expression = value; }
+    }
+
+    public int Visual
+    {
+        get { return _gameData.Visual; }
+        set { _gameData.Visual = value; }
+    }
+
+    public int Personality
+    {
+        get { return _gameData.Personality; }
+        set { _gameData.Personality = value; }
+    }
+
+    public float[] Stats = {
+            //SaveData.Dance,
+        };
     #endregion
 
-    #region 4. 기타
-    public static int maxStat
-    {
-        get { return maxStat; }
-        set { maxStat = value; }
-    }
-    #endregion */
+
+
 
     public void Init()
     {
@@ -114,8 +106,13 @@ public class GameManagerEx
             return;
         }
 
-/*        year = startData.year;
-        month = startData.month;*/
+        //능력 초기화
+        for (int i = 0; i < Stats.Length; i++)
+        {
+            startData.Stats[i] = 15;
+
+        }
+
     }
 
     #region Save&Load

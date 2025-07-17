@@ -5,25 +5,10 @@ using System.Collections.Generic;
 [System.Serializable]
 public class StartData 
 {
-    public int month;
-    public int year;
+    public int stage;
+    public int day;
 
-    public float startValue;
+    public float[] Stats;
 
 }
 
-/*[System.Serializable]
-public class StartDataLoader : ILoader<int, StartData>
-{
-    public List<StartData> data = new List<StartData>();
-
-    public Dictionary<int, StartData> MakeDict()
-    {
-        Dictionary<int, StartData> dic = new Dictionary<int, StartData>();
-
-        foreach (StartData _data in data)
-            dic.Add(_data.ID, _data);
-
-        return dic;
-    }
-}*/

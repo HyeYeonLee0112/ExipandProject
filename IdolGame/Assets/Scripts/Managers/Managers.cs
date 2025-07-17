@@ -68,12 +68,13 @@ public class Managers : MonoBehaviour
     void Start()
     {
         savePath = Application.persistentDataPath + "/SaveData.json";
-        Init();
 
         //임시적으로 여기에 둠..
         //나중에 게임 로드하는 부분으로 아래 코드 이동 필요할 거 같음
-        PreloadData();
-        Game.Init();
+        StartCoroutine(PreloadData());
+
+        Init();
+
     }
 
     static void Init()
@@ -103,7 +104,14 @@ public class Managers : MonoBehaviour
             _instance = go.GetComponent<Managers>();
 
 
-            init += () => { GameObject.Find("@Scene").AddComponent<GameScene>(); };
+            init += () => { 
+                
+                GameObject.Find("@Scene").AddComponent<GameScene>(); 
+                Game.Init();
+
+            };
+
+
         }
 
     }
@@ -113,7 +121,8 @@ public class Managers : MonoBehaviour
         if (IsPreloaded == true) 
             yield break;
 
-        yield return _data.Init(); // 데이터 매니저 초기화 (비동기 로딩)
+        Debug.Log("데이터 이닛");
+        yield return Data.Init(); // 데이터 매니저 초기화 (비동기 로딩)
         IsPreloaded = true; // 프리로딩 완료 플래그 설정
         UI.CloseSceneUI();
 
