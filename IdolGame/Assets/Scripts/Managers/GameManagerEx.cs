@@ -11,7 +11,6 @@ public enum Record
     Done
 }
 
-
 [Serializable]
 public class GameData{
 
@@ -59,6 +58,12 @@ public class GameManagerEx
     int minDelta = 3; //능력치 증분값 최소값
     int maxDelta = 7; //능력치 증분값 최대값+1, 6이라고 보면 됨
 
+    bool didInitData = false;
+    public bool DidInitData
+    {
+        get { return didInitData; }
+    }
+
     public void Init()
     {
         StartData startData = Managers.Data.Start;
@@ -84,7 +89,10 @@ public class GameManagerEx
         Array.Copy(startData.Stats, _gameData.Stats, startData.Stats.Length);
 
 
+        Debug.Log($"현재 스테이지: {Stage}");
         Debug.Log($"스탯 개수: {SaveData.Stats.Length}");
+
+        didInitData = true;
 
     }
 

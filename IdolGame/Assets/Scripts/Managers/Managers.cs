@@ -14,7 +14,7 @@ public class Managers : MonoBehaviour
     SceneManagerEx _scene = new SceneManagerEx();
     DataManager _data = new DataManager();
     GameManagerEx _game = new GameManagerEx();
-    TimeManager _time = new TimeManager();
+    SoundManager _sound = new SoundManager();
     StoryManager _story = new StoryManager();
 
     public static ResourceManager Resource { get { return Instance._resource; } }
@@ -23,7 +23,7 @@ public class Managers : MonoBehaviour
     public static SceneManagerEx Scene { get { return Instance._scene; } }
     public static DataManager Data { get { return Instance._data; } }
     public static GameManagerEx Game { get { return Instance._game; } }
-    public static TimeManager Time { get {  return Instance._time; } }
+    public static SoundManager Sound { get { return Instance._sound; } }
     public static StoryManager Story { get { return Instance._story; } }
 
     #endregion
@@ -108,6 +108,7 @@ public class Managers : MonoBehaviour
                 DontDestroyOnLoad(scene); //삭제 방지
 
                 Game.Init();
+                Sound.Init();
 
             };
 
@@ -115,6 +116,14 @@ public class Managers : MonoBehaviour
         }
 
     }
+/*
+    static void Clear()
+    {
+        Input.Clear(); /
+        Sound.Clear();
+        Scene.Clear();
+        UI.Clear();
+    }*/
 
     private IEnumerator PreloadData()
     {
