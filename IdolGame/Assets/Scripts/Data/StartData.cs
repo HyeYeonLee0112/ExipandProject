@@ -6,6 +6,7 @@ using System.Collections.Generic;
 public class StartData 
 {
     public int stage;
+    public int routine;
     public int day;
 
     public float[] Stats;

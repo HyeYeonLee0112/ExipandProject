@@ -23,23 +23,17 @@ public class GameScene : BaseScene
 
     IEnumerator CoWaitLoad()
     {
-        Debug.Log("로드 대기중");
-
         //데이터 로드true 될때까지 대기
         while (Managers.Data.Loaded() == false)
             yield return null;
 
-        Debug.Log("로드 완료");
         /*        Managers.UI.ShowSceneUI<UI_Title>();
         Managers.UI.ShowPopupUI<UI_TitlePopup>(); */
         Managers.UI.ShowSceneUI<UI_Home>();
 
 
         for (int i = 0; i < 2; i++)
-            Debug.Log($"{i}: {Define.RythmGameSongs[i]}");
-
-        Debug.Log($"스테이지 {Managers.Game.Stage}, Song/{Define.RythmGameSongs[Managers.Game.Stage]}");
-        Debug.Log($"Song/{Define.RythmGameSongs[Managers.Game.Stage]}");
+            Debug.Log($"{i}: {Define.RythmGameSongs[i]}");;
 
         Managers.Sound.Play($"Song/{Define.RythmGameSongs[Managers.Game.Stage]}", Define.Sound.Bgm);
 

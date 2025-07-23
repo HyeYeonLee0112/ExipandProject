@@ -44,6 +44,14 @@ public class Define
         Max,
     }
 
+    public enum Routine
+    {
+        Training1,
+        Weekend,
+        Trainging2,
+        RythmGame,
+    }
+    
 
     #region ≈ÿΩ∫∆Æ
     public const int TitlePopupID = 1001;

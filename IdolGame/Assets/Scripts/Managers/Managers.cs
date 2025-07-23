@@ -107,8 +107,9 @@ public class Managers : MonoBehaviour
 
                 DontDestroyOnLoad(scene); //삭제 방지
 
-                Game.Init();
                 Sound.Init();
+                Game.Init();
+
 
             };
 

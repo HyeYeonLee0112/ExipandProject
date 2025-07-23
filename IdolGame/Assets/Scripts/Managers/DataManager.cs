@@ -139,6 +139,8 @@ public class DataManager
             return false;
         if (ChapterResources == null)
             return false;*/
+
+
         if(Managers.Game.DidInitData == false)
             return false;
 
