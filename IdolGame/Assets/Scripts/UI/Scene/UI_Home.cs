@@ -31,6 +31,9 @@ public class UI_Home : UI_Scene
 
     public override bool Init()
     {
+        Debug.Log($"UI_Home Init------------------- ");
+
+
         if (base.Init() == false)
             return false;
 
@@ -71,13 +74,13 @@ public class UI_Home : UI_Scene
     #region 버튼 함수
     void togglePanel(int panel)
     {
-        //Debug.Log($"전: { (Panels)curPanel} ");
+        Debug.Log($"전: { (Panels)curPanel} ");
 
         GetObject(curPanel).SetActive(false);
         curPanel = panel;
         GetObject(curPanel).SetActive(true);
 
-        //Debug.Log($"후: {(Panels)curPanel} ");
+        Debug.Log($"후: {(Panels)curPanel} ");
 
     }
 

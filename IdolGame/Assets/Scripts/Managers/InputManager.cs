@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -10,10 +10,10 @@ public class InputManager
     
     public void OnUpdate()
     {
-        //¸®½º³Ê ÆĞÅÏ
-        //ÀÔ·Â ÀÕ´ÂÁö Ã¼Å©ÇÏ°í, ÀÖ¾ú´Ù¸é ÀÌº¥Æ®·Î ÀüÆÄ
+        //ë¦¬ìŠ¤ë„ˆ íŒ¨í„´
+        //ì…ë ¥ ì‡ëŠ”ì§€ ì²´í¬í•˜ê³ , ìˆì—ˆë‹¤ë©´ ì´ë²¤íŠ¸ë¡œ ì „íŒŒ
 
-        //¸¶¿ì½ºµç, Å°º¸µåµç ¸ğµç ÀÔ·Â(anyKey) È®ÀÎ
+        //ë§ˆìš°ìŠ¤ë“ , í‚¤ë³´ë“œë“  ëª¨ë“  ì…ë ¥(anyKey) í™•ì¸
         if (Input.anyKey == false)
             return;
         if(KeyAction != null)

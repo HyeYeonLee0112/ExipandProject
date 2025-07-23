@@ -21,7 +21,7 @@ public class EndingScene : BaseScene
         if(Input.GetKeyDown(KeyCode.Escape))
         {
             //씬매니져는 우리가 만든게 아님.
-            Managers.Scene.LoadScene(Define.Scene.Game);
+            Managers.Scene.LoadScene(Define.Scene.GameScene);
         }
     }
     public override void Clear()
