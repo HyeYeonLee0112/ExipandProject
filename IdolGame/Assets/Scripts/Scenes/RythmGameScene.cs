@@ -10,7 +10,7 @@ public class RythmGameScene : BaseScene
         if (!base.Init())
             return false;
 
-        SceneType = Define.Scene.RythmGame;
+        SceneType = Define.Scene.RythmGameScene;
 
         Managers.UI.ShowSceneUI<UI_RythmGameScene>();
 

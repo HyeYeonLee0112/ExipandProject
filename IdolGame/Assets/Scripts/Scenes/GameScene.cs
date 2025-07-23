@@ -10,7 +10,7 @@ public class GameScene : BaseScene
         if(!base.Init())
             return false;
 
-        SceneType = Define.Scene.Game;
+        SceneType = Define.Scene.GameScene;
 
         StartCoroutine(CoWaitLoad());
 
@@ -30,10 +30,6 @@ public class GameScene : BaseScene
         /*        Managers.UI.ShowSceneUI<UI_Title>();
         Managers.UI.ShowPopupUI<UI_TitlePopup>(); */
         Managers.UI.ShowSceneUI<UI_Home>();
-
-
-        for (int i = 0; i < 2; i++)
-            Debug.Log($"{i}: {Define.RythmGameSongs[i]}");;
 
         Managers.Sound.Play($"Song/{Define.RythmGameSongs[Managers.Game.Stage]}", Define.Sound.Bgm);
 

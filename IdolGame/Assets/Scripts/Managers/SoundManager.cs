@@ -1,11 +1,11 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class SoundManager
 {
-    AudioSource[] _audioSources = new AudioSource[(int)Define.Sound.Max]; //¼Ò¸® Àç»ı±â ¹è¿­ => Àç»ı±â Á¾·ù º°(ºê±İ, ÀÌÆåÆ®)·Î set
-    Dictionary<string, AudioClip> _audioClips = new Dictionary<string, AudioClip>(); //È¿°úÀ½ »ç¿îµå (»çÀü ·Îµå)
+    AudioSource[] _audioSources = new AudioSource[(int)Define.Sound.Max]; //ì†Œë¦¬ ì¬ìƒê¸° ë°°ì—´ => ì¬ìƒê¸° ì¢…ë¥˜ ë³„(ë¸Œê¸ˆ, ì´í™íŠ¸)ë¡œ set
+    Dictionary<string, AudioClip> _audioClips = new Dictionary<string, AudioClip>(); //íš¨ê³¼ìŒ ì‚¬ìš´ë“œ (ì‚¬ì „ ë¡œë“œ)
 
     public void Init()
     {
@@ -24,53 +24,53 @@ public class SoundManager
                 go.transform.parent = root.transform;
             }
 
-            _audioSources[(int)Define.Sound.Bgm].loop = true; // bgm Àç»ı±â ¹«ÇÑ Àç»ı
+            _audioSources[(int)Define.Sound.Bgm].loop = true; // bgm ì¬ìƒê¸° ë¬´í•œ ì¬ìƒ
         }
     }
 
     public void Clear()
     {
-        // Àç»ı±â ÀüºÎ Àç»ı ½ºÅ¾, À½¹İ »©±â
+        // ì¬ìƒê¸° ì „ë¶€ ì¬ìƒ ìŠ¤íƒ‘, ìŒë°˜ ë¹¼ê¸°
         foreach (AudioSource audioSource in _audioSources)
         {
             audioSource.clip = null;
             audioSource.Stop();
         }
 
-        // È¿°úÀ½ Dictionary ºñ¿ì±â
+        // íš¨ê³¼ìŒ Dictionary ë¹„ìš°ê¸°
         _audioClips.Clear();
     }
 
-    //»ç¿îµå Àç»ı ¸Ş¼­µå 2-1: ¿Àµğ¿À Å¬¸³ÀÌ ¸Å°³º¯¼ö
+    //ì‚¬ìš´ë“œ ì¬ìƒ ë©”ì„œë“œ 2-1: ì˜¤ë””ì˜¤ í´ë¦½ì´ ë§¤ê°œë³€ìˆ˜
     public void Play(AudioClip audioClip, Define.Sound type = Define.Sound.Bgm, float pitch = 1.0f)
     {
         if (audioClip == null)
             return;
 
-        AudioSource audioSource = _audioSources[(int)type]; //Àç»ı±â
+        AudioSource audioSource = _audioSources[(int)type]; //ì¬ìƒê¸°
 
         if (type == Define.Sound.Bgm)
         {
-            //ºê±İ Àç»ı
+            //ë¸Œê¸ˆ ì¬ìƒ
 
-            //Àç»ı ÁßÀÌ´ø ºê±İ Á¤Áö
+            //ì¬ìƒ ì¤‘ì´ë˜ ë¸Œê¸ˆ ì •ì§€
             if (audioSource.isPlaying == true)
                 audioSource.Stop(); 
 
-            //ÀÔ·Â ¹ŞÀº ºê±İ ¼³Á¤ ¼¼ÆÃ
-            audioSource.pitch = pitch; //¼Óµµ
-            audioSource.clip = audioClip; //À½¹İ
-            audioSource.Play(); //Àç»ı
+            //ì…ë ¥ ë°›ì€ ë¸Œê¸ˆ ì„¤ì • ì„¸íŒ…
+            audioSource.pitch = pitch; //ì†ë„
+            audioSource.clip = audioClip; //ìŒë°˜
+            audioSource.Play(); //ì¬ìƒ
         }
         else
         {
-            //È¿°úÀ½ Àç»ı
-            audioSource.pitch = pitch; //¼Óµµ
-            audioSource.PlayOneShot(audioClip); //È¿°úÀ½ 1È¸ 
+            //íš¨ê³¼ìŒ ì¬ìƒ
+            audioSource.pitch = pitch; //ì†ë„
+            audioSource.PlayOneShot(audioClip); //íš¨ê³¼ìŒ 1íšŒ 
         }
     }
 
-    //»ç¿îµå Àç»ı ¸Ş¼­µå 2-2 : °æ·Î°¡ ¸Å°³º¯¼ö
+    //ì‚¬ìš´ë“œ ì¬ìƒ ë©”ì„œë“œ 2-2 : ê²½ë¡œê°€ ë§¤ê°œë³€ìˆ˜
     public void Play(string path, Define.Sound type = Define.Sound.Effect, float pitch = 1.0f)
     {
         AudioClip audioClip = GetOrAddAudioClip(path, type);
@@ -80,15 +80,15 @@ public class SoundManager
     AudioClip GetOrAddAudioClip(string path, Define.Sound type = Define.Sound.Effect)
     {
         if (path.Contains("3Sounds/") == false)
-            path = $"3Sounds/{path}"; // Sound Æú´õ ¾È¿¡ ÀúÀåµÉ ¼ö ÀÖµµ·Ï
+            path = $"3Sounds/{path}"; // Sound í´ë” ì•ˆì— ì €ì¥ë  ìˆ˜ ìˆë„ë¡
 
         AudioClip audioClip = null;
 
-        if (type == Define.Sound.Bgm) // BGM ¹è°æÀ½¾Ç Å¬¸³ ºÙÀÌ±â
+        if (type == Define.Sound.Bgm) // BGM ë°°ê²½ìŒì•… í´ë¦½ ë¶™ì´ê¸°
         {
             audioClip = Managers.Resource.Load<AudioClip>(path);
         }
-        else // Effect È¿°úÀ½ Å¬¸³ ºÙÀÌ±â
+        else // Effect íš¨ê³¼ìŒ í´ë¦½ ë¶™ì´ê¸°
         {
             if (_audioClips.TryGetValue(path, out audioClip) == false)
             {

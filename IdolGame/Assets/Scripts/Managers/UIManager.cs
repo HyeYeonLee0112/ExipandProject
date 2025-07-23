@@ -1,8 +1,8 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 /*
- 1. sort order°ü¸®
+ 1. sort orderê´€ë¦¬
  */
 public class UIManager 
 {
@@ -13,7 +13,7 @@ public class UIManager
 
     public GameObject Root
     {
-        //Æú´õ Çü½ÄÀ¸·Î Á¤¸®
+        //í´ë” í˜•ì‹ìœ¼ë¡œ ì •ë¦¬
         get
         {
             GameObject root = GameObject.Find("@UI_Root");
@@ -28,7 +28,7 @@ public class UIManager
         Canvas canvas = Util.GetOrAddComponent<Canvas>(go);
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         canvas.overrideSorting = true; 
-        //Äµ¹ö½º 2°³ ÀÌ»ó ÁßÃ¸½Ã, ºÎ¸ğ¿Í °ü°è¾øÀÌ °íÀ¯ÇÑ sorting order°¡Áü
+        //ìº”ë²„ìŠ¤ 2ê°œ ì´ìƒ ì¤‘ì²©ì‹œ, ë¶€ëª¨ì™€ ê´€ê³„ì—†ì´ ê³ ìœ í•œ sorting orderê°€ì§
 
         if(sort)
         {
@@ -45,28 +45,28 @@ public class UIManager
         if (string.IsNullOrEmpty(name))
             name = typeof(T).Name;
 
-        //·ÎÁ÷
+        //ë¡œì§
         GameObject go = Managers.Resource.Instantiate($"UI/Scene/{name}");
         T sceneUI = Util.GetOrAddComponent<T>(go);
         _sceneUI = sceneUI;
 
-        go.transform.SetParent(Root.transform); //Æú´õ Á¤¸® & ºÎ¸ğÁöÁ¤
+        go.transform.SetParent(Root.transform); //í´ë” ì •ë¦¬ & ë¶€ëª¨ì§€ì •
 
         return sceneUI;
 
     }
     public T ShowPopupUI<T>(string name = null) where T : UI_Popup
     {
-        /*ÀÎÀÚ ¼³¸í
-         *T: ±âº» ÀÌ¸§(nameÀÌ nullÀÌ¸é)
-         *name: ÇÁ¸®ÆÕ ÀÌ¸§, ¿É¼Ç
+        /*ì¸ì ì„¤ëª…
+         *T: ê¸°ë³¸ ì´ë¦„(nameì´ nullì´ë©´)
+         *name: í”„ë¦¬íŒ¹ ì´ë¦„, ì˜µì…˜
          */
 
-        //¿¹¿ÜÃ³¸®
+        //ì˜ˆì™¸ì²˜ë¦¬
         if (string.IsNullOrEmpty(name))
             name = typeof(T).Name;
 
-        //·ÎÁ÷
+        //ë¡œì§
         GameObject go = Managers.Resource.Instantiate($"UI/Popup/{name}");
         T popup = Util.GetOrAddComponent<T>(go);
 
@@ -81,7 +81,7 @@ public class UIManager
 
     public void ClosePopupUI(UI_Popup popup)
     {
-        //¸í½ÃÀûÀ¸·Î È®ÀÎÇØ¼­ »èÁ¦ÇÏ´Â ¹öÀü
+        //ëª…ì‹œì ìœ¼ë¡œ í™•ì¸í•´ì„œ ì‚­ì œí•˜ëŠ” ë²„ì „
         if (_popupStack.Count == 0) return;
 
         if (_popupStack.Peek() != popup)
@@ -92,7 +92,7 @@ public class UIManager
 
     public void ClosePopupUI()
     {
-        //¿¹¿ÜÃ³¸®: Á¾·á
+        //ì˜ˆì™¸ì²˜ë¦¬: ì¢…ë£Œ
         if (_popupStack.Count == 0) return;
 
         UI_Popup popup = _popupStack.Pop();

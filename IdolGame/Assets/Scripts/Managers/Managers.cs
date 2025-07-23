@@ -42,24 +42,14 @@ public class Managers : MonoBehaviour
     public static string savePath;
     public static bool IsPreloaded { get; private set; } = false;
 
-    public static string GetText(int id)
-    {
-        // 1?. 주어진 ID에 해당하는 텍스트 데이터를 가져옴
-        if (Managers.Data.UITexts.TryGetValue(id, out UITextData value) == false)
-        {
-            Debug.Log($"{id}의 텍스트 값 없어서 못넣음");
-            return ""; // ID가 존재하지 않으면 빈 문자열 반환
+    public static GameObject scene;
 
-        }
-
-        return value.kor;
-    }
-
-    public static IEnumerator StartCoroutineStatic(IEnumerator coroutine)
+/*    public static IEnumerator StartCoroutineStatic(IEnumerator coroutine)
     {
         if (Instance != null)
             yield return _instance.StartCoroutine(coroutine);
-    }
+    }*/
+
 
 
     void Start()
@@ -95,20 +85,23 @@ public class Managers : MonoBehaviour
 
             init += () =>
             {
-                GameObject scene = GameObject.Find("@Scene");
+
+
+                Sound.Init();
+                Game.Init();
+
+                scene = GameObject.Find("@Scene");
                 if (scene == null)
                 {
                     scene = new GameObject { name = "@Scene" };
 
-                    //추후 수정 필요
-                    scene.AddComponent<GameScene>(); //오류 발생 예견
+                    //scene.AddComponent<GameScene>(); //오류 발생 예견
 
+                    Scene.LoadScene(Define.Scene.GameScene);
                 }
 
-                DontDestroyOnLoad(scene); //삭제 방지
 
-                Sound.Init();
-                Game.Init();
+                DontDestroyOnLoad(scene); //삭제 방지
 
 
             };
@@ -139,5 +132,18 @@ public class Managers : MonoBehaviour
         init.Invoke();
     }
 
+    //이건 왜 여기에 있을까
+    public static string GetText(int id)
+    {
+        // 1?. 주어진 ID에 해당하는 텍스트 데이터를 가져옴
+        if (Managers.Data.UITexts.TryGetValue(id, out UITextData value) == false)
+        {
+            Debug.Log($"{id}의 텍스트 값 없어서 못넣음");
+            return ""; // ID가 존재하지 않으면 빈 문자열 반환
+
+        }
+
+        return value.kor;
+    }
 }
 

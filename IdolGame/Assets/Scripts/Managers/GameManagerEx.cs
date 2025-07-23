@@ -132,6 +132,20 @@ public class GameManagerEx
                 ++Routine;
                 break;
 
+            case (int)Define.Routine.Weekend:
+                Managers.UI.CloseSceneUI();
+                Managers.UI.ShowSceneUI<UI_Home>();
+                ++Routine;
+                break;
+
+            case (int)Define.Routine.Trainging2:
+                //æ¿√º¿Œ¡ˆ
+                Managers.Scene.LoadScene(Define.Scene.RythmGameScene);
+/*                Managers.UI.CloseSceneUI();
+                Managers.UI.ShowSceneUI<UI_Home>();*/
+                ++Routine;
+                break;
+
             case (int)Define.Routine.RythmGame:
                 Routine = (int)Define.Routine.Training1;
                 ++Stage;
