@@ -141,14 +141,20 @@ public class GameManagerEx
             case (int)Define.Routine.Trainging2:
                 //씬체인지
                 Managers.Scene.LoadScene(Define.Scene.RythmGameScene);
-/*                Managers.UI.CloseSceneUI();
-                Managers.UI.ShowSceneUI<UI_Home>();*/
                 ++Routine;
                 break;
 
             case (int)Define.Routine.RythmGame:
+                //엔딩 분기 판단 필요
+
+
                 Routine = (int)Define.Routine.Training1;
                 ++Stage;
+
+
+                Managers.Scene.LoadScene(Define.Scene.GameScene);
+
+
                 break;
         }
 

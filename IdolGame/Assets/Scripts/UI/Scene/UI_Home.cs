@@ -31,7 +31,7 @@ public class UI_Home : UI_Scene
 
     public override bool Init()
     {
-        Debug.Log($"UI_Home Init_-------------------- ");
+        Debug.Log($"UI_Home Init------------------- ");
 
 
         if (base.Init() == false)

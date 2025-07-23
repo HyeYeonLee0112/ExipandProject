@@ -12,8 +12,12 @@ public class RythmGameScene : BaseScene
 
         SceneType = Define.Scene.RythmGameScene;
 
-        Managers.UI.ShowSceneUI<UI_RythmGameScene>();
+        Debug.Log("RythmGameScene √ ±‚»≠--------------------------------------------------");
 
+        Managers.UI.CloseAllPopupUI();
+        Managers.UI.CloseSceneUI();
+        Managers.UI.ShowSceneUI<UI_RythmGameScene>();
+  
         Managers.Sound.Play($"Song/{Define.RythmGameSongs[Managers.Game.Stage]}", Define.Sound.Bgm);
 
         return true;
@@ -21,7 +25,7 @@ public class RythmGameScene : BaseScene
 
     public override void Clear()
     {
-
+        Destroy(this); 
     }
  
     

@@ -62,7 +62,7 @@ public class SubUI_Schedule : UI_Popup
 
     void ExecuteButtonFunc(PointerEventData e)
     {
-
+        Debug.Log("´©¸§");
         Managers.Game.RoutineExcute();
     }
 }
