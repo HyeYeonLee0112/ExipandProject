@@ -95,9 +95,9 @@ public class Managers : MonoBehaviour
                 {
                     scene = new GameObject { name = "@Scene" };
 
-                    //scene.AddComponent<GameScene>(); //오류 발생 예견
+                    scene.AddComponent<GameScene>(); //오류 발생 예견
 
-                    Scene.LoadScene(Define.Scene.GameScene);
+                    //Scene.LoadScene(Define.Scene.GameScene);
                 }
 
 
