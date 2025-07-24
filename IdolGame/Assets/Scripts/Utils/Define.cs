@@ -72,6 +72,16 @@ public class Define
         "인성"
     };
 
+    public static readonly string[] StartSceneText = {
+        "Idol Debut Diary",
+        "100%",
+        "100%",
+        "100%",
+        "게임 시작",
+        "게임 설정",
+        "나가기"
+    };
+
     //public const int MAX_ENDING_COUNT = 10;
     #endregion
 
