@@ -7,6 +7,7 @@ using UnityEngine.EventSystems;
 
 public class UI_TitleScene : UI_Scene
 {
+    #region Enum
     enum Btns
     {
         StartButton,
@@ -33,6 +34,7 @@ public class UI_TitleScene : UI_Scene
         BGMText,
         SEText,
     }
+    #endregion
 
     public override bool Init()
     {
@@ -55,7 +57,6 @@ public class UI_TitleScene : UI_Scene
             Get<Slider>(i).value = 100f; //슬라이더 100으로
         }
 
-        Debug.Log($"{_objects[typeof(Button)].Length}개");
         AddUIEvent(GetButton(0).gameObject,StartButton);
         AddUIEvent(GetButton(1).gameObject,SettingButton);
         AddUIEvent(GetButton(2).gameObject, ExitButton);
@@ -63,7 +64,7 @@ public class UI_TitleScene : UI_Scene
         // 슬라이더 값 변경 이벤트 연결
         Get<Slider>((int)Sliders.VolumeSlider).onValueChanged.AddListener((value) => {
             GetText((int)Texts.VolumeText).text = $"{Mathf.RoundToInt(value)}%";
-            // 여기에 효과음 볼륨 조절 코드 추가
+            // 여기에 전체 볼륨 조절 코드 추가
         });
         Get<Slider>((int)Sliders.BGMSlider).onValueChanged.AddListener((value) => {
             GetText((int)Texts.VolumeText).text = $"{Mathf.RoundToInt(value)}%";
@@ -75,6 +76,7 @@ public class UI_TitleScene : UI_Scene
         });
         return true;
     }
+    #region 버튼 함수
     void StartButton(PointerEventData e) {
         Debug.Log("시작 버튼");
     }
@@ -86,5 +88,5 @@ public class UI_TitleScene : UI_Scene
     {
         GetObject((int)Panels.Panel).SetActive(false);
     }
-
+    #endregion
 }
