@@ -1,10 +1,7 @@
 using System;
 using System.IO;
 using UnityEngine;
-<<<<<<< HEAD
 using static UnityEditor.ShaderGraph.Internal.KeywordDependentCollection;
-=======
->>>>>>> 9396563d14d96ba4cabbde1639f74fc462d1422c
 
 [Serializable]
 public enum Record
@@ -15,18 +12,11 @@ public enum Record
     Done
 }
 
-<<<<<<< HEAD
-=======
-
->>>>>>> 9396563d14d96ba4cabbde1639f74fc462d1422c
 [Serializable]
 public class GameData{
 
     public int stage;
-<<<<<<< HEAD
     public int routine;
-=======
->>>>>>> 9396563d14d96ba4cabbde1639f74fc462d1422c
     public int day;
 
     public float[] Stats;
@@ -59,15 +49,12 @@ public class GameManagerEx
         set { _gameData.day = value; }
     }
 
-<<<<<<< HEAD
     public int Routine
     {
         get { return _gameData.routine; }
         set { _gameData.routine = value; }
     }
 
-=======
->>>>>>> 9396563d14d96ba4cabbde1639f74fc462d1422c
     public float[] Stats 
     {
         get { return _gameData.Stats; }
@@ -79,7 +66,6 @@ public class GameManagerEx
     int minDelta = 3; //능력치 증분값 최소값
     int maxDelta = 7; //능력치 증분값 최대값+1, 6이라고 보면 됨
 
-<<<<<<< HEAD
     bool didInitData = false;
     public bool DidInitData
     {
@@ -100,20 +86,6 @@ public class GameManagerEx
         //2. 게임 로드: 새 게임 데이터로 로드
         StartData startData = Managers.Data.Start;
         
-=======
-    public void Init()
-    {
-        StartData startData = Managers.Data.Start;
-
-        
-        if(startData == null )
-        {
-            Debug.Log("[GameManagerEx] StartData가 로드되지 않았습니다!");
-            return;
-        }
-
-
->>>>>>> 9396563d14d96ba4cabbde1639f74fc462d1422c
 
         //startData 초기화
         startData.Stats = new float[(int)Define.StatType.Max];
@@ -121,7 +93,6 @@ public class GameManagerEx
 
         //***********************
         //_gameData 초기화 : 시작 데이터 복사
-<<<<<<< HEAD
         Stage = startData.stage;
         Routine = startData.routine;
         Day = startData.day;
@@ -186,15 +157,6 @@ public class GameManagerEx
 
                 break;
         }
-=======
-        _gameData.stage = startData.stage;
-        _gameData.day = startData.day;
-        _gameData.Stats = new float[(int)Define.StatType.Max];
-        Array.Copy(startData.Stats, _gameData.Stats, startData.Stats.Length);
-
-
-        Debug.Log($"스탯 개수: {SaveData.Stats.Length}");
->>>>>>> 9396563d14d96ba4cabbde1639f74fc462d1422c
 
     }
 

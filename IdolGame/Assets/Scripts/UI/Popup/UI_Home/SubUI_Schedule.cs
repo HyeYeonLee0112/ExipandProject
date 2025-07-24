@@ -17,10 +17,7 @@ public class SubUI_Schedule : UI_Popup
         VisualButton,
         PersonalityButton,
         ExitButton,
-<<<<<<< HEAD
         ExecuteButton,
-=======
->>>>>>> 9396563d14d96ba4cabbde1639f74fc462d1422c
     }
     #endregion
 
@@ -38,14 +35,7 @@ public class SubUI_Schedule : UI_Popup
             GetText(i).text = Define.StatText[i];
 
         //버튼 초기화
-<<<<<<< HEAD
 
-=======
-        AddUIEvent(GetButton((int)Btns.ExitButton).gameObject,
-            (PointerEventData e) => {
-                UI_Home.tabToHome?.Invoke(); }
-        );
->>>>>>> 9396563d14d96ba4cabbde1639f74fc462d1422c
 
         for (int i = 0; i < (int)Define.StatType.Max; ++i)
         {
@@ -56,7 +46,6 @@ public class SubUI_Schedule : UI_Popup
             );
         }
 
-<<<<<<< HEAD
         AddUIEvent(GetButton((int)Btns.ExitButton).gameObject,
             (PointerEventData e) => {
                 UI_Home.tabToHome?.Invoke();
@@ -76,9 +65,4 @@ public class SubUI_Schedule : UI_Popup
         Debug.Log("누름");
         Managers.Game.RoutineExcute();
     }
-=======
-
-        return true;
-    }
->>>>>>> 9396563d14d96ba4cabbde1639f74fc462d1422c
 }

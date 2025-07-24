@@ -42,19 +42,12 @@ public class DataManager
         TextAsset _textAsset = Managers.Resource.Load<TextAsset>($"{JsonPath}/StartData");
         Start = JsonUtility.FromJson<StartData>(_textAsset.text);
 
-<<<<<<< HEAD
 /*        if(Util.IsNull(Start, "스타트 데이터") == false)
         {
             Debug.Log($"{Start.stage}스테이지");
         }*/
 
 
-=======
-        if(Util.IsNull(Start, "스타트 데이터") == false)
-        {
-            Debug.Log($"{Start}");
-        }
->>>>>>> 9396563d14d96ba4cabbde1639f74fc462d1422c
         /*
 
         yield return Managers.StartCoroutineStatic(LoadData("UITextData", (json) =>
@@ -132,7 +125,6 @@ public class DataManager
         yield break;
     }
 
-<<<<<<< HEAD
     public bool Loaded()
     {
         if (Start == null)
@@ -155,8 +147,6 @@ public class DataManager
         return true;
     }
 
-=======
->>>>>>> 9396563d14d96ba4cabbde1639f74fc462d1422c
     /*IEnumerator SaveSheetToJson(string sheetName)
     {
         string url = googleSheetsBaseUrl + "?sheet=" + sheetName;

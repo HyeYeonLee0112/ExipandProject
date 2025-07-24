@@ -3,7 +3,8 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 2
-  tags: []
+  tags:
+  - Note
   layers:
   - Default
   - TransparentFX
@@ -38,6 +39,36 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: Background
+    uniqueID: 4085665771
+    locked: 0
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: New Layer 2
+    uniqueID: 3018215931
+    locked: 0
+  - name: New Layer 3
+    uniqueID: 66276459
+    locked: 0
+  - name: New Layer 4
+    uniqueID: 2724288319
+    locked: 0
+  - name: New Layer 5
+    uniqueID: 567194387
+    locked: 0
+  - name: New Layer 6
+    uniqueID: 4230150507
+    locked: 0
+  - name: New Layer 7
+    uniqueID: 2224245489
+    locked: 0
+  - name: New Layer 8
+    uniqueID: 804221919
+    locked: 0
+  - name: New Layer 9
+    uniqueID: 1010705215
+    locked: 0
+  - name: New Layer 10
+    uniqueID: 2621841539
     locked: 0

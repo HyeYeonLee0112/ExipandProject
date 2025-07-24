@@ -24,14 +24,6 @@ public class UI_Home : UI_Scene
         BasicPanel,
 
     }
-<<<<<<< HEAD
-=======
-    enum Texts
-    {
-        TimeText
-
-    }
->>>>>>> 9396563d14d96ba4cabbde1639f74fc462d1422c
     #endregion
 
     int curPanel = (int)Panels.BasicPanel; //현재 켜진 패널
@@ -39,12 +31,9 @@ public class UI_Home : UI_Scene
 
     public override bool Init()
     {
-<<<<<<< HEAD
         Debug.Log($"UI_Home Init------------------- ");
 
 
-=======
->>>>>>> 9396563d14d96ba4cabbde1639f74fc462d1422c
         if (base.Init() == false)
             return false;
 
@@ -54,23 +43,11 @@ public class UI_Home : UI_Scene
         Bind<GameObject>(typeof(Panels), true);
         Bind<Button>(typeof(Btns), true);
         BindNested<TextMeshProUGUI>(typeof(Btns), "Text (TMP)", true);
-<<<<<<< HEAD
-=======
-        //Bind<TextMeshProUGUI>(typeof(Texts), true);
->>>>>>> 9396563d14d96ba4cabbde1639f74fc462d1422c
 
         //초기화
         for (int i = 0; i < Util.GetEnumSize<Btns>(); ++i)
             GetText(i).text = Define.HomeButtonText[i];
 
-<<<<<<< HEAD
-=======
-        // Panels 텍스트 초기화
-        Transform basicPanel = GetObject((int)Panels.BasicPanel).transform;
-        TextMeshProUGUI timeText = basicPanel.GetComponentInChildren<TextMeshProUGUI>();
-
-
->>>>>>> 9396563d14d96ba4cabbde1639f74fc462d1422c
         for (int i = 0; i < Util.GetEnumSize<Btns>(); ++i)
         {
             int idx = i; // 람다(익명함수) 매개변수 캡처
@@ -97,21 +74,13 @@ public class UI_Home : UI_Scene
     #region 버튼 함수
     void togglePanel(int panel)
     {
-<<<<<<< HEAD
         Debug.Log($"전: { (Panels)curPanel} ");
-=======
-        //Debug.Log($"전: { (Panels)curPanel} ");
->>>>>>> 9396563d14d96ba4cabbde1639f74fc462d1422c
 
         GetObject(curPanel).SetActive(false);
         curPanel = panel;
         GetObject(curPanel).SetActive(true);
 
-<<<<<<< HEAD
         Debug.Log($"후: {(Panels)curPanel} ");
-=======
-        //Debug.Log($"후: {(Panels)curPanel} ");
->>>>>>> 9396563d14d96ba4cabbde1639f74fc462d1422c
 
     }
 
