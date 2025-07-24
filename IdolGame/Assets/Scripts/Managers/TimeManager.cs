@@ -22,7 +22,7 @@ public class TimeManager
     public int minute;
 
     public float delta;
-    public int timeWeight = 2;
+    public int timeWeight = 200;
 
     int testIndex = 0; //평가 발생 횟수
     readonly int[] testDays = { 7, 14, 21, 28 }; // 평가 발생일
@@ -68,7 +68,7 @@ public class TimeManager
     public void EventCheck()
     {
         //평가 체크
-        int curDay = Managers.Time.day;
+        int curDay = Managers.Time.day;//현재 날짜 받기
         if (testIndex < testDays.Length && curDay >= testDays[testIndex])
         {
             TriggerEvent(testIndex + 1);

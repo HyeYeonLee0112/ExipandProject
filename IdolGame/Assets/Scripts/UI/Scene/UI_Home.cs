@@ -24,6 +24,11 @@ public class UI_Home : UI_Scene
         BasicPanel,
 
     }
+    enum Texts
+    {
+        TimeText
+
+    }
     #endregion
 
     int curPanel = (int)Panels.BasicPanel; //현재 켜진 패널
@@ -40,10 +45,16 @@ public class UI_Home : UI_Scene
         Bind<GameObject>(typeof(Panels), true);
         Bind<Button>(typeof(Btns), true);
         BindNested<TextMeshProUGUI>(typeof(Btns), "Text (TMP)", true);
+        //Bind<TextMeshProUGUI>(typeof(Texts), true);
 
         //초기화
         for (int i = 0; i < Util.GetEnumSize<Btns>(); ++i)
             GetText(i).text = Define.HomeButtonText[i];
+
+        // Panels 텍스트 초기화
+        Transform basicPanel = GetObject((int)Panels.BasicPanel).transform;
+        TextMeshProUGUI timeText = basicPanel.GetComponentInChildren<TextMeshProUGUI>();
+
 
         for (int i = 0; i < Util.GetEnumSize<Btns>(); ++i)
         {

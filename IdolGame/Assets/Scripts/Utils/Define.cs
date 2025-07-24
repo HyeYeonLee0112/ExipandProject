@@ -38,6 +38,8 @@ public class Define
             "헤메코",
             "SNS",
     };
+    public static string[] TimePanelText = {
+            $"Day: {Managers.Game.Day}Stage: {Managers.Game.Stage}" };
     public static readonly string[] StatText = {
         "보컬",
         "댄스",
@@ -46,6 +48,8 @@ public class Define
         "비주얼",
         "인성"
     };
+
+
 
     //public const int MAX_ENDING_COUNT = 10;
 
