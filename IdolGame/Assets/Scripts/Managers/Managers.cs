@@ -5,7 +5,11 @@ using UnityEngine;
 public class Managers : MonoBehaviour
 {
     #region 0. Instance
+<<<<<<< HEAD
     static Managers _instance; //Ïú†ÏùºÏÑ± Î≥¥Ïû•
+=======
+    static Managers _instance; //¿Ø¿œº∫ ∫∏¿Â
+>>>>>>> 9396563d14d96ba4cabbde1639f74fc462d1422c
     public static Managers Instance { get { Init(); return _instance; } }
 
     InputManager _input = new InputManager();
@@ -14,7 +18,11 @@ public class Managers : MonoBehaviour
     SceneManagerEx _scene = new SceneManagerEx();
     DataManager _data = new DataManager();
     GameManagerEx _game = new GameManagerEx();
+<<<<<<< HEAD
     SoundManager _sound = new SoundManager();
+=======
+    TimeManager _time = new TimeManager();
+>>>>>>> 9396563d14d96ba4cabbde1639f74fc462d1422c
     StoryManager _story = new StoryManager();
 
     public static ResourceManager Resource { get { return Instance._resource; } }
@@ -23,12 +31,20 @@ public class Managers : MonoBehaviour
     public static SceneManagerEx Scene { get { return Instance._scene; } }
     public static DataManager Data { get { return Instance._data; } }
     public static GameManagerEx Game { get { return Instance._game; } }
+<<<<<<< HEAD
     public static SoundManager Sound { get { return Instance._sound; } }
+=======
+    public static TimeManager Time { get {  return Instance._time; } }
+>>>>>>> 9396563d14d96ba4cabbde1639f74fc462d1422c
     public static StoryManager Story { get { return Instance._story; } }
 
     #endregion
 
+<<<<<<< HEAD
     #region ÎîîÎ≤ÑÍπÖ Î™®Îìú Í¥ÄÎ¶¨
+=======
+    #region µπˆ±Î ∏µÂ ∞¸∏Æ
+>>>>>>> 9396563d14d96ba4cabbde1639f74fc462d1422c
     [Header("Data")]
     public bool Write = false;
 
@@ -42,6 +58,7 @@ public class Managers : MonoBehaviour
     public static string savePath;
     public static bool IsPreloaded { get; private set; } = false;
 
+<<<<<<< HEAD
     public static GameObject scene;
 
 /*    public static IEnumerator StartCoroutineStatic(IEnumerator coroutine)
@@ -49,14 +66,39 @@ public class Managers : MonoBehaviour
         if (Instance != null)
             yield return _instance.StartCoroutine(coroutine);
     }*/
+=======
+    public static string GetText(int id)
+    {
+        // 1?. ¡÷æÓ¡¯ IDø° «ÿ¥Á«œ¥¬ ≈ÿΩ∫∆Æ µ•¿Ã≈Õ∏¶ ∞°¡Æø»
+        if (Managers.Data.UITexts.TryGetValue(id, out UITextData value) == false)
+        {
+            Debug.Log($"{id}¿« ≈ÿΩ∫∆Æ ∞™ æ¯æÓº≠ ∏¯≥÷¿Ω");
+            return ""; // ID∞° ¡∏¿Á«œ¡ˆ æ ¿∏∏È ∫Û πÆ¿⁄ø≠ π›»Ø
+
+        }
+
+        return value.kor;
+    }
+
+    public static IEnumerator StartCoroutineStatic(IEnumerator coroutine)
+    {
+        if (Instance != null)
+            yield return _instance.StartCoroutine(coroutine);
+    }
+>>>>>>> 9396563d14d96ba4cabbde1639f74fc462d1422c
 
 
     void Start()
     {
         savePath = Application.persistentDataPath + "/SaveData.json";
 
+<<<<<<< HEAD
         //ÏûÑÏãúÏ†ÅÏúºÎ°ú Ïó¨Í∏∞Ïóê Îë†..
         //ÎÇòÏ§ëÏóê Í≤åÏûÑ Î°úÎìúÌïòÎäî Î∂ÄÎ∂ÑÏúºÎ°ú ÏïÑÎûò ÏΩîÎìú Ïù¥Îèô ÌïÑÏöîÌï† Í±∞ Í∞ôÏùå
+=======
+        //¿”Ω√¿˚¿∏∑Œ ø©±‚ø° µ“..
+        //≥™¡ﬂø° ∞‘¿” ∑ŒµÂ«œ¥¬ ∫Œ∫–¿∏∑Œ æ∆∑° ƒ⁄µÂ ¿Ãµø « ø‰«“ ∞≈ ∞∞¿Ω
+>>>>>>> 9396563d14d96ba4cabbde1639f74fc462d1422c
         StartCoroutine(PreloadData());
 
         Init();
@@ -68,13 +110,18 @@ public class Managers : MonoBehaviour
 
         if (_instance == null)
         {
+<<<<<<< HEAD
 
             GameObject go = GameObject.Find("@Managers");
 
+=======
+            GameObject go = GameObject.Find("@Managers");
+>>>>>>> 9396563d14d96ba4cabbde1639f74fc462d1422c
             if (go == null)
             {
                 go = new GameObject { name = "@Managers" };
                 go.AddComponent<Managers>();
+<<<<<<< HEAD
                 Debug.Log("Îß§ÎãàÏ†ÄÏä§ ÏÉùÏÑ±");
 
 
@@ -91,22 +138,34 @@ public class Managers : MonoBehaviour
 
 
 
+=======
+            }
+
+
+
+            DontDestroyOnLoad(go); //ªË¡¶ πÊ¡ˆ
+>>>>>>> 9396563d14d96ba4cabbde1639f74fc462d1422c
 
             _instance = go.GetComponent<Managers>();
 
 
             init += () =>
             {
+<<<<<<< HEAD
 
 
                 Sound.Init();
                 Game.Init();
 
                 scene = GameObject.Find("@Scene");
+=======
+                GameObject scene = GameObject.Find("@Scene");
+>>>>>>> 9396563d14d96ba4cabbde1639f74fc462d1422c
                 if (scene == null)
                 {
                     scene = new GameObject { name = "@Scene" };
 
+<<<<<<< HEAD
                     scene.AddComponent<GameScene>(); //Ïò§Î•ò Î∞úÏÉù ÏòàÍ≤¨
 
                     //Scene.LoadScene(Define.Scene.GameScene);
@@ -125,6 +184,16 @@ public class Managers : MonoBehaviour
 
                 DontDestroyOnLoad(scene); //ÏÇ≠Ï†ú Î∞©ÏßÄ
 
+=======
+                    //√ﬂ»ƒ ºˆ¡§ « ø‰
+                    scene.AddComponent<GameScene>(); //ø¿∑˘ πﬂª˝ øπ∞ﬂ
+
+                }
+
+                DontDestroyOnLoad(scene); //ªË¡¶ πÊ¡ˆ
+
+                Game.Init();
+>>>>>>> 9396563d14d96ba4cabbde1639f74fc462d1422c
 
             };
 
@@ -132,6 +201,7 @@ public class Managers : MonoBehaviour
         }
 
     }
+<<<<<<< HEAD
 /*
     static void Clear()
     {
@@ -140,12 +210,15 @@ public class Managers : MonoBehaviour
         Scene.Clear();
         UI.Clear();
     }*/
+=======
+>>>>>>> 9396563d14d96ba4cabbde1639f74fc462d1422c
 
     private IEnumerator PreloadData()
     {
         if (IsPreloaded == true) 
             yield break;
 
+<<<<<<< HEAD
         Debug.Log("Îç∞Ïù¥ÌÑ∞ Ïù¥Îãõ");
         yield return Data.Init(); // Îç∞Ïù¥ÌÑ∞ Îß§ÎãàÏ†Ä Ï¥àÍ∏∞Ìôî (ÎπÑÎèôÍ∏∞ Î°úÎî©)
         IsPreloaded = true; // ÌîÑÎ¶¨Î°úÎî© ÏôÑÎ£å ÌîåÎûòÍ∑∏ ÏÑ§Ï†ï
@@ -167,5 +240,15 @@ public class Managers : MonoBehaviour
 
         return value.kor;
     }
+=======
+        Debug.Log("µ•¿Ã≈Õ ¿Ã¥÷");
+        yield return Data.Init(); // µ•¿Ã≈Õ ∏≈¥œ¿˙ √ ±‚»≠ (∫Òµø±‚ ∑Œµ˘)
+        IsPreloaded = true; // «¡∏Æ∑Œµ˘ øœ∑· «√∑°±◊ º≥¡§
+        UI.CloseSceneUI();
+
+        init.Invoke();
+    }
+
+>>>>>>> 9396563d14d96ba4cabbde1639f74fc462d1422c
 }
 

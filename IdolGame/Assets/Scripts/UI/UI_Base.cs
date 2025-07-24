@@ -94,6 +94,14 @@ public abstract class UI_Base : MonoBehaviour
     #endregion
 
     #region Get계열함수
+<<<<<<< HEAD
+=======
+    protected void GetTexts(int startEnum, int endEnum, int startDefine)
+    {
+        for (int textID = startEnum; textID <= endEnum; textID++)
+            GetText(textID).text = Managers.GetText(startDefine + (textID - startEnum));
+    }
+>>>>>>> 9396563d14d96ba4cabbde1639f74fc462d1422c
 
     protected T Get<T>(int idx) where T : UnityEngine.Object
     {
@@ -140,11 +148,14 @@ public abstract class UI_Base : MonoBehaviour
         }
     }
 
+<<<<<<< HEAD
     protected void GetTexts(int startEnum, int endEnum, int startDefine)
     {
         for (int textID = startEnum; textID <= endEnum; textID++)
             GetText(textID).text = Managers.GetText(startDefine + (textID - startEnum));
     }
+=======
+>>>>>>> 9396563d14d96ba4cabbde1639f74fc462d1422c
     #endregion
 
 
@@ -185,6 +196,9 @@ public abstract class UI_Base : MonoBehaviour
 
     }
 
+<<<<<<< HEAD
+
+=======
     public virtual void Bind()
     {
     }
@@ -192,6 +206,7 @@ public abstract class UI_Base : MonoBehaviour
     public virtual void Gets()
     {
     }
+>>>>>>> 9396563d14d96ba4cabbde1639f74fc462d1422c
     
 
 }

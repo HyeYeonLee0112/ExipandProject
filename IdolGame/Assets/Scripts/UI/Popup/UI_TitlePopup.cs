@@ -39,14 +39,14 @@ public class UI_TitlePopup : UI_Popup
 
     }
 
-    public override void Bind()
+    public void Bind()
     {
         //typeof(시리즈)는 enum을 반환한다
         Bind<Button>(typeof(Buttons));
         Bind<TextMeshProUGUI>(typeof(Texts));
     }
 
-    public override void Gets()
+    public void Gets()
     {
         GetButton((int)Buttons.startBtn).gameObject.AddUIEvent(OnStartBtnClicked);
         GetButton((int)Buttons.loadBtn).gameObject.AddUIEvent(OnLoadBtnClicked);
@@ -76,7 +76,7 @@ public class UI_TitlePopup : UI_Popup
 
     public void startNewGame()
     {
-        Managers.Game.Init();
+        //Managers.Game.Init();
         Managers.Game.SaveGame();
         //Managers.Time.Init();
         //Managers.Data.Init();
