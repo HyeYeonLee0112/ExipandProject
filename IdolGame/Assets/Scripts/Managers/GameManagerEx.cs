@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.IO;
 using UnityEngine;
 using static UnityEditor.ShaderGraph.Internal.KeywordDependentCollection;
@@ -6,7 +6,7 @@ using static UnityEditor.ShaderGraph.Internal.KeywordDependentCollection;
 [Serializable]
 public enum Record
 {
-    //Ä¿½ºÅÍ¸¶ÀÌÂ¡ ÇÊ¿ä
+    //ì»¤ìŠ¤í„°ë§ˆì´ì§• í•„ìš”
     None,
     Uncheck,
     Done
@@ -20,22 +20,45 @@ public class GameData{
     public int day;
 
     public float[] Stats;
+    public float stress;
     
+    public _CharacterData Character;
+
+    public SongData Song;
 
 }
 
 public class GameManagerEx
 {
     GameData _gameData = new GameData();
+    
+    #region Settings
+    private float _bgmVolume = 1f;
+    private float _effectVolume = 1f;
+
+    public float BgmVolume
+    {
+        get { return _bgmVolume; }
+        set { _bgmVolume = value; }
+    }
+
+    public float EffectVolume
+    {
+        get { return _effectVolume; }
+        set { _effectVolume = value; }
+    }
+    #endregion
+
     public GameData SaveData 
     { 
         get { return _gameData; } 
         set { _gameData = value; } 
     }
 
-    public int gameSpeed = 1;//ÀÓ½Ã 
 
-    #region _gameDataÀÇ getter&setter
+    public int gameSpeed = 1;//ì„ì‹œ 
+
+    #region _gameDataì˜ getter&setter
 
     public int Stage
     {
@@ -60,11 +83,29 @@ public class GameManagerEx
         get { return _gameData.Stats; }
         set { _gameData.Stats = value;}
     }
+    
+    public float Stress
+    {
+        get { return _gameData.stress; }
+        set { _gameData.stress = value; }
+    }
+
+    public SongData Song
+    {
+        get { return _gameData.Song; }
+        set { _gameData.Song = value; }
+    }
+
+    public _CharacterData Character
+    {
+        get { return _gameData.Character; }
+        set { _gameData.Character = value; }
+    }
     #endregion
 
-    int maxValue = 100; //´É·ÂÄ¡ ÃÖ´ë°ª
-    int minDelta = 3; //´É·ÂÄ¡ ÁõºĞ°ª ÃÖ¼Ò°ª
-    int maxDelta = 7; //´É·ÂÄ¡ ÁõºĞ°ª ÃÖ´ë°ª+1, 6ÀÌ¶ó°í º¸¸é µÊ
+    int maxValue = 100; //ëŠ¥ë ¥ì¹˜ ìµœëŒ€ê°’
+    int minDelta = 3; //ëŠ¥ë ¥ì¹˜ ì¦ë¶„ê°’ ìµœì†Œê°’
+    int maxDelta = 7; //ëŠ¥ë ¥ì¹˜ ì¦ë¶„ê°’ ìµœëŒ€ê°’+1, 6ì´ë¼ê³  ë³´ë©´ ë¨
 
     bool didInitData = false;
     public bool DidInitData
@@ -74,30 +115,19 @@ public class GameManagerEx
 
     public void Init()
     {
-        //1. °ÔÀÓ ·Îµå: ÀÌÀü ÀúÀå µ¥ÀÌÅÍ ·Îµå
+        //1. ê²Œì„ ë¡œë“œ: ì´ì „ ì €ì¥ ë°ì´í„° ë¡œë“œ
         if(LoadGame() == true)
         {
-            Debug.Log("ÀúÀåµÈ ¹öÀüÀÌ ÀÖ¾î");
+            Debug.Log("ì €ì¥ëœ ë²„ì „ì´ ìˆì–´");
+            //ì €ì¥ëœ ë²„ì „ ë°ì´í„° ë®ì–´ ì“°ê¸°
 
         }
         else
-            Debug.Log("ÀúÀåµÈ ¹öÀüÀÌ ¾ø¾î¼­ »õ °ÔÀÓ ½ÃÀÛ");
+        {
+            Debug.Log("ì €ì¥ëœ ë²„ì „ì´ ì—†ì–´ì„œ ìƒˆ ê²Œì„ ì‹œì‘");
+            StartNewGame();
 
-        //2. °ÔÀÓ ·Îµå: »õ °ÔÀÓ µ¥ÀÌÅÍ·Î ·Îµå
-        StartData startData = Managers.Data.Start;
-        
-
-        //startData ÃÊ±âÈ­
-        startData.Stats = new float[(int)Define.StatType.Max];
-        Array.Fill(startData.Stats, 0f);
-
-        //***********************
-        //_gameData ÃÊ±âÈ­ : ½ÃÀÛ µ¥ÀÌÅÍ º¹»ç
-        Stage = startData.stage;
-        Routine = startData.routine;
-        Day = startData.day;
-        Stats = new float[(int)Define.StatType.Max];
-        Array.Copy(startData.Stats, _gameData.Stats, startData.Stats.Length);
+        }
 
 
         didInitData = true;
@@ -123,7 +153,7 @@ public class GameManagerEx
 
     public void RoutineExcute()
     {
-        //2ÁÖ µ¿¾È ÁøÇàµÇ´Â ·çÆ¾ ´Ù·ç´Â ¸Ş¼­µå
+        //2ì£¼ ë™ì•ˆ ì§„í–‰ë˜ëŠ” ë£¨í‹´ ë‹¤ë£¨ëŠ” ë©”ì„œë“œ
         switch (Routine)
         {
             case (int)Define.Routine.Training1:
@@ -139,21 +169,20 @@ public class GameManagerEx
                 break;
 
             case (int)Define.Routine.Trainging2:
-                //¾ÀÃ¼ÀÎÁö
-                Managers.Scene.LoadScene(Define.Scene.RythmGameScene);
+                Managers.Scene.ChangeScene(Define.Scene.RythmGameScene);
                 ++Routine;
                 break;
 
             case (int)Define.Routine.RythmGame:
-                //¿£µù ºĞ±â ÆÇ´Ü ÇÊ¿ä
+                //ì—”ë”© ë¶„ê¸° íŒë‹¨ í•„ìš”
 
 
                 Routine = (int)Define.Routine.Training1;
                 ++Stage;
 
 
-                Managers.Scene.LoadScene(Define.Scene.GameScene);
-
+                Managers.Scene.ChangeScene(Define.Scene.GameScene);
+                
 
                 break;
         }
@@ -163,22 +192,22 @@ public class GameManagerEx
     public float Training(int statType)
     {
         
-        //º°¸í
+        //ë³„ëª…
         ref float stat = ref Stats[statType];
 
-        //µµÀÔ Ã¼Å©
+        //ë„ì… ì²´í¬
         if (stat > maxValue)
             return maxValue;
 
-        //Áõ°¡À² ·£´ı
+        //ì¦ê°€ìœ¨ ëœë¤
         float value = UnityEngine.Random.Range(minDelta, maxDelta);
 
         Debug.Log($"{(Define.StatType)statType} : {stat} += {value}");
 
-        //´É·ÂÄ¡ Áõ°¡
+        //ëŠ¥ë ¥ì¹˜ ì¦ê°€
         stat += value;
 
-        //°ÔÀÓ ·ÎÁ÷ »ó ¿¹¿ÜÃ³¸®
+        //ê²Œì„ ë¡œì§ ìƒ ì˜ˆì™¸ì²˜ë¦¬
         if (stat >= maxValue)
             stat = maxValue;
 
@@ -187,15 +216,14 @@ public class GameManagerEx
     
     
     #region Save&Load
-
     public void SaveGame()
     {
         string jsonStr = JsonUtility.ToJson(Managers.Game.SaveData);
         if (!File.Exists(Managers.savePath))
         {
-            Debug.Log($"°æ·Î: {Managers.savePath}");
-            Debug.LogWarning("[WARNING] ÆÄÀÏÀÌ Á¸ÀçÇÏÁö ¾ÊÀ½. ±âº» µ¥ÀÌÅÍ »ı¼º Áß...");
-            string defaultJson = "{}"; // ±âº» JSON °ª
+            Debug.Log($"ê²½ë¡œ: {Managers.savePath}");
+            Debug.LogWarning("[WARNING] íŒŒì¼ì´ ì¡´ì¬í•˜ì§€ ì•ŠìŒ. ê¸°ë³¸ ë°ì´í„° ìƒì„± ì¤‘...");
+            string defaultJson = "{}"; // ê¸°ë³¸ JSON ê°’
             File.WriteAllText(Managers.savePath, defaultJson);
         }
 
@@ -206,11 +234,11 @@ public class GameManagerEx
 
     public bool LoadGame()
     {
-        //·ÎµåÇß´ø ÆÄÀÏ À¯¹«°¡ ÀÖ´ÂÁö ¹İÈ¯ÇÔ
+        //ë¡œë“œí–ˆë˜ íŒŒì¼ ìœ ë¬´ê°€ ìˆëŠ”ì§€ ë°˜í™˜í•¨
         if (File.Exists(Managers.savePath) == false)
             return false;
 
-        //ÀúÀåÇß´ø ÆÄÀÏÀÌ ÀÖÀ¸¸é
+        //ì €ì¥í–ˆë˜ íŒŒì¼ì´ ìˆìœ¼ë©´
         string fileStr = File.ReadAllText(Managers.savePath);
         GameData data = JsonUtility.FromJson<GameData>(fileStr);
         if(data != null )
@@ -222,4 +250,23 @@ public class GameManagerEx
         return true;
     }
     #endregion
+
+    void StartNewGame()
+    {
+        //2. ê²Œì„ ë¡œë“œ: ìƒˆ ê²Œì„ ë°ì´í„°ë¡œ ë¡œë“œ
+        StartData startData = Managers.Data.Start;
+
+        //startData ì´ˆê¸°í™”
+        startData.Stats = new float[(int)Define.StatType.Max];
+        Array.Fill(startData.Stats, 0f);
+
+        //***********************
+        //_gameData ì´ˆê¸°í™” : ì‹œì‘ ë°ì´í„° ë³µì‚¬
+        Stage = startData.stage;
+        Routine = startData.routine;
+        Day = startData.day;
+        Stats = new float[(int)Define.StatType.Max];
+        Array.Copy(startData.Stats, _gameData.Stats, startData.Stats.Length);
+
+    }
 }
