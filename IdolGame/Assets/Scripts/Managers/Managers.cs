@@ -58,8 +58,8 @@ public class Managers : MonoBehaviour
 
         //임시적으로 여기에 둠..
         //나중에 게임 로드하는 부분으로 아래 코드 이동 필요할 거 같음
-        StartCoroutine(PreloadData());
-
+        //StartCoroutine(PreloadData());
+        PreloadData();
         Init();
 
     }
@@ -140,13 +140,15 @@ public class Managers : MonoBehaviour
         UI.Clear();
     }*/
 
-    private IEnumerator PreloadData()
+    private void PreloadData()
     {
-        if (IsPreloaded == true) 
-            yield break;
+        if (IsPreloaded == true)
+            return;
+            //yield break;
 
         Debug.Log("데이터 이닛");
-        yield return Data.Init(); // 데이터 매니저 초기화 (비동기 로딩)
+        Data.Init(); // 데이터 매니저 초기화 (비동기 로딩)
+
         IsPreloaded = true; // 프리로딩 완료 플래그 설정
         UI.CloseSceneUI();
 

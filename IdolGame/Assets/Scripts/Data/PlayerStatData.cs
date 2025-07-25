@@ -1,8 +1,8 @@
-using System.Collections.Generic;
+Ôªøusing System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 
-#region µ•¿Ã≈Õ∏Ò∑œ
+#region Îç∞Ïù¥ÌÑ∞Î™©Î°ù
 [System.Serializable]
 public class PlayerStatData
 {

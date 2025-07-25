@@ -22,6 +22,9 @@ public class GameData{
     public float[] Stats;
     public float stress;
     
+    public _CharacterData Character;
+
+    public SongData Song;
 
 }
 
@@ -33,6 +36,7 @@ public class GameManagerEx
         get { return _gameData; } 
         set { _gameData = value; } 
     }
+
 
     public int gameSpeed = 1;//임시 
 
@@ -66,6 +70,18 @@ public class GameManagerEx
     {
         get { return _gameData.stress; }
         set { _gameData.stress = value; }
+    }
+
+    public SongData Song
+    {
+        get { return _gameData.Song; }
+        set { _gameData.Song = value; }
+    }
+
+    public _CharacterData Character
+    {
+        get { return _gameData.Character; }
+        set { _gameData.Character = value; }
     }
     #endregion
 

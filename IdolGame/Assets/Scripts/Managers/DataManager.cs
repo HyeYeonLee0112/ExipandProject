@@ -24,7 +24,7 @@ public class DataManager
     public Dictionary<int, UITextData> UITexts { get; private set; } = new Dictionary<int, UITextData>();
     public Dictionary<int, PlayerStatData> PlayerStats { get; private set; } = new Dictionary<int, PlayerStatData>();
 
-    public Dictionary<string, _CharacterData> Characters { get; private set; } = new Dictionary<string, _CharacterData>();
+    public Dictionary<int, _CharacterData> Characters { get; private set; } = new Dictionary<int, _CharacterData>();
     public Dictionary<int, CharacterTextData> CharacterTexts { get; private set; } = new Dictionary<int, CharacterTextData>();
 
     public Dictionary<int, DialogueData> Stories { get; private set; } = new Dictionary<int, DialogueData>();
@@ -34,7 +34,7 @@ public class DataManager
 
     private string JsonPath = "2Data/Json";
 
-    public IEnumerator Init()
+    public void Init()
     {
 
         Debug.Log("데이터 이닛 시작");
@@ -42,10 +42,10 @@ public class DataManager
         TextAsset _textAsset = Managers.Resource.Load<TextAsset>($"{JsonPath}/StartData");
         Start = JsonUtility.FromJson<StartData>(_textAsset.text);
 
-/*        if(Util.IsNull(Start, "스타트 데이터") == false)
-        {
-            Debug.Log($"{Start.stage}스테이지");
-        }*/
+        /*        if(Util.IsNull(Start, "스타트 데이터") == false)
+                {
+                    Debug.Log($"{Start.stage}스테이지");
+                }*/
 
 
         /*
@@ -84,6 +84,13 @@ public class DataManager
             }
         }));
 */
+        /*        yield return Managers.StartCoroutineStatic(LoadData("CharacterData", (json) =>
+                {
+                    Characters = JsonUtility.FromJson<_CharacterDataLoader>(json).MakeDict();
+                }));*/
+        Characters = LoadData<_CharacterDataLoader>("CharacterData").MakeDict();
+
+
         /*yield return Managers.StartCoroutineStatic(LoadData("EffectData", (json) =>
         {
             Effects = JsonUtility.FromJson<EffectDataLoader>(json).MakeDict();
@@ -120,28 +127,20 @@ public class DataManager
                     map.Value.Character = Characters[map.Value.npc];
             }
         
-        }));*/
+        }));
 
-        yield break;
+        yield break; */
     }
 
     public bool Loaded()
     {
         if (Start == null)
             return false;
-/*        if (Monsters == null)
+        if (Characters == null || Characters.Count == 0)
             return false;
-        if (Weapons == null)
-            return false;
-        if (Stages == null)
-            return false;
-        if (Bosses == null)
-            return false;
-        if (ChapterResources == null)
-            return false;*/
 
 
-        if(Managers.Game.DidInitData == false)
+        if (Managers.Game.DidInitData == false)
             return false;
 
         return true;
@@ -174,12 +173,26 @@ public class DataManager
 
     }*/
 
-    IEnumerator LoadData(string sheetName, Action<string> callback)
-    {
-        string data = Managers.Resource.Load<TextAsset>($"{JsonPath}/{sheetName}").text;
-        Debug.Log($"[DataManager] {sheetName} 데이터 로드 성공: {data}"); // 시트 이름 로그 출력
-        callback?.Invoke(data);
-        yield return null;
 
+    // 제네릭 버전: 원하는 타입으로 바로 파싱해서 반환, 성공 시 데이터 전체 로그 출력
+    public T LoadData<T>(string sheetName)
+    {
+        var asset = Managers.Resource.Load<TextAsset>($"{JsonPath}/{sheetName}");
+        if (asset == null)
+        {
+            Debug.LogError($"{sheetName} 파일을 찾을 수 없습니다.");
+            return default;
+        }
+        try
+        {
+            T result = JsonUtility.FromJson<T>(asset.text);
+            Debug.Log($"[DataManager] {sheetName} 데이터 파싱 성공: {asset.text}");
+            return result;
+        }
+        catch (Exception e)
+        {
+            Debug.LogError($"{sheetName} 파싱 실패: {e.Message}");
+            return default;
+        }
     }
 }

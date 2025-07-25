@@ -1,31 +1,26 @@
-using System;
+Ôªøusing System;
 using System.Collections.Generic;
 
-#region µ•¿Ã≈Õ∏Ò∑œ
+#region Îç∞Ïù¥ÌÑ∞Î™©Î°ù
 [System.Serializable]
 public class _CharacterData
 {
-    public string ID;
-    public string spriteName;
-    public int textID;
-
-    [NonSerialized] public CharacterTextData name;
-    [NonSerialized] public CharacterTextData position;
-
-    public int relationship;
+    public int ID;
+    public Define.Characters Name;
+    public Define.Concept Concept;
 
 }
 #endregion
 
 [System.Serializable]
-public class _CharacterDataLoader : ILoader<string, _CharacterData>
+public class _CharacterDataLoader : ILoader<int, _CharacterData>
 {
 
     public List<_CharacterData> data;
 
-    public Dictionary<string, _CharacterData> MakeDict()
+    public Dictionary<int, _CharacterData> MakeDict()
     {
-        Dictionary<string, _CharacterData> dict = new Dictionary<string, _CharacterData>();
+        Dictionary<int, _CharacterData> dict = new Dictionary<int, _CharacterData>();
         foreach (_CharacterData charac in data)
             dict.Add(charac.ID, charac);
 
