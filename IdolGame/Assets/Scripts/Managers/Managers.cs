@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class Managers : MonoBehaviour
 {
@@ -71,29 +72,20 @@ public class Managers : MonoBehaviour
 
             GameObject go = GameObject.Find("@Managers");
 
+            //매니저스 게임 오브젝트
             if (go == null)
             {
                 go = new GameObject { name = "@Managers" };
                 go.AddComponent<Managers>();
-                Debug.Log("매니저스 생성");
+                Debug.Log("매니저스 게임 오브젝트 생성");
 
 
             }
-            else{
-                int count = GameObject.FindObjectsOfType<Managers>().Length;
-                if (count > 1)
-                {
-                    Debug.LogWarning($"[Managers] 현재 하이어라키에 Managers 오브젝트가 {count}개 있습니다! 중복 생성 주의!");
-                }
-            }
-
-            DontDestroyOnLoad(go);
-
-
 
 
             _instance = go.GetComponent<Managers>();
 
+            DontDestroyOnLoad(go);
 
             init += () =>
             {
@@ -103,6 +95,7 @@ public class Managers : MonoBehaviour
                 Game.Init();
 
                 scene = GameObject.Find("@Scene");
+
                 if (scene == null)
                 {
                     scene = new GameObject { name = "@Scene" };
@@ -111,22 +104,32 @@ public class Managers : MonoBehaviour
 
                     //Scene.LoadScene(Define.Scene.GameScene);
                 }
-                else
-                {
-           
-                    int count = GameObject.FindObjectsOfType<Managers>().Length;
-                    if (count > 1)
-                    {
-                        Debug.LogWarning($"[Managers] 현재 하이어라키에 Managers 오브젝트가 {count}개 있습니다! 중복 생성 주의!");
-                    }
-
-                }
 
 
                 DontDestroyOnLoad(scene); //삭제 방지
 
 
             };
+
+
+        }
+        else
+        {
+            //int count = GameObject.FindObjectsOfType<Managers>().Length;
+            int count = GameObject.FindObjectsOfType<EventSystem>().Length;
+            if (count > 1)
+            {
+                //야매로 싱글톤
+                Debug.LogWarning($"[Managers] 현재 하이어라키에 Managers 오브젝트가 {count}개 있습니다! 중복 생성 주의!");
+                GameObject es = GameObject.FindObjectsOfType<EventSystem>()[1].gameObject;
+                GameObject parent = es.transform.parent.gameObject;
+                Destroy(parent);
+            }
+
+/*            if (this != _instance)
+            {
+                Destroy(this.gameObject)
+            }*/
 
 
         }

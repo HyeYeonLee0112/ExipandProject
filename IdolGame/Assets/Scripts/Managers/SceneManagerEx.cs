@@ -5,16 +5,38 @@ using UnityEngine.SceneManagement;
 
 public class SceneManagerEx 
 {
-    public BaseScene CurrentScene
+    public BaseScene CurrentScene  //현재 씬
+    { get { return GameObject.FindObjectOfType<BaseScene>(); } }
+
+    Define.Scene _curSceneType; //현재 씬 종류
+
+    public Define.Scene CurrentSceneType
     {
-        get { return GameObject.FindObjectOfType<BaseScene>(); }
+        get { 
+
+            if (_curSceneType != Define.Scene.Unknown)
+                return _curSceneType;
+
+            //현재 씬이 없으면 그냥 베이직 씬 
+            return CurrentScene.SceneType; 
+
+
+        }
+        set { _curSceneType = value; }
     }
 
-    public void LoadScene(Define.Scene type)
+
+    public void ChangeScene(Define.Scene type)
     {
 
         if (CurrentScene != null)
+        {
+            Debug.Log(CurrentScene);
             CurrentScene.Clear();
+
+        }
+
+        CurrentSceneType = type;
 
         if (type == Define.Scene.GameScene)
             Managers.scene.AddComponent<GameScene>();
@@ -22,7 +44,10 @@ public class SceneManagerEx
             Managers.scene.AddComponent<RythmGameScene>();
 
         SceneManager.LoadScene(GetSceneName(type));
+
+
     }
+
 
     string  GetSceneName(Define.Scene type)
     {
