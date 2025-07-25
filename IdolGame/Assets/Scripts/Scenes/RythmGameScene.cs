@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -12,7 +12,7 @@ public class RythmGameScene : BaseScene
 
         SceneType = Define.Scene.RythmGameScene;
 
-        Debug.Log("RythmGameScene �ʱ�ȭ--------------------------------------------------");
+        Debug.Log("RythmGameScene 초기화--------------------------------------------------");
 
         Managers.UI.CloseAllPopupUI();
         Managers.UI.CloseSceneUI();

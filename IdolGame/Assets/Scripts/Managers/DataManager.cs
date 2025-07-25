@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -8,7 +8,7 @@ using System.Threading;
 
 public interface ILoader<Key, Value>
 {
-    //Å°¿Í °ªÀ» °¡Áø Dictionary¸¦ ¹İÈ¯ÇÏ´Â ¸Ş¼­µå
+    //í‚¤ì™€ ê°’ì„ ê°€ì§„ Dictionaryë¥¼ ë°˜í™˜í•˜ëŠ” ë©”ì„œë“œ
     Dictionary<Key, Value> MakeDict();
 
 }
@@ -37,14 +37,14 @@ public class DataManager
     public IEnumerator Init()
     {
 
-        Debug.Log("µ¥ÀÌÅÍ ÀÌ´Ö ½ÃÀÛ");
+        Debug.Log("ë°ì´í„° ì´ë‹› ì‹œì‘");
 
         TextAsset _textAsset = Managers.Resource.Load<TextAsset>($"{JsonPath}/StartData");
         Start = JsonUtility.FromJson<StartData>(_textAsset.text);
 
-/*        if(Util.IsNull(Start, "½ºÅ¸Æ® µ¥ÀÌÅÍ") == false)
+/*        if(Util.IsNull(Start, "ìŠ¤íƒ€íŠ¸ ë°ì´í„°") == false)
         {
-            Debug.Log($"{Start.stage}½ºÅ×ÀÌÁö");
+            Debug.Log($"{Start.stage}ìŠ¤í…Œì´ì§€");
         }*/
 
 
@@ -156,7 +156,7 @@ public class DataManager
 
         if (request.result != UnityWebRequest.Result.Success)
         {
-            Debug.LogError($"[DataManager] {sheetName} ·Îµå ½ÇÆĞ: {request.error}");
+            Debug.LogError($"[DataManager] {sheetName} ë¡œë“œ ì‹¤íŒ¨: {request.error}");
             yield break;
         }
 
@@ -164,20 +164,20 @@ public class DataManager
 
         if (string.IsNullOrEmpty(jsonData))
         {
-            Debug.LogError($"[DataManager] {sheetName} ·Îµå ½ÇÆĞ: µ¥ÀÌÅÍ ¾øÀ½");
+            Debug.LogError($"[DataManager] {sheetName} ë¡œë“œ ì‹¤íŒ¨: ë°ì´í„° ì—†ìŒ");
             yield break;
         }
 
-        string path = Path.Combine(Application.dataPath, $"Resources/{JsonPath}/{sheetName}.json"); // ÀúÀå °æ·Î
-        File.WriteAllText(path, jsonData); // ·ÎÄÃ ÆÄÀÏ ÀúÀå
-        Debug.Log($"[DataManager] {sheetName} ÀúÀå ¿Ï·á: {path}");
+        string path = Path.Combine(Application.dataPath, $"Resources/{JsonPath}/{sheetName}.json"); // ì €ì¥ ê²½ë¡œ
+        File.WriteAllText(path, jsonData); // ë¡œì»¬ íŒŒì¼ ì €ì¥
+        Debug.Log($"[DataManager] {sheetName} ì €ì¥ ì™„ë£Œ: {path}");
 
     }*/
 
     IEnumerator LoadData(string sheetName, Action<string> callback)
     {
         string data = Managers.Resource.Load<TextAsset>($"{JsonPath}/{sheetName}").text;
-        Debug.Log($"[DataManager] {sheetName} µ¥ÀÌÅÍ ·Îµå ¼º°ø: {data}"); // ½ÃÆ® ÀÌ¸§ ·Î±× Ãâ·Â
+        Debug.Log($"[DataManager] {sheetName} ë°ì´í„° ë¡œë“œ ì„±ê³µ: {data}"); // ì‹œíŠ¸ ì´ë¦„ ë¡œê·¸ ì¶œë ¥
         callback?.Invoke(data);
         yield return null;
 
