@@ -100,9 +100,9 @@ public class Managers : MonoBehaviour
                 {
                     scene = new GameObject { name = "@Scene" };
 
-                    scene.AddComponent<GameScene>(); //오류 발생 예견
+                    //scene.AddComponent<GameScene>(); //오류 발생 예견
 
-                    //Scene.LoadScene(Define.Scene.GameScene);
+                    Scene.ChangeScene(Define.Scene.GameScene);
                 }
 
 
@@ -115,21 +115,17 @@ public class Managers : MonoBehaviour
         }
         else
         {
-            //int count = GameObject.FindObjectsOfType<Managers>().Length;
-            int count = GameObject.FindObjectsOfType<EventSystem>().Length;
-            if (count > 1)
+
+            Managers[] managers = GameObject.FindObjectsOfType<Managers>();
+            if (managers.Length > 1)
             {
                 //야매로 싱글톤
-                Debug.LogWarning($"[Managers] 현재 하이어라키에 Managers 오브젝트가 {count}개 있습니다! 중복 생성 주의!");
-                GameObject es = GameObject.FindObjectsOfType<EventSystem>()[1].gameObject;
-                GameObject parent = es.transform.parent.gameObject;
-                Destroy(parent);
-            }
+                Debug.LogWarning($"[Managers] 현재 하이어라키에 Managers 오브젝트가 {managers.Length}개 있습니다! 중복 생성 주의!");
 
-/*            if (this != _instance)
-            {
-                Destroy(this.gameObject)
-            }*/
+                for(int i = 1; i < managers.Length; ++i)
+                    Destroy(managers[i].gameObject);
+
+            }
 
 
         }

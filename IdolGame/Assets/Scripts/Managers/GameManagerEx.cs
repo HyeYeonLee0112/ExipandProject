@@ -20,6 +20,7 @@ public class GameData{
     public int day;
 
     public float[] Stats;
+    public float stress;
     
 
 }
@@ -60,6 +61,12 @@ public class GameManagerEx
         get { return _gameData.Stats; }
         set { _gameData.Stats = value;}
     }
+    
+    public float Stress
+    {
+        get { return _gameData.stress; }
+        set { _gameData.stress = value; }
+    }
     #endregion
 
     int maxValue = 100; //능력치 최대값
@@ -78,26 +85,15 @@ public class GameManagerEx
         if(LoadGame() == true)
         {
             Debug.Log("저장된 버전이 있어");
+            //저장된 버전 데이터 덮어 쓰기
 
         }
         else
+        {
             Debug.Log("저장된 버전이 없어서 새 게임 시작");
+            StartNewGame();
 
-        //2. 게임 로드: 새 게임 데이터로 로드
-        StartData startData = Managers.Data.Start;
-        
-
-        //startData 초기화
-        startData.Stats = new float[(int)Define.StatType.Max];
-        Array.Fill(startData.Stats, 0f);
-
-        //***********************
-        //_gameData 초기화 : 시작 데이터 복사
-        Stage = startData.stage;
-        Routine = startData.routine;
-        Day = startData.day;
-        Stats = new float[(int)Define.StatType.Max];
-        Array.Copy(startData.Stats, _gameData.Stats, startData.Stats.Length);
+        }
 
 
         didInitData = true;
@@ -139,7 +135,6 @@ public class GameManagerEx
                 break;
 
             case (int)Define.Routine.Trainging2:
-                //씬체인지
                 Managers.Scene.ChangeScene(Define.Scene.RythmGameScene);
                 ++Routine;
                 break;
@@ -153,7 +148,6 @@ public class GameManagerEx
 
 
                 Managers.Scene.ChangeScene(Define.Scene.GameScene);
-                //Managers.scene.AddComponent<GameScene>();
                 
 
                 break;
@@ -188,7 +182,6 @@ public class GameManagerEx
     
     
     #region Save&Load
-
     public void SaveGame()
     {
         string jsonStr = JsonUtility.ToJson(Managers.Game.SaveData);
@@ -223,4 +216,23 @@ public class GameManagerEx
         return true;
     }
     #endregion
+
+    void StartNewGame()
+    {
+        //2. 게임 로드: 새 게임 데이터로 로드
+        StartData startData = Managers.Data.Start;
+
+        //startData 초기화
+        startData.Stats = new float[(int)Define.StatType.Max];
+        Array.Fill(startData.Stats, 0f);
+
+        //***********************
+        //_gameData 초기화 : 시작 데이터 복사
+        Stage = startData.stage;
+        Routine = startData.routine;
+        Day = startData.day;
+        Stats = new float[(int)Define.StatType.Max];
+        Array.Copy(startData.Stats, _gameData.Stats, startData.Stats.Length);
+
+    }
 }
