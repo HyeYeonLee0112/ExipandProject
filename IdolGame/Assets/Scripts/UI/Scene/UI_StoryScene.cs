@@ -33,9 +33,9 @@ public class UI_StoryScene : UI_Scene
         DialoguePanel,
         NamePanel,
 
-        /// <이혜연>
-        /// 버튼은 따로 빼기
-        /// </summary>
+    }
+
+    enum Btns {
         LogButton,
         SaveButton,
         SkipButton,

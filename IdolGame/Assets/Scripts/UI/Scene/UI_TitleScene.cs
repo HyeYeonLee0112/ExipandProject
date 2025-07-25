@@ -52,11 +52,7 @@ public class UI_TitleScene : UI_Scene
 
         //설정 패널 비성활성
         GetObject((int)Panels.Panel).SetActive(false);
-        /// <이혜연>
-        /// 이런 설정 패널 비활성화 같은건
-        /// Reset 함수로 빼서 거기서 다 관리하는게 깔끔할 거 같아요
-        /// 근데 이런건 그냥 스타일 차이라서 별로 중요 X
-        /// </이혜연>>
+
 
 
         for (int i = 0; i < Util.GetEnumSize<Sliders>(); ++i)
