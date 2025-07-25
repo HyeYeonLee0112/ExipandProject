@@ -71,10 +71,16 @@ public class SoundManager
     }
 
     //사운드 재생 메서드 2-2 : 경로가 매개변수
-    public void Play(string path, Define.Sound type = Define.Sound.Effect, float pitch = 1.0f)
+    public bool Play(string path, Define.Sound type = Define.Sound.Effect, float pitch = 1.0f)
     {
         AudioClip audioClip = GetOrAddAudioClip(path, type);
+        if (audioClip == null)
+        {
+            Debug.LogWarning($"[SoundManager] 오디오클립 없음: {path}");
+            return false;
+        }
         Play(audioClip, type, pitch);
+        return true;
     }
 
     AudioClip GetOrAddAudioClip(string path, Define.Sound type = Define.Sound.Effect)
@@ -101,6 +107,34 @@ public class SoundManager
             Debug.Log($"AudioClip Missing ! {path}");
 
         return audioClip;
+    }
+
+    // BGM을 부드럽게 Fade Out 시키며 정지
+    public void StopBGM(float fadeDuration = 1.0f, bool immediate = false)
+    {
+        AudioSource bgmSource = _audioSources[(int)Define.Sound.Bgm];
+        if (immediate || fadeDuration <= 0f)
+        {
+            bgmSource.Stop();
+            bgmSource.volume = 1f;
+            return;
+        }
+        // Fade Out 코루틴 실행
+        Managers.Instance.StartCoroutine(FadeOutBGM(bgmSource, fadeDuration));
+    }
+
+    private IEnumerator FadeOutBGM(AudioSource bgmSource, float duration)
+    {
+        float startVolume = bgmSource.volume;
+        float time = 0f;
+        while (time < duration)
+        {
+            time += Time.unscaledDeltaTime;
+            bgmSource.volume = Mathf.Lerp(startVolume, 0f, time / duration);
+            yield return null;
+        }
+        bgmSource.Stop();
+        bgmSource.volume = 1f;
     }
 }
 
