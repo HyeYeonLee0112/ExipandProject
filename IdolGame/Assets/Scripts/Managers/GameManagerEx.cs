@@ -31,6 +31,24 @@ public class GameData{
 public class GameManagerEx
 {
     GameData _gameData = new GameData();
+    
+    #region Settings
+    private float _bgmVolume = 1f;
+    private float _effectVolume = 1f;
+
+    public float BgmVolume
+    {
+        get { return _bgmVolume; }
+        set { _bgmVolume = value; }
+    }
+
+    public float EffectVolume
+    {
+        get { return _effectVolume; }
+        set { _effectVolume = value; }
+    }
+    #endregion
+
     public GameData SaveData 
     { 
         get { return _gameData; } 
