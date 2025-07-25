@@ -24,6 +24,7 @@ public class StoryDataList
 
 public class UI_StoryScene : UI_Scene
 {
+
     enum GameObjects
     {
         BlockPanel,
@@ -31,6 +32,10 @@ public class UI_StoryScene : UI_Scene
         CharacterImage_L,
         DialoguePanel,
         NamePanel,
+
+        /// <이혜연>
+        /// 버튼은 따로 빼기
+        /// </summary>
         LogButton,
         SaveButton,
         SkipButton,
@@ -54,6 +59,13 @@ public class UI_StoryScene : UI_Scene
 
         AddUIEvent(GetObject((int)GameObjects.BlockPanel), OnClickBlockPanel);
 
+        /// <이혜연>
+        /// 로드 기능 관련 스크립트
+        /// DataManagers.cs
+        /// StoryManager.cs
+        /// StoryData.cs
+        /// StoryData.json
+        /// BranchData.cs //분기점 판단 관련 데이터
         LoadStoryData();
         Reset();
 
