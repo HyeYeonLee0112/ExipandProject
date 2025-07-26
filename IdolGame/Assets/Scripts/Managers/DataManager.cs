@@ -42,10 +42,12 @@ public class DataManager
         TextAsset _textAsset = Managers.Resource.Load<TextAsset>($"{JsonPath}/StartData");
         Start = JsonUtility.FromJson<StartData>(_textAsset.text);
 
-        if(Util.IsNull(Start, "스타트 데이터") == false)
+/*        if(Util.IsNull(Start, "스타트 데이터") == false)
         {
-            Debug.Log($"{Start}");
-        }
+            Debug.Log($"{Start.stage}스테이지");
+        }*/
+
+
         /*
 
         yield return Managers.StartCoroutineStatic(LoadData("UITextData", (json) =>
@@ -121,6 +123,28 @@ public class DataManager
         }));*/
 
         yield break;
+    }
+
+    public bool Loaded()
+    {
+        if (Start == null)
+            return false;
+/*        if (Monsters == null)
+            return false;
+        if (Weapons == null)
+            return false;
+        if (Stages == null)
+            return false;
+        if (Bosses == null)
+            return false;
+        if (ChapterResources == null)
+            return false;*/
+
+
+        if(Managers.Game.DidInitData == false)
+            return false;
+
+        return true;
     }
 
     /*IEnumerator SaveSheetToJson(string sheetName)

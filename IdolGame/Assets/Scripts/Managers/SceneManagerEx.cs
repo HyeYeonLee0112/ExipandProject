@@ -1,6 +1,5 @@
-using System.Collections;
-using System.Collections.Generic;
-using Unity.VisualScripting;
+﻿
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -10,9 +9,18 @@ public class SceneManagerEx
     {
         get { return GameObject.FindObjectOfType<BaseScene>(); }
     }
+
     public void LoadScene(Define.Scene type)
     {
-        CurrentScene.Clear();
+
+        if (CurrentScene != null)
+            CurrentScene.Clear();
+
+        if (type == Define.Scene.GameScene)
+            Managers.scene.AddComponent<GameScene>();
+        else if (type == Define.Scene.RythmGameScene)
+            Managers.scene.AddComponent<RythmGameScene>();
+
         SceneManager.LoadScene(GetSceneName(type));
     }
 

@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using UnityEngine;
+using static UnityEditor.ShaderGraph.Internal.KeywordDependentCollection;
 
 [Serializable]
 public enum Record
@@ -11,23 +12,15 @@ public enum Record
     Done
 }
 
-
 [Serializable]
 public class GameData{
 
     public int stage;
+    public int routine;
     public int day;
 
     public float[] Stats;
-    #region 능력치
-
-    public int Vocal;
-    public int Dance;
-    public int Rap;
-    public int Expression;
-    public int Visual;
-    public int Personality;
-    #endregion
+    
 
 }
 
@@ -41,80 +34,158 @@ public class GameManagerEx
     }
 
     public int gameSpeed = 1;//임시 
-    /*    public int statMaxValue = 100;
-    public int personalityMaxValue = 5;*/
-    public int day
+
+    #region _gameData의 getter&setter
+
+    public int Stage
+    {
+        get { return _gameData.stage; }
+        set { _gameData.stage = value; }
+    }
+
+    public int Day
     {
         get { return _gameData.day; }
         set { _gameData.day = value; }
     }
 
-    #region 1. 능력치
-    public int Vocal
+    public int Routine
     {
-        get { return _gameData.Vocal; }
-        set { _gameData.Vocal = value; }
-
+        get { return _gameData.routine; }
+        set { _gameData.routine = value; }
     }
 
-    public int Dance
+    public float[] Stats 
     {
-        get { return _gameData.Dance; }
-        set { _gameData.Dance = value; }
+        get { return _gameData.Stats; }
+        set { _gameData.Stats = value;}
     }
-
-    public int Rap
-    {
-        get { return _gameData.Rap; }
-        set { _gameData.Rap = value; }
-    }
-
-    public int Expression
-    {
-        get { return _gameData.Expression; }
-        set { _gameData.Expression = value; }
-    }
-
-    public int Visual
-    {
-        get { return _gameData.Visual; }
-        set { _gameData.Visual = value; }
-    }
-
-    public int Personality
-    {
-        get { return _gameData.Personality; }
-        set { _gameData.Personality = value; }
-    }
-
-    public float[] Stats = {
-            //SaveData.Dance,
-        };
     #endregion
 
+    int maxValue = 100; //능력치 최대값
+    int minDelta = 3; //능력치 증분값 최소값
+    int maxDelta = 7; //능력치 증분값 최대값+1, 6이라고 보면 됨
 
-
+    bool didInitData = false;
+    public bool DidInitData
+    {
+        get { return didInitData; }
+    }
 
     public void Init()
     {
-        StartData startData = Managers.Data.Start;
-
-        
-        if(startData == null )
+        //1. 게임 로드: 이전 저장 데이터 로드
+        if(LoadGame() == true)
         {
-            Debug.Log("[GameManagerEx] StartData가 로드되지 않았습니다!");
-            return;
+            Debug.Log("저장된 버전이 있어");
+
         }
+        else
+            Debug.Log("저장된 버전이 없어서 새 게임 시작");
 
-        //능력 초기화
-        for (int i = 0; i < Stats.Length; i++)
+        //2. 게임 로드: 새 게임 데이터로 로드
+        StartData startData = Managers.Data.Start;
+        
+
+        //startData 초기화
+        startData.Stats = new float[(int)Define.StatType.Max];
+        Array.Fill(startData.Stats, 0f);
+
+        //***********************
+        //_gameData 초기화 : 시작 데이터 복사
+        Stage = startData.stage;
+        Routine = startData.routine;
+        Day = startData.day;
+        Stats = new float[(int)Define.StatType.Max];
+        Array.Copy(startData.Stats, _gameData.Stats, startData.Stats.Length);
+
+
+        didInitData = true;
+
+    }
+
+/*    public static void Init()
+    {
+        if (s_instance == null)
         {
-            startData.Stats[i] = 15;
+            GameObject go = GameObject.Find("@Managers");
+            if (go == null)
+                go = new GameObject { name = "@Managers" };
 
+            s_instance = Utils.GetOrAddComponent<Managers>(go);
+            DontDestroyOnLoad(go);
+
+            s_instance._data.Init();
+            s_instance._sound.Init();
+            s_instance._game.Init();
+        }
+    }*/
+
+    public void RoutineExcute()
+    {
+        //2주 동안 진행되는 루틴 다루는 메서드
+        switch (Routine)
+        {
+            case (int)Define.Routine.Training1:
+                Managers.UI.CloseSceneUI();
+                Managers.UI.ShowSceneUI<UI_Training>();
+                ++Routine;
+                break;
+
+            case (int)Define.Routine.Weekend:
+                Managers.UI.CloseSceneUI();
+                Managers.UI.ShowSceneUI<UI_Home>();
+                ++Routine;
+                break;
+
+            case (int)Define.Routine.Trainging2:
+                //씬체인지
+                Managers.Scene.LoadScene(Define.Scene.RythmGameScene);
+                ++Routine;
+                break;
+
+            case (int)Define.Routine.RythmGame:
+                //엔딩 분기 판단 필요
+
+
+                Routine = (int)Define.Routine.Training1;
+                ++Stage;
+
+
+                Managers.Scene.LoadScene(Define.Scene.GameScene);
+
+
+                break;
         }
 
     }
 
+    public float Training(int statType)
+    {
+        
+        //별명
+        ref float stat = ref Stats[statType];
+
+        //도입 체크
+        if (stat > maxValue)
+            return maxValue;
+
+        //증가율 랜덤
+        float value = UnityEngine.Random.Range(minDelta, maxDelta);
+
+        Debug.Log($"{(Define.StatType)statType} : {stat} += {value}");
+
+        //능력치 증가
+        stat += value;
+
+        //게임 로직 상 예외처리
+        if (stat >= maxValue)
+            stat = maxValue;
+
+        return stat;
+    }
+    
+    
     #region Save&Load
 
     public void SaveGame()
