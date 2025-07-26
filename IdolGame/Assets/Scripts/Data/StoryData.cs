@@ -13,10 +13,8 @@ public class DialogueData
 
     public string background;
     public int branchID;
-    public string kor;
-    public string eng;
-    public string chn;
-    public string jpn;
+    public string dialogue;
+ 
 
 }
 
