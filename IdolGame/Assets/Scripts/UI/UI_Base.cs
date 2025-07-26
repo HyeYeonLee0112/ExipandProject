@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 public abstract class UI_Base : MonoBehaviour
 {
-    //UI ¿ÀºêÁ§Æ® º¯¼öµéÀ» °ü¸®ÇÏ´Â µñ¼Å³Ê¸®
+    //UI ì˜¤ë¸Œì íŠ¸ ë³€ìˆ˜ë“¤ì„ ê´€ë¦¬í•˜ëŠ” ë”•ì…”ë„ˆë¦¬
     protected Dictionary<Type, UnityEngine.Object[]> _objects = new Dictionary<Type, UnityEngine.Object[]>();
     
     protected bool _init = false;
@@ -25,36 +25,36 @@ public abstract class UI_Base : MonoBehaviour
         return _init = true;
     }
 
-    #region Bind°è¿­ ¸Ş¼­µå
-    //UIÇÁ¸®ÆÕÀÇ ¿ÀºêÁ§Æ®¸¦ µñ¼Å³Ê¸®¿¡ ³Ö´Â ¸Ş¼­µå
+    #region Bindê³„ì—´ ë©”ì„œë“œ
+    //UIí”„ë¦¬íŒ¹ì˜ ì˜¤ë¸Œì íŠ¸ë¥¼ ë”•ì…”ë„ˆë¦¬ì— ë„£ëŠ” ë©”ì„œë“œ
     protected void Bind<T>(Type type, bool includeInactive = false) where T : UnityEngine.Object
     {
-        string[] names = Enum.GetNames(type); //»ç½Ç»ó typeÀº enumÀÌ´Ù
+        string[] names = Enum.GetNames(type); //ì‚¬ì‹¤ìƒ typeì€ enumì´ë‹¤
 
         UnityEngine.Object[] objects = new UnityEngine.Object[names.Length];
 
-        _objects.Add(typeof(T), objects); //µñ¼Å³Ê¸®¿¡ Ãß°¡, ±×·¯³ª ¾ÆÁ÷ ¸ÊÇÎÀº X
+        _objects.Add(typeof(T), objects); //ë”•ì…”ë„ˆë¦¬ì— ì¶”ê°€, ê·¸ëŸ¬ë‚˜ ì•„ì§ ë§µí•‘ì€ X
 
 
-        //Å½»öÇÏ¸ç ¿ÀºêÁ§Æ® ¸ÊÇÎ : ÃÖ»ó´Ü obj¹ØÀ¸·Î Âß ¼øÈ¸ÇÏ¸ç °°Àº ÀÌ¸§ ÀÖ´Â Áö
+        //íƒìƒ‰í•˜ë©° ì˜¤ë¸Œì íŠ¸ ë§µí•‘ : ìµœìƒë‹¨ objë°‘ìœ¼ë¡œ ì­‰ ìˆœíšŒí•˜ë©° ê°™ì€ ì´ë¦„ ìˆëŠ” ì§€
         for (int i = 0; i < names.Length; i++)
         {
-            //ÄÄÆ÷³ÍÆ®°¡ ¾Æ´Ñ °ÔÀÓ ¿ÀºêÁ§Æ®¸¦ ¸ÅÇÌÇÒ °æ¿ì ¿¹¿Ü
+            //ì»´í¬ë„ŒíŠ¸ê°€ ì•„ë‹Œ ê²Œì„ ì˜¤ë¸Œì íŠ¸ë¥¼ ë§¤í•í•  ê²½ìš° ì˜ˆì™¸
             if (typeof(T) == typeof(GameObject))
             {
                 objects[i] = Util.FindChild(gameObject, names[i], true, includeInactive);
             }
 
-            //ÄÄÆ÷³ÍÆ® ¸ÊÇÎÇÒ °æ¿ì
+            //ì»´í¬ë„ŒíŠ¸ ë§µí•‘í•  ê²½ìš°
             else
             {
                 objects[i] = Util.FindChild<T>(gameObject, names[i], true, includeInactive);
             }
 
 /*            if (objects[i] == null)
-                Debug.LogError($"[Bind] ½ÇÆĞ to find object: {names[i]}");
+                Debug.LogError($"[Bind] ì‹¤íŒ¨ to find object: {names[i]}");
             else
-                Debug.Log($"[Bind ¼º°ø]: {names[i]}");*/
+                Debug.Log($"[Bind ì„±ê³µ]: {names[i]}");*/
 
 
         }
@@ -93,18 +93,18 @@ public abstract class UI_Base : MonoBehaviour
     }
     #endregion
 
-    #region Get°è¿­ÇÔ¼ö
+    #region Getê³„ì—´í•¨ìˆ˜
 
     protected T Get<T>(int idx) where T : UnityEngine.Object
     {
         UnityEngine.Object[] objects = null;
-        //µñ¼Å³Ê¸®¿¡ _objectsÀÇ Å¸ÀÔÀÌ ÀÖÀ¸¸é ²¨³»±â, ¾øÀ¸¸é °Á null¹İÈ¯&Á¾·á
+        //ë”•ì…”ë„ˆë¦¬ì— _objectsì˜ íƒ€ì…ì´ ìˆìœ¼ë©´ êº¼ë‚´ê¸°, ì—†ìœ¼ë©´ ê± nullë°˜í™˜&ì¢…ë£Œ
         if (_objects.TryGetValue(typeof(T), out objects) == false)
             return null;
 
         try
         {
-            //ÀÖÀ¸¸é UnityEngine.Object Å¸ÀÔ¿¡¼­ T·Î Ä³½ºÆÃÇØ¼­ ¹İÈ¯
+            //ìˆìœ¼ë©´ UnityEngine.Object íƒ€ì…ì—ì„œ Të¡œ ìºìŠ¤íŒ…í•´ì„œ ë°˜í™˜
             return objects[idx] as T;
         }
         catch (IndexOutOfRangeException e)
@@ -114,7 +114,7 @@ public abstract class UI_Base : MonoBehaviour
         }
     }
 
-    //ÀÚÁÖ »ç¿ëÇÏ´Â ¿ä¼Ò¿¡ ´ëÇÑ °ÙÇÔ¼ö º°µµ·Î 3°³
+    //ìì£¼ ì‚¬ìš©í•˜ëŠ” ìš”ì†Œì— ëŒ€í•œ ê²Ÿí•¨ìˆ˜ ë³„ë„ë¡œ 3ê°œ
     protected TextMeshProUGUI GetText(int idx)
     {
         return Get<TextMeshProUGUI>(idx);
@@ -134,8 +134,9 @@ public abstract class UI_Base : MonoBehaviour
         }
         catch (NullReferenceException e)
         {
-            Debug.LogWarning($"{name}ÀÇ ÀÌ¹ÌÁö°¡ ¾ø½À´Ï´Ù. ¼¼ÀÚ ÀÌ¹ÌÁö·Î ±³Ã¼ÇÔ:{e}");
-            return Managers.Resource.LoadSprite($"Characters/Prince");
+            Debug.LogWarning($"{name}ì˜ ì´ë¯¸ì§€ê°€ ì—†ìŠµë‹ˆë‹¤.  ê¸°ë³¸ ì´ë¯¸ì§€ë¡œ êµì²´í•¨:{e}, " +
+                $"ê·¼ë° ì—¬ê¸°ì„œ ë˜ ì˜¤ë¥˜ ë‚˜ë©´ ê¸°ë³¸ ì´ë¯¸ì§€ë„ ì—†ëŠ”ê±°ì„ ");
+            return Managers.Resource.LoadSprite($"Characters/Basic");
 
         }
     }
@@ -148,19 +149,19 @@ public abstract class UI_Base : MonoBehaviour
     #endregion
 
 
-    //Æ¯Á¤ UI ¿ÀºêÁ§Æ®¿¡ »óÈ£ÀÛ¿ë ±â´ÉÀ» ºÙ¿©ÁÖ´Â ¸Ş¼­µå
+    //íŠ¹ì • UI ì˜¤ë¸Œì íŠ¸ì— ìƒí˜¸ì‘ìš© ê¸°ëŠ¥ì„ ë¶™ì—¬ì£¼ëŠ” ë©”ì„œë“œ
     public static void AddUIEvent(GameObject go, Action<PointerEventData> action, Define.UIEvent type = Define.UIEvent.Click)
     {
-        /*·ÎÁ÷:
-        go °ÔÀÓ ¿ÀºêÁ§Æ®¿¡ ºÙ¿©³õ¾Ò´ø ½ºÅ©¸³Æ®(UI_EventHandler)¸¦ GetComponent(ÃßÃâ) => evt
-        ±× ÀÌº¥Æ®¿¡ ¸Ş¼Òµå(action) ±¸µ¶½ÃÅ°±â.
-        ÀÌº¥Æ® Áß ÇÚµé·¯ °í¸£±â (Define¿¡¼­ Á¤ÀÇ)
+        /*ë¡œì§:
+        go ê²Œì„ ì˜¤ë¸Œì íŠ¸ì— ë¶™ì—¬ë†“ì•˜ë˜ ìŠ¤í¬ë¦½íŠ¸(UI_EventHandler)ë¥¼ GetComponent(ì¶”ì¶œ) => evt
+        ê·¸ ì´ë²¤íŠ¸ì— ë©”ì†Œë“œ(action) êµ¬ë…ì‹œí‚¤ê¸°.
+        ì´ë²¤íŠ¸ ì¤‘ í•¸ë“¤ëŸ¬ ê³ ë¥´ê¸° (Defineì—ì„œ ì •ì˜)
          */
         UI_EventHandler evt = Util.GetOrAddComponent<UI_EventHandler>(go);
 
         if (evt == null)
         {
-            Debug.LogError($"[AddUIEvent] {go.name}¿¡ UI_EventHandler¸¦ Ãß°¡ÇÒ ¼ö ¾øÀ½.");
+            Debug.LogError($"[AddUIEvent] {go.name}ì— UI_EventHandlerë¥¼ ì¶”ê°€í•  ìˆ˜ ì—†ìŒ.");
             return;
         }
         

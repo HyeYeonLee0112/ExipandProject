@@ -90,6 +90,16 @@ public class Define
         "Ïù∏ÏÑ±"
     };
 
+    public static readonly string[] StartSceneText = {
+        "Idol Debut Diary",
+        "100%",
+        "100%",
+        "100%",
+        "∞‘¿” Ω√¿€",
+        "∞‘¿” º≥¡§",
+        "≥™∞°±‚"
+    };
+
     //public const int MAX_ENDING_COUNT = 10;
     #endregion
 
