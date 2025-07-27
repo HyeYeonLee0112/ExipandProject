@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using UnityEditor;
 
 public class UI_Home : UI_Scene
 {
@@ -11,15 +12,16 @@ public class UI_Home : UI_Scene
     {
         ScheduleButton,
         StatButton,
-        ClothesButton,
         SNSButton,
+        SettingButton
     }
+    int gameBtnMax = (int) Btns.SNSButton;
+
 
     enum Panels
     {
         SubUI_Schedule,
         SubUI_Stat,
-        SubUI_Clothes,
         SubUI_SNS,
         BasicPanel,
 
@@ -27,6 +29,10 @@ public class UI_Home : UI_Scene
 
     enum Txts
     {
+        Schedule_Text,
+        Stat_Text,
+        SNS_Text,
+
         StageText,
         DayText,
     }
@@ -48,20 +54,19 @@ public class UI_Home : UI_Scene
 
         Bind<GameObject>(typeof(Panels), true);
         Bind<Button>(typeof(Btns), true);
-        BindNested<TextMeshProUGUI>(typeof(Btns), "Text (TMP)", true);
         Bind<TextMeshProUGUI>(typeof(Txts), true);
 
-        //초기화
-        for (int i = 0; i < Util.GetEnumSize<Btns>(); ++i)
+        // 버튼 텍스트만 초기화
+        for (int i = 0; i < 3; ++i) // 버튼 개수만큼 (Schedule, Stat, SNS)
             GetText(i).text = Define.HomeButtonText[i];
 
-        //스테이지와 데이 텍스트 업데이트
-        GetText( Util.GetEnumSize<Btns>()+ (int)Txts.StageText).text = $"Stage {Managers.Game.Stage}";
-        GetText(Util.GetEnumSize<Btns>() + (int)Txts.DayText).text = $"Day {Managers.Game.Day}";
+        // 스테이지와 데이 텍스트는 별도로 할당
+        GetText((int)Txts.StageText).text = $"Stage {Managers.Game.Stage}";
+        GetText((int)Txts.DayText).text = $"Day {Managers.Game.Day}";
 
         for (int i = 0; i < Util.GetEnumSize<Btns>(); ++i)
         {
-            int idx = i; // 람다(익명함수) 매개변수 캡처
+            int idx = i;
             AddUIEvent(GetButton(idx).gameObject, (PointerEventData e) => { togglePanel(idx); });
         }
 

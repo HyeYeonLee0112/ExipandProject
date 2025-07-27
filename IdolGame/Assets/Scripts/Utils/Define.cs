@@ -79,8 +79,9 @@ public class Define
     {
             "스케쥴",
             "능력치",
-            "헤메코",
             "SNS",
+            $"Stage {Managers.Game.Stage}",
+            $"{Managers.Game.Day}일 차",
     };
 
     public static readonly string[] StatText = {
