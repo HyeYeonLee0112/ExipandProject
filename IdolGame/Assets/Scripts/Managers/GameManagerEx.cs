@@ -153,39 +153,59 @@ public class GameManagerEx
 
     public void RoutineExcute()
     {
+        Debug.Log($"[GameManager] 루틴 실행 시작 - 현재 루틴: {(Define.Routine)Routine}");
         //2주 동안 진행되는 루틴 다루는 메서드
         switch (Routine)
         {
-            case (int)Define.Routine.Training1:
+            case (int)Define.Routine.Week1:
                 Managers.UI.CloseSceneUI();
-                Managers.UI.ShowSceneUI<UI_Training>();
+                Managers.UI.ShowSceneUI<UI_Ranking>();
                 ++Routine;
                 break;
 
-            case (int)Define.Routine.Weekend:
+   
+
+            case (int)Define.Routine.Ranking:
                 Managers.UI.CloseSceneUI();
                 Managers.UI.ShowSceneUI<UI_Home>();
                 ++Routine;
                 break;
 
-            case (int)Define.Routine.Trainging2:
+            case (int)Define.Routine.Week2:
+                Managers.UI.CloseSceneUI();
+                Managers.UI.ShowSceneUI<UI_StoryScene>();
+                ++Routine;
+                break;
+
+            case (int)Define.Routine.Story:
+                Managers.UI.CloseSceneUI();
+                Managers.UI.ShowSceneUI<UI_Home>();
+                ++Routine;
+                break;
+
+            case (int)Define.Routine.Week3:
+
                 Managers.Scene.ChangeScene(Define.Scene.RythmGameScene);
+
+                Managers.UI.CloseSceneUI();
+                Managers.UI.ShowSceneUI<UI_RythmGameScene>();
                 ++Routine;
                 break;
 
             case (int)Define.Routine.RythmGame:
-                //엔딩 분기 판단 필요
-
-
-                Routine = (int)Define.Routine.Training1;
-                ++Stage;
-
 
                 Managers.Scene.ChangeScene(Define.Scene.GameScene);
-                
+                Managers.UI.CloseSceneUI();
+                Managers.UI.ShowSceneUI<UI_Home>();
+
+                //엔딩 분기 판단 필요
+                Routine = (int)Define.Routine.Week1;
+                ++Stage;
+                //Debug.Log($"[GameManager] 리듬게임 루틴 완료 - 스테이지 증가: {Stage}, 다음 루틴: {(Define.Routine)Routine}");
 
                 break;
         }
+        Debug.Log($"[GameManager] 현재 루틴: {(Define.Routine)Routine}");
 
     }
 

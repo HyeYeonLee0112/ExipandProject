@@ -36,9 +36,11 @@ public class Define
 
     public enum Routine
     {
-        Training1,
-        Weekend,
-        Trainging2,
+        Week1,
+        Ranking,
+        Week2,
+        Story,
+        Week3,
         RythmGame,
     }
 
@@ -95,9 +97,9 @@ public class Define
         "100%",
         "100%",
         "100%",
-        "°ÔÀÓ ½ÃÀÛ",
-        "°ÔÀÓ ¼³Á¤",
-        "³ª°¡±â"
+        "ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½",
+        "ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½",
+        "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½"
     };
 
     //public const int MAX_ENDING_COUNT = 10;

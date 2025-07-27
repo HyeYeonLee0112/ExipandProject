@@ -107,7 +107,8 @@ public class UI_StoryScene : UI_Scene
             Debug.Log("스토리 끝!");
             
             //루틴 진행
-            
+            Managers.Game.RoutineExcute();
+
         }
     }
 
