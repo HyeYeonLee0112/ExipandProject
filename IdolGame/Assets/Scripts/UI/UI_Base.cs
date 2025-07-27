@@ -30,11 +30,30 @@ public abstract class UI_Base : MonoBehaviour
     protected void Bind<T>(Type type, bool includeInactive = false) where T : UnityEngine.Object
     {
         string[] names = Enum.GetNames(type); //사실상 type은 enum이다
+        Type _type = typeof(T);
+        UnityEngine.Object[] objects;
+        int startIndex;
 
-        UnityEngine.Object[] objects = new UnityEngine.Object[names.Length];
+        if (_objects.ContainsKey(_type) == true)
+        {
+            // 키 충돌 대응: 기존 배열 확장
+            var existingObjects = _objects[_type];
+            startIndex = existingObjects.Length;
+            objects = new UnityEngine.Object[startIndex + names.Length];
+            
+            // 기존 객체들을 새 배열로 복사
+            Array.Copy(existingObjects, objects, startIndex);
+            
+            Debug.Log($"[UI_Base] Bind 기존 키 있음: {_type.Name} 배열 확장 ({startIndex} -> {objects.Length})");
+        }
+        else
+        {
+            objects = new UnityEngine.Object[names.Length];
+            startIndex = 0;
+            Debug.Log($"[UI_Base] Bind 새 키 생성: {_type.Name} 배열 크기 {objects.Length}");
+        }
 
-        _objects.Add(typeof(T), objects); //딕셔너리에 추가, 그러나 아직 맵핑은 X
-
+        _objects[_type] = objects; //딕셔너리에 추가, 그러나 아직 맵핑은 X
 
         //탐색하며 오브젝트 맵핑 : 최상단 obj밑으로 쭉 순회하며 같은 이름 있는 지
         for (int i = 0; i < names.Length; i++)
@@ -42,13 +61,13 @@ public abstract class UI_Base : MonoBehaviour
             //컴포넌트가 아닌 게임 오브젝트를 매핍할 경우 예외
             if (typeof(T) == typeof(GameObject))
             {
-                objects[i] = Util.FindChild(gameObject, names[i], true, includeInactive);
+                objects[startIndex + i] = Util.FindChild(gameObject, names[i], true, includeInactive);
             }
 
             //컴포넌트 맵핑할 경우
             else
             {
-                objects[i] = Util.FindChild<T>(gameObject, names[i], true, includeInactive);
+                objects[startIndex + i] = Util.FindChild<T>(gameObject, names[i], true, includeInactive);
             }
 
 /*            if (objects[i] == null)
@@ -71,17 +90,22 @@ public abstract class UI_Base : MonoBehaviour
 
         if (_objects.ContainsKey(_type) == true)
         {
-            startIndex = _objects[_type].Length;
+            // 키 충돌 대응: 기존 배열 확장
+            var existingObjects = _objects[_type];
+            startIndex = existingObjects.Length;
             objects = new UnityEngine.Object[startIndex + parentNames.Length];
-            Array.Copy(_objects[_type], objects, startIndex);
+            
+            // 기존 객체들을 새 배열로 복사
+            Array.Copy(existingObjects, objects, startIndex);
+            
+            Debug.Log($"[UI_Base] BindNested 기존 키 있음: {_type.Name} 배열 확장 ({startIndex} -> {objects.Length})");
         }
         else
         {
             objects = new UnityEngine.Object[parentNames.Length];
             startIndex = 0;
-
+            Debug.Log($"[UI_Base] BindNested 새 키 생성: {_type.Name} 배열 크기 {objects.Length}");
         }
-
 
         for (int i = 0; i < parentNames.Length; i++)
         {

@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 public class UI_Home : UI_Scene
 {
-    #region È­¸é ¿ä¼Ò ¿­°Å
+    #region í™”ë©´ ìš”ì†Œ ì—´ê±°
     enum Btns
     {
         ScheduleButton,
@@ -24,10 +24,16 @@ public class UI_Home : UI_Scene
         BasicPanel,
 
     }
+
+    enum Txts
+    {
+        StageText,
+        DayText,
+    }
     #endregion
 
-    int curPanel = (int)Panels.BasicPanel; //ÇöÀç ÄÑÁø ÆĞ³Î
-    static public Action tabToHome = null; //È¨ÆĞ³Î·Î °¡´Â ¾×¼Ç, ¿ÜºÎ Å¬·¡½º¿¡¼­ »ç¿ë
+    int curPanel = (int)Panels.BasicPanel; //í˜„ì¬ ì¼œì§„ íŒ¨ë„
+    static public Action tabToHome = null; //í™ˆíŒ¨ë„ë¡œ ê°€ëŠ” ì•¡ì…˜, ì™¸ë¶€ í´ë˜ìŠ¤ì—ì„œ ì‚¬ìš©
 
     public override bool Init()
     {
@@ -43,14 +49,19 @@ public class UI_Home : UI_Scene
         Bind<GameObject>(typeof(Panels), true);
         Bind<Button>(typeof(Btns), true);
         BindNested<TextMeshProUGUI>(typeof(Btns), "Text (TMP)", true);
+        Bind<TextMeshProUGUI>(typeof(Txts), true);
 
-        //ÃÊ±âÈ­
+        //ì´ˆê¸°í™”
         for (int i = 0; i < Util.GetEnumSize<Btns>(); ++i)
             GetText(i).text = Define.HomeButtonText[i];
 
+        //ìŠ¤í…Œì´ì§€ì™€ ë°ì´ í…ìŠ¤íŠ¸ ì—…ë°ì´íŠ¸
+        GetText( Util.GetEnumSize<Btns>()+ (int)Txts.StageText).text = $"Stage {Managers.Game.Stage}";
+        GetText(Util.GetEnumSize<Btns>() + (int)Txts.DayText).text = $"Day {Managers.Game.Day}";
+
         for (int i = 0; i < Util.GetEnumSize<Btns>(); ++i)
         {
-            int idx = i; // ¶÷´Ù(ÀÍ¸íÇÔ¼ö) ¸Å°³º¯¼ö Ä¸Ã³
+            int idx = i; // ëŒë‹¤(ìµëª…í•¨ìˆ˜) ë§¤ê°œë³€ìˆ˜ ìº¡ì²˜
             AddUIEvent(GetButton(idx).gameObject, (PointerEventData e) => { togglePanel(idx); });
         }
 
@@ -69,18 +80,20 @@ public class UI_Home : UI_Scene
                 GetObject(i).SetActive(false);
 
         }
+
+
     }
 
-    #region ¹öÆ° ÇÔ¼ö
+    #region ë²„íŠ¼ í•¨ìˆ˜
     void togglePanel(int panel)
     {
-        Debug.Log($"Àü: { (Panels)curPanel} ");
+        Debug.Log($"ì „: { (Panels)curPanel} ");
 
         GetObject(curPanel).SetActive(false);
         curPanel = panel;
         GetObject(curPanel).SetActive(true);
 
-        Debug.Log($"ÈÄ: {(Panels)curPanel} ");
+        Debug.Log($"í›„: {(Panels)curPanel} ");
 
     }
 
