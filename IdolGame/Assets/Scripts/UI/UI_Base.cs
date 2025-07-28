@@ -8,9 +8,9 @@ using UnityEngine.UI;
 public abstract class UI_Base : MonoBehaviour
 {
     //UI 오브젝트 변수들을 관리하는 딕셔너리
-    protected Dictionary<Type, UnityEngine.Object[]> _objects = new Dictionary<Type, UnityEngine.Object[]>();
+    [SerializeField] protected Dictionary<Type, UnityEngine.Object[]> _objects = new Dictionary<Type, UnityEngine.Object[]>();
     
-    protected bool _init = false;
+    [SerializeField] protected bool _init = false;
 
     public void Start()
     {
