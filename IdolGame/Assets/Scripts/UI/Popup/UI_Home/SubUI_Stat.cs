@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 public class SubUI_Stat : UI_Popup
 {
-    #region È­¸é ¿­°Å ¿ä¼Ò
+    #region í™”ë©´ ì—´ê±° ìš”ì†Œ
     enum SlidersGO
     {
         VocalSlider,
@@ -27,7 +27,7 @@ public class SubUI_Stat : UI_Popup
     public override bool Init()
     {
 
-        Debug.Log("SubUI_Stat ÃÊ±âÈ­");
+        Debug.Log("SubUI_Stat ì´ˆê¸°í™”");
 
         Bind<Button>(typeof(Btns));
         Bind<GameObject>(typeof(SlidersGO));
@@ -36,9 +36,7 @@ public class SubUI_Stat : UI_Popup
         BindNested<TextMeshProUGUI>(typeof(SlidersGO), "ValueText");
 
             
-        AddUIEvent(GetButton((int)Btns.ExitButton).gameObject,
-            (PointerEventData e) => { UI_Home.tabToHome?.Invoke();}
-            );
+        AddUIEvent(GetButton((int)Btns.ExitButton).gameObject, GoToHome);
 
         SliderReset();
 
@@ -46,10 +44,16 @@ public class SubUI_Stat : UI_Popup
     }
 
 
-    //È°¼ºÈ­µÉ¶§¸¶´Ù ½ÃÇàµÊ
+    //í™œì„±í™”ë ë•Œë§ˆë‹¤ ì‹œí–‰ë¨
     private void OnEnable()
     {
         SliderReset();
+    }
+
+    void GoToHome(PointerEventData e)
+    {
+        UI_Home home = FindObjectOfType<UI_Home>();
+        home.togglePanel((int)UI_Home.Panels.BasicPanel);
     }
 
     void SliderReset()
