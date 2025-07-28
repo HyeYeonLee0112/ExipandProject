@@ -44,13 +44,13 @@ public abstract class UI_Base : MonoBehaviour
             // 기존 객체들을 새 배열로 복사
             Array.Copy(existingObjects, objects, startIndex);
             
-            Debug.Log($"[UI_Base] Bind 기존 키 있음: {_type.Name} 배열 확장 ({startIndex} -> {objects.Length})");
+            //Debug.Log($"[UI_Base] Bind 기존 키 있음: {_type.Name} 배열 확장 ({startIndex} -> {objects.Length})");
         }
         else
         {
             objects = new UnityEngine.Object[names.Length];
             startIndex = 0;
-            Debug.Log($"[UI_Base] Bind 새 키 생성: {_type.Name} 배열 크기 {objects.Length}");
+            //Debug.Log($"[UI_Base] Bind 새 키 생성: {_type.Name} 배열 크기 {objects.Length}");
         }
 
         _objects[_type] = objects; //딕셔너리에 추가, 그러나 아직 맵핑은 X
@@ -98,13 +98,13 @@ public abstract class UI_Base : MonoBehaviour
             // 기존 객체들을 새 배열로 복사
             Array.Copy(existingObjects, objects, startIndex);
             
-            Debug.Log($"[UI_Base] BindNested 기존 키 있음: {_type.Name} 배열 확장 ({startIndex} -> {objects.Length})");
+            //Debug.Log($"[UI_Base] BindNested 기존 키 있음: {_type.Name} 배열 확장 ({startIndex} -> {objects.Length})");
         }
         else
         {
             objects = new UnityEngine.Object[parentNames.Length];
             startIndex = 0;
-            Debug.Log($"[UI_Base] BindNested 새 키 생성: {_type.Name} 배열 크기 {objects.Length}");
+            //Debug.Log($"[UI_Base] BindNested 새 키 생성: {_type.Name} 배열 크기 {objects.Length}");
         }
 
         for (int i = 0; i < parentNames.Length; i++)

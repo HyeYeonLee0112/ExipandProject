@@ -131,6 +131,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 30772fd4d5435534195268ab6e0980ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _init: 0
 --- !u!1 &1168356224217039360
 GameObject:
   m_ObjectHideFlags: 0
@@ -371,6 +372,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02f2cce8552868645884f603358d7eb4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _init: 0
 --- !u!1 &1939875949689201573
 GameObject:
   m_ObjectHideFlags: 0
@@ -1246,7 +1248,7 @@ GameObject:
   - component: {fileID: 3749225372611712498}
   - component: {fileID: 1604555680575851883}
   m_Layer: 5
-  m_Name: DayText
+  m_Name: WeekText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1660,6 +1662,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 30c8b4694f608a341a0212d2ad598a4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _init: 0
 --- !u!1 &8699232487152551141
 GameObject:
   m_ObjectHideFlags: 0

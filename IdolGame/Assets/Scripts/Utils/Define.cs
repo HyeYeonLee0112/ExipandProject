@@ -81,7 +81,7 @@ public class Define
             "능력치",
             "SNS",
             $"Stage {Managers.Game.Stage}",
-            $"{Managers.Game.Day}일 차",
+            $"{Managers.Game.Week}주 차",
     };
 
     public static readonly string[] StatText = {

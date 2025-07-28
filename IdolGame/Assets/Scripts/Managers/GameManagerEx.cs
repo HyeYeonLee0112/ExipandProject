@@ -17,7 +17,7 @@ public class GameData{
 
     public int stage;
     public int routine;
-    public int day;
+    public int week;
 
     public float[] Stats;
     public float stress;
@@ -66,10 +66,10 @@ public class GameManagerEx
         set { _gameData.stage = value; }
     }
 
-    public int Day
+    public int Week
     {
-        get { return _gameData.day; }
-        set { _gameData.day = value; }
+        get { return _gameData.week; }
+        set { _gameData.week = value; }
     }
 
     public int Routine
@@ -107,9 +107,8 @@ public class GameManagerEx
     int minDelta = 3; //능력치 증분값 최소값
     int maxDelta = 7; //능력치 증분값 최대값+1, 6이라고 보면 됨
 
-    const int routinePeriod = 21; // 루틴동안의 기간(일수)
-    const int weekDayDelta = 5; // 평일 일수
-    const int weekEndDayDelta = 2; // 주말 일수
+    const int routinePeriod = 3; // 루틴동안의 기간(주수)
+    const int weekDelta = 1; // 평일
 
     bool didInitData = false;
     public bool DidInitData
@@ -159,14 +158,13 @@ public class GameManagerEx
 
     public void RoutineExcute()
     {
-        Debug.Log($"[GameManager] 루틴 실행 시작 - 현재 루틴: {(Define.Routine)Routine}, Day: {Day}");
+        Debug.Log($"[GameManager] 루틴 실행 시작 - 현재 루틴: {(Define.Routine)Routine}, Week: {Week}");
 
         switch (Routine)
         {
             case (int)Define.Routine.Week1:
                 Managers.UI.CloseSceneUI();
                 Managers.UI.ShowSceneUI<UI_Ranking>();
-                Day -= weekDayDelta;
                 ++Routine;
                 break;
 
@@ -174,14 +172,13 @@ public class GameManagerEx
             case (int)Define.Routine.Story:
                 Managers.UI.CloseSceneUI();
                 Managers.UI.ShowSceneUI<UI_Home>();
-                Day -= weekEndDayDelta;
+                Week -= weekDelta;
                 ++Routine;
                 break;
 
             case (int)Define.Routine.Week2:
                 Managers.UI.CloseSceneUI();
                 Managers.UI.ShowSceneUI<UI_StoryScene>();
-                Day -= weekDayDelta;
                 ++Routine;
                 break;
 
@@ -189,21 +186,20 @@ public class GameManagerEx
                 Managers.Scene.ChangeScene(Define.Scene.RythmGameScene);
                 Managers.UI.CloseSceneUI();
                 Managers.UI.ShowSceneUI<UI_RythmGameScene>();
-                Day -= weekDayDelta;
                 ++Routine;
                 break;
 
             case (int)Define.Routine.RythmGame:
                 Routine = (int)Define.Routine.Week1;
                 ++Stage;
-                Day = routinePeriod; // 루틴동안의 기간(일수)로 초기화
+                Week = routinePeriod; // 루틴동안의 기간(주수)로 초기화
 
                 Managers.Scene.ChangeScene(Define.Scene.GameScene);
                 Managers.UI.CloseSceneUI();
                 Managers.UI.ShowSceneUI<UI_Home>();
                 break;
         }
-        Debug.Log($"[GameManager] 현재 루틴: {(Define.Routine)Routine}, Day: {Day}");
+        Debug.Log($"[GameManager] 현재 루틴: {(Define.Routine)Routine}, Week: {Week}");
     }
 
     public float Training(int statType)
@@ -281,8 +277,8 @@ public class GameManagerEx
         //_gameData 초기화 : 시작 데이터 복사
         Stage = startData.stage;
         Routine = startData.routine;
-        //Day = startData.day;
-        Day = routinePeriod;
+        //Week = startData.week;
+        Week = routinePeriod;
         Stats = new float[(int)Define.StatType.Max];
         Array.Copy(startData.Stats, _gameData.Stats, startData.Stats.Length);
 
