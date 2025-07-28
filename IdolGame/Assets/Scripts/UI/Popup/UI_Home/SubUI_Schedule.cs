@@ -1,4 +1,4 @@
-using System;
+Ôªøusing System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 public class SubUI_Schedule : UI_Popup
 {
-    #region »≠∏È
+    #region ÌôîÎ©¥
     enum Btns
     {
         VocalButton,
@@ -24,17 +24,17 @@ public class SubUI_Schedule : UI_Popup
     public override bool Init()
     {
 
-        Debug.Log("SubUI_Schedule √ ±‚»≠");
+        Debug.Log("SubUI_Schedule Ï¥àÍ∏∞Ìôî");
 
-        //∏≈«Œ
-        Bind<Button>(typeof(Btns));
-        BindNested<TextMeshProUGUI>(typeof(Btns), "Text (TMP)");
+        //Îß§Ìïë
+        Bind<Button>(typeof(Btns), true);
+        BindNested<TextMeshProUGUI>(typeof(Btns), "Text (TMP)", true);
 
-        //≈ÿΩ∫∆Æ √ ±‚»≠
+        //ÌÖçÏä§Ìä∏ Ï¥àÍ∏∞Ìôî
         for(int i = 0; i < Define.StatText.Length; ++i)
             GetText(i).text = Define.StatText[i];
 
-        //πˆ∆∞ √ ±‚»≠
+        //Î≤ÑÌäº Ï¥àÍ∏∞Ìôî
 
 
         for (int i = 0; i < (int)Define.StatType.Max; ++i)
@@ -47,10 +47,7 @@ public class SubUI_Schedule : UI_Popup
         }
 
         AddUIEvent(GetButton((int)Btns.ExitButton).gameObject,
-            (PointerEventData e) => {
-                UI_Home.tabToHome?.Invoke();
-            }
-        );
+            GoToHome );
 
 
         AddUIEvent(GetButton((int)Btns.ExecuteButton).gameObject, ExecuteButtonFunc) ;
@@ -60,9 +57,15 @@ public class SubUI_Schedule : UI_Popup
         return true;
     }
 
+    void GoToHome(PointerEventData e)
+    {
+        UI_Home home = FindObjectOfType<UI_Home>();
+        home.togglePanel((int)UI_Home.Panels.BasicPanel);
+        //UI_Home.tabToHome?.Invoke();
+    }
     void ExecuteButtonFunc(PointerEventData e)
     {
-        Debug.Log("¥©∏ß");
+        Debug.Log("ÎàÑÎ¶Ñ");
         Managers.Game.RoutineExcute();
     }
 }

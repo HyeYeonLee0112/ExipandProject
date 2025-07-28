@@ -149,27 +149,34 @@ public class DataManager
     public void PrintAllData()
     {
         Debug.Log($"[DataManager] 캐릭터 데이터: {Characters?.Count ?? 0}개");
+
+        Debug.Log($"[DataManager] 곡 데이터: {Songs?.Count ?? 0}개");
+
+
+        /* Debug.Log($"[DataManager] 플레이어 스탯 데이터: {PlayerStats?.Count ?? 0}개");
+         foreach (var s in PlayerStats)
+             Debug.Log($"ID: {s.Key}, ...");
+
+         Debug.Log($"[DataManager] UI 텍스트 데이터: {UITexts?.Count ?? 0}개");
+         foreach (var u in UITexts)
+             Debug.Log($"ID: {u.Key}, ...");
+
+         Debug.Log($"[DataManager] 캐릭터 텍스트 데이터: {CharacterTexts?.Count ?? 0}개");
+         foreach (var t in CharacterTexts)
+             Debug.Log($"ID: {t.Key}, ...");
+
+         Debug.Log($"[DataManager] 스토리 데이터: {Stories?.Count ?? 0}개");
+         foreach (var d in Stories)
+             Debug.Log($"ID: {d.Key}, ...");*/
+
+        /*        
         foreach (var c in Characters)
             Debug.Log($"ID: {c.Key}, Name: {c.Value.Name}, Concept: {c.Value.Concept}");
 
-       /* Debug.Log($"[DataManager] 플레이어 스탯 데이터: {PlayerStats?.Count ?? 0}개");
-        foreach (var s in PlayerStats)
-            Debug.Log($"ID: {s.Key}, ...");
-
-        Debug.Log($"[DataManager] UI 텍스트 데이터: {UITexts?.Count ?? 0}개");
-        foreach (var u in UITexts)
-            Debug.Log($"ID: {u.Key}, ...");
-
-        Debug.Log($"[DataManager] 캐릭터 텍스트 데이터: {CharacterTexts?.Count ?? 0}개");
-        foreach (var t in CharacterTexts)
-            Debug.Log($"ID: {t.Key}, ...");
-
-        Debug.Log($"[DataManager] 스토리 데이터: {Stories?.Count ?? 0}개");
-        foreach (var d in Stories)
-            Debug.Log($"ID: {d.Key}, ...");*/
-        Debug.Log($"[DataManager] 곡 데이터: {Songs?.Count ?? 0}개");
         foreach (var s in Songs)
             Debug.Log($"ID: {s.Key}, Name: {s.Value.Name}, MainConcept: {s.Value.MainConcept}, SubConcept: {s.Value.SubConcept}, PlayLength: {s.Value.PlayLength}");
+    
+        */
     }
 
     // 제네릭 버전: 원하는 타입으로 바로 파싱해서 반환, 성공 시 데이터 전체 로그 출력
