@@ -56,8 +56,6 @@ public class GameManagerEx
     }
 
 
-    public int gameSpeed = 1;//임시 
-
     #region _gameData의 getter&setter
 
     public int Stage
@@ -121,7 +119,7 @@ public class GameManagerEx
         //1. 게임 로드: 이전 저장 데이터 로드
         if(LoadGame() == true)
         {
-            Debug.Log("저장된 버전이 있어");
+            Debug.Log("저장된 버전이 있음");
             //저장된 버전 데이터 덮어 쓰기
 
         }
@@ -158,33 +156,30 @@ public class GameManagerEx
 
     public void RoutineExcute()
     {
-        Debug.Log($"[GameManager] 루틴 실행 시작 - 현재 루틴: {(Define.Routine)Routine}, Week: {Week}");
+        //Debug.Log($"[GameManager] 루틴 실행 시작 - 현재 루틴: {(Define.Routine)Routine}, Week: {Week}");
+        Managers.UI.CloseSceneUI();
 
         switch (Routine)
         {
             case (int)Define.Routine.Week1:
-                Managers.UI.CloseSceneUI();
                 Managers.UI.ShowSceneUI<UI_Ranking>();
                 ++Routine;
                 break;
 
             case (int)Define.Routine.Ranking:
             case (int)Define.Routine.Story:
-                Managers.UI.CloseSceneUI();
                 Managers.UI.ShowSceneUI<UI_Home>();
                 Week -= weekDelta;
                 ++Routine;
                 break;
 
             case (int)Define.Routine.Week2:
-                Managers.UI.CloseSceneUI();
                 Managers.UI.ShowSceneUI<UI_StoryScene>();
                 ++Routine;
                 break;
 
             case (int)Define.Routine.Week3:
                 Managers.Scene.ChangeScene(Define.Scene.RythmGameScene);
-                Managers.UI.CloseSceneUI();
                 Managers.UI.ShowSceneUI<UI_RythmGameScene>();
                 ++Routine;
                 break;
@@ -195,11 +190,10 @@ public class GameManagerEx
                 Week = routinePeriod; // 루틴동안의 기간(주수)로 초기화
 
                 Managers.Scene.ChangeScene(Define.Scene.GameScene);
-                Managers.UI.CloseSceneUI();
                 Managers.UI.ShowSceneUI<UI_Home>();
                 break;
         }
-        Debug.Log($"[GameManager] 현재 루틴: {(Define.Routine)Routine}, Week: {Week}");
+        //Debug.Log($"[GameManager] 현재 루틴: {(Define.Routine)Routine}, Week: {Week}");
     }
 
     public float Training(int statType)
