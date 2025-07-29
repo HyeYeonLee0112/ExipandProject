@@ -12,16 +12,16 @@ public class RhythmNoteEditor : EditorWindow
     
     private List<RythmNoteData> notes = new List<RythmNoteData>();
     private int selectedLane = 0;
-    private int laneCount = 4;
+    private int laneCount = 5; // 레인 개수
     
-    private Vector2 scrollPosition;
-    private float timelineHeight = 100f;
-    private float laneHeight = 50f;
+    private Vector2 scrollPosition; // 스크롤 위치
+    private float timelineHeight = 100f; // 타임라인 높이
+    private float laneHeight = 50f; // 레인 높이
     
-    [MenuItem("Tools/Rhythm Note Editor")]
+    [MenuItem("Tools/리듬 노트 에디터")]
     public static void ShowWindow()
     {
-        GetWindow<RhythmNoteEditor>("Rhythm Note Editor");
+        GetWindow<RhythmNoteEditor>("리듬 노트 에디터");
     }
     
     private void OnGUI()
@@ -31,7 +31,7 @@ public class RhythmNoteEditor : EditorWindow
         // 오디오 클립 선택
         EditorGUILayout.BeginHorizontal();
         currentAudioClip = (AudioClip)EditorGUILayout.ObjectField("Audio Clip", currentAudioClip, typeof(AudioClip), false);
-        if (GUILayout.Button("Load Audio", GUILayout.Width(100)))
+        if (GUILayout.Button("음악 로드", GUILayout.Width(100)))
         {
             LoadAudioClip();
         }
@@ -62,7 +62,7 @@ public class RhythmNoteEditor : EditorWindow
         // 타임라인
         DrawTimeline();
         
-        // 레인별 노트 배치
+        // 레인 정보
         DrawLanes();
         
         // 노트 추가 버튼
@@ -101,18 +101,40 @@ public class RhythmNoteEditor : EditorWindow
         {
             string relativePath = path.Replace(Application.dataPath, "Assets");
             currentAudioClip = AssetDatabase.LoadAssetAtPath<AudioClip>(relativePath);
+            
+            // AudioSource 업데이트
+            if (audioSource != null)
+            {
+                audioSource.clip = currentAudioClip;
+                currentTime = 0f;
+                audioSource.time = 0f;
+            }
         }
     }
     
+    private AudioSource audioSource;
+    
     private void TogglePlayback()
     {
+        if (audioSource == null)
+        {
+            // 임시 GameObject 생성하여 AudioSource 추가
+            GameObject tempGO = new GameObject("TempAudioPlayer");
+            audioSource = tempGO.AddComponent<AudioSource>();
+            audioSource.clip = currentAudioClip;
+            audioSource.playOnAwake = false;
+        }
+        
         isPlaying = !isPlaying;
         if (isPlaying)
         {
+            audioSource.time = currentTime;
+            audioSource.Play();
             EditorApplication.update += UpdatePlayback;
         }
         else
         {
+            audioSource.Pause();
             EditorApplication.update -= UpdatePlayback;
         }
     }
@@ -121,17 +143,23 @@ public class RhythmNoteEditor : EditorWindow
     {
         isPlaying = false;
         currentTime = 0f;
+        if (audioSource != null)
+        {
+            audioSource.Stop();
+            audioSource.time = 0f;
+        }
         EditorApplication.update -= UpdatePlayback;
     }
     
     private void UpdatePlayback()
     {
-        if (isPlaying && currentAudioClip != null)
+        if (isPlaying && audioSource != null && audioSource.clip != null)
         {
-            currentTime += Time.deltaTime * playSpeed;
-            if (currentTime >= currentAudioClip.length)
+            currentTime = audioSource.time;
+            if (currentTime >= audioSource.clip.length)
             {
                 currentTime = 0f;
+                audioSource.time = 0f;
             }
             Repaint();
         }
@@ -163,28 +191,19 @@ public class RhythmNoteEditor : EditorWindow
     
     private void DrawLanes()
     {
+        GUILayout.Label("Lanes:", EditorStyles.boldLabel);
         for (int i = 0; i < laneCount; i++)
         {
             EditorGUILayout.BeginHorizontal();
             GUILayout.Label($"Lane {i}", GUILayout.Width(60));
             
-            Rect laneRect = GUILayoutUtility.GetRect(position.width - 80, laneHeight);
-            GUI.Box(laneRect, "");
-            
-            // 해당 레인의 노트들 그리기
+            // 해당 레인의 노트 개수 표시
+            int noteCount = 0;
             foreach (var note in notes)
             {
-                if (note.lane == i)
-                {
-                    float noteX = laneRect.x + (note.time / currentAudioClip.length) * laneRect.width;
-                    float noteWidth = 20f;
-                    Rect noteRect = new Rect(noteX - noteWidth/2, laneRect.y + 5, noteWidth, laneRect.height - 10);
-                    
-                    GUI.color = selectedLane == i ? Color.yellow : Color.blue;
-                    GUI.Box(noteRect, "");
-                    GUI.color = Color.white;
-                }
+                if (note.lane == i) noteCount++;
             }
+            GUILayout.Label($"Notes: {noteCount}", GUILayout.Width(100));
             
             EditorGUILayout.EndHorizontal();
         }
@@ -262,5 +281,16 @@ public class RhythmNoteEditor : EditorWindow
     private void ClearAllNotes()
     {
         notes.Clear();
+    }
+    
+    private void OnDestroy()
+    {
+        // 에디터 창이 닫힐 때 AudioSource 정리
+        if (audioSource != null)
+        {
+            audioSource.Stop();
+            DestroyImmediate(audioSource.gameObject);
+        }
+        EditorApplication.update -= UpdatePlayback;
     }
 }

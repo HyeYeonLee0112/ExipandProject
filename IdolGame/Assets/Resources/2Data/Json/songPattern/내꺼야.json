@@ -1,0 +1,108 @@
+{
+    "songID": 1,
+    "songName": "내꺼야",
+    "notes": [
+        {
+            "time": 6,
+            "lane": 0,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 7,
+            "lane": 0,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 9,
+            "lane": 0,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 11.349319458007813,
+            "lane": 0,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 11.839977264404297,
+            "lane": 0,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 13.738661766052246,
+            "lane": 0,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 14.186643600463868,
+            "lane": 0,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 14.719977378845215,
+            "lane": 0,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 15.189319610595704,
+            "lane": 0,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 15.658661842346192,
+            "lane": 0,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 16.085329055786134,
+            "lane": 0,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 16.618661880493165,
+            "lane": 0,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 17.0666446685791,
+            "lane": 0,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 19.349319458007814,
+            "lane": 0,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 19.754648208618165,
+            "lane": 0,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 20.03199577331543,
+            "lane": 0,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 20.778661727905275,
+            "lane": 0,
+            "type": "normal",
+            "duration": 0.0
+        }
+    ]
+}

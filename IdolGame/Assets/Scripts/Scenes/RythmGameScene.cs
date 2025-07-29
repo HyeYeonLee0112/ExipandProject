@@ -5,6 +5,7 @@ using UnityEngine;
 public class RythmGameScene : BaseScene
 {
 
+
     protected override bool Init()
     {
         if (!base.Init())
