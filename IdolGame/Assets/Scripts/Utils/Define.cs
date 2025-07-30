@@ -26,13 +26,10 @@ public class Define
 
     public static string[] RythmGameSongs =
     {
-            null,
-            "1내꺼야",
+        null,
+        "1내꺼야",
             
     };
-
-
-
 
     public enum Routine
     {
@@ -91,6 +88,14 @@ public class Define
         "표현력",
         "비주얼",
         "인성"
+    };
+
+    public static readonly string[] SchedulePanelText = {
+        "월요일",
+        "화요일",
+        "수요일",
+        "목요일",
+        "금요일",
     };
 
     public static readonly string[] StartSceneText = {

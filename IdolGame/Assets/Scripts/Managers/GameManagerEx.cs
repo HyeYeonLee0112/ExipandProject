@@ -101,6 +101,13 @@ public class GameManagerEx
     }
     #endregion
 
+    int[] subjects = new int[5]; //수업
+    public int[] Subjects
+    {
+        get { return subjects; }
+        set { subjects = value; }
+    }
+
     int maxValue = 100; //능력치 최대값
     int minDelta = 3; //능력치 증분값 최소값
     int maxDelta = 7; //능력치 증분값 최대값+1, 6이라고 보면 됨

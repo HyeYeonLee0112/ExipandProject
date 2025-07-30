@@ -41,8 +41,8 @@ public class UI_Training : UI_Scene
 
     void NextScene(PointerEventData e)
     {
-        Managers.UI.CloseSceneUI();
-        Managers.UI.ShowSceneUI<UI_StoryScene>();
+        Managers.Game.RoutineExcute();
+
     }
 
     private void Reset()
