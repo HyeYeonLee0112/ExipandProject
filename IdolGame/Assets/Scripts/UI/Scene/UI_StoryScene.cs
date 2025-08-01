@@ -56,9 +56,11 @@ public class UI_StoryScene : UI_Scene
     {
         Bind<TextMeshProUGUI>(typeof(Texts));
         Bind<GameObject>(typeof(GameObjects));
+        Bind<Button>(typeof(Btns));
 
         AddUIEvent(GetObject((int)GameObjects.BlockPanel), OnClickBlockPanel);
-
+        AddUIEvent(GetButton((int)Btns.SkipButton).gameObject, OnClickSkip);
+        
         /// <이혜연>
         /// 로드 기능 관련 스크립트
         /// DataManagers.cs
@@ -103,6 +105,10 @@ public class UI_StoryScene : UI_Scene
         else
         {
             Debug.Log("스토리 끝!");
+            
+            //루틴 진행
+            Managers.Game.RoutineExcute();
+
         }
     }
 
@@ -113,5 +119,12 @@ public class UI_StoryScene : UI_Scene
         {
             ShowStory(storyList[0]);
         }
+    }
+
+
+    // 스킵 버튼용: 다음 루틴 강제 진행
+    public void OnClickSkip(PointerEventData e)
+    {
+        Managers.Game.RoutineExcute();
     }
 }

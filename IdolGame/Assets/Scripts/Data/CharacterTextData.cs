@@ -1,8 +1,8 @@
-using System;
+Ôªøusing System;
 using System.Collections.Generic;
 using UnityEngine;
 
-#region µ•¿Ã≈Õ∏Ò∑œ
+#region Îç∞Ïù¥ÌÑ∞Î™©Î°ù
 [Serializable]
 public class CharacterTextData
 {

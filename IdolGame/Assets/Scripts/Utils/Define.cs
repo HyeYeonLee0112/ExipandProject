@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class Define 
 {
@@ -27,11 +27,40 @@ public class Define
     public static string[] RythmGameSongs =
     {
             null,
-            "1³»²¨¾ß",
+            "1ë‚´êº¼ì•¼",
             
     };
 
 
+
+
+    public enum Routine
+    {
+        Week1,
+        Ranking,
+        Week2,
+        Story,
+        Week3,
+        RythmGame,
+    }
+
+    public enum Characters { 
+        Choha,
+        Jian,
+        Yeonwoo,
+        Seungyeon,
+        Chahyun,
+        Heena
+    }
+
+    public enum Concept {
+        Fresh,    // ì²­ëŸ‰ í‹´í¬ëŸ¬ì‰¬
+        Mature,   // ì„±ìˆ™ ìš°ì•„
+        Cute,     // íí‹° ë°œë„
+        Sexy,     // ì„¹ì‹œ ì¹´ë¦¬ìŠ¤ë§ˆ
+        Hiphop,   // í™í•© ê±¸í¬ëŸ¬ì‰¬
+        Pure      // ì²­ìˆœ ëª½í™˜
+    }
     public enum StatType
     {
         Vocal,
@@ -43,33 +72,25 @@ public class Define
         Max,
     }
 
-    public enum Routine
-    {
-        Training1,
-        Weekend,
-        Trainging2,
-        RythmGame,
-    }
-    
-
-    #region ÅØ½ºÆ®
+    #region í…ìŠ¤íŠ¸
     public const int TitlePopupID = 1001;
 
     public static string[] HomeButtonText = 
     {
-            "½ºÄÉÁì",
-            "´É·ÂÄ¡",
-            "Çì¸ŞÄÚ",
+            "ìŠ¤ì¼€ì¥´",
+            "ëŠ¥ë ¥ì¹˜",
             "SNS",
+            $"Stage {Managers.Game.Stage}",
+            $"{Managers.Game.Day}ì¼ ì°¨",
     };
 
     public static readonly string[] StatText = {
-        "º¸ÄÃ",
-        "´í½º",
-        "·¦",
-        "Ç¥Çö·Â",
-        "ºñÁÖ¾ó",
-        "ÀÎ¼º"
+        "ë³´ì»¬",
+        "ëŒ„ìŠ¤",
+        "ë©",
+        "í‘œí˜„ë ¥",
+        "ë¹„ì£¼ì–¼",
+        "ì¸ì„±"
     };
 
     public static readonly string[] StartSceneText = {
@@ -77,9 +98,9 @@ public class Define
         "100%",
         "100%",
         "100%",
-        "°ÔÀÓ ½ÃÀÛ",
-        "°ÔÀÓ ¼³Á¤",
-        "³ª°¡±â"
+        "ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½",
+        "ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½",
+        "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½"
     };
 
     //public const int MAX_ENDING_COUNT = 10;

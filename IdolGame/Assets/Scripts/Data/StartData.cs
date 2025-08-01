@@ -1,7 +1,7 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 
-//µ¥ÀÌÅÍ´Â json¿¡ ÀÖÀ» »Ó, ¿©±â´Â µ¥ÀÌÅÍ X, just for data container
+//ë°ì´í„°ëŠ” jsonì— ìˆì„ ë¿, ì—¬ê¸°ëŠ” ë°ì´í„° X, just for data container
 [System.Serializable]
 public class StartData 
 {

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class Managers : MonoBehaviour
 {
@@ -57,8 +58,8 @@ public class Managers : MonoBehaviour
 
         //임시적으로 여기에 둠..
         //나중에 게임 로드하는 부분으로 아래 코드 이동 필요할 거 같음
-        StartCoroutine(PreloadData());
-
+        //StartCoroutine(PreloadData());
+        PreloadData();
         Init();
 
     }
@@ -71,29 +72,20 @@ public class Managers : MonoBehaviour
 
             GameObject go = GameObject.Find("@Managers");
 
+            //매니저스 게임 오브젝트
             if (go == null)
             {
                 go = new GameObject { name = "@Managers" };
                 go.AddComponent<Managers>();
-                Debug.Log("매니저스 생성");
+                Debug.Log("매니저스 게임 오브젝트 생성");
 
 
             }
-            else{
-                int count = GameObject.FindObjectsOfType<Managers>().Length;
-                if (count > 1)
-                {
-                    Debug.LogWarning($"[Managers] 현재 하이어라키에 Managers 오브젝트가 {count}개 있습니다! 중복 생성 주의!");
-                }
-            }
-
-            DontDestroyOnLoad(go);
-
-
 
 
             _instance = go.GetComponent<Managers>();
 
+            DontDestroyOnLoad(go);
 
             init += () =>
             {
@@ -103,23 +95,14 @@ public class Managers : MonoBehaviour
                 Game.Init();
 
                 scene = GameObject.Find("@Scene");
+
                 if (scene == null)
                 {
                     scene = new GameObject { name = "@Scene" };
 
-                    scene.AddComponent<GameScene>(); //오류 발생 예견
+                    //scene.AddComponent<GameScene>(); //오류 발생 예견
 
-                    //Scene.LoadScene(Define.Scene.GameScene);
-                }
-                else
-                {
-           
-                    int count = GameObject.FindObjectsOfType<Managers>().Length;
-                    if (count > 1)
-                    {
-                        Debug.LogWarning($"[Managers] 현재 하이어라키에 Managers 오브젝트가 {count}개 있습니다! 중복 생성 주의!");
-                    }
-
+                    Scene.ChangeScene(Define.Scene.GameScene);
                 }
 
 
@@ -127,6 +110,22 @@ public class Managers : MonoBehaviour
 
 
             };
+
+
+        }
+        else
+        {
+
+            Managers[] managers = GameObject.FindObjectsOfType<Managers>();
+            if (managers.Length > 1)
+            {
+                //야매로 싱글톤
+                Debug.LogWarning($"[Managers] 현재 하이어라키에 Managers 오브젝트가 {managers.Length}개 있습니다! 중복 생성 주의!");
+
+                for(int i = 1; i < managers.Length; ++i)
+                    Destroy(managers[i].gameObject);
+
+            }
 
 
         }
@@ -141,13 +140,15 @@ public class Managers : MonoBehaviour
         UI.Clear();
     }*/
 
-    private IEnumerator PreloadData()
+    private void PreloadData()
     {
-        if (IsPreloaded == true) 
-            yield break;
+        if (IsPreloaded == true)
+            return;
+            //yield break;
 
         Debug.Log("데이터 이닛");
-        yield return Data.Init(); // 데이터 매니저 초기화 (비동기 로딩)
+        Data.Init(); // 데이터 매니저 초기화 (비동기 로딩)
+
         IsPreloaded = true; // 프리로딩 완료 플래그 설정
         UI.CloseSceneUI();
 

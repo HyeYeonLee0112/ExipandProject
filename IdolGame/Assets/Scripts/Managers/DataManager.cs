@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -8,7 +8,7 @@ using System.Threading;
 
 public interface ILoader<Key, Value>
 {
-    //Å°¿Í °ªÀ» °¡Áø Dictionary¸¦ ¹İÈ¯ÇÏ´Â ¸Ş¼­µå
+    //í‚¤ì™€ ê°’ì„ ê°€ì§„ Dictionaryë¥¼ ë°˜í™˜í•˜ëŠ” ë©”ì„œë“œ
     Dictionary<Key, Value> MakeDict();
 
 }
@@ -21,10 +21,15 @@ public class DataManager
         "https://script.google.com/macros/s/AKfycbxEiyQLkjWDytu2-BhtvFv920zSm8Iob9xuks4UEcQurm11md5y07GFGfVaqHxNI1CSxQ/exec";
 
     public StartData Start { get; private set; }
+
+    public Dictionary<int, _CharacterData> Characters { get; private set; } = new Dictionary<int, _CharacterData>();
+
+    public Dictionary<int, SongData> Songs { get; private set; } = new Dictionary<int, SongData>();
+
+
     public Dictionary<int, UITextData> UITexts { get; private set; } = new Dictionary<int, UITextData>();
     public Dictionary<int, PlayerStatData> PlayerStats { get; private set; } = new Dictionary<int, PlayerStatData>();
 
-    public Dictionary<string, _CharacterData> Characters { get; private set; } = new Dictionary<string, _CharacterData>();
     public Dictionary<int, CharacterTextData> CharacterTexts { get; private set; } = new Dictionary<int, CharacterTextData>();
 
     public Dictionary<int, DialogueData> Stories { get; private set; } = new Dictionary<int, DialogueData>();
@@ -32,21 +37,19 @@ public class DataManager
     public Dictionary<int, EffectData> Effects { get; private set; } = new Dictionary<int, EffectData>();
     public Dictionary<string, MapData> Maps { get; private set; } = new Dictionary<string, MapData>();*/
 
+
     private string JsonPath = "2Data/Json";
 
-    public IEnumerator Init()
+    public void Init()
     {
 
-        Debug.Log("µ¥ÀÌÅÍ ÀÌ´Ö ½ÃÀÛ");
+        Debug.Log("ë°ì´í„° ì´ë‹› ì‹œì‘");
 
         TextAsset _textAsset = Managers.Resource.Load<TextAsset>($"{JsonPath}/StartData");
         Start = JsonUtility.FromJson<StartData>(_textAsset.text);
 
-/*        if(Util.IsNull(Start, "½ºÅ¸Æ® µ¥ÀÌÅÍ") == false)
-        {
-            Debug.Log($"{Start.stage}½ºÅ×ÀÌÁö");
-        }*/
-
+        Characters = LoadData<_CharacterDataLoader>("CharacterData").MakeDict();
+        Songs = LoadData<SongDataLoader>("SongData").MakeDict();
 
         /*
 
@@ -83,8 +86,8 @@ public class DataManager
 
             }
         }));
-*/
-        /*yield return Managers.StartCoroutineStatic(LoadData("EffectData", (json) =>
+
+        yield return Managers.StartCoroutineStatic(LoadData("EffectData", (json) =>
         {
             Effects = JsonUtility.FromJson<EffectDataLoader>(json).MakeDict();
         }));
@@ -120,31 +123,84 @@ public class DataManager
                     map.Value.Character = Characters[map.Value.npc];
             }
         
-        }));*/
+        }));
 
-        yield break;
+        yield break; */
     }
 
     public bool Loaded()
     {
         if (Start == null)
             return false;
-/*        if (Monsters == null)
+        if (Characters == null )
             return false;
-        if (Weapons == null)
-            return false;
-        if (Stages == null)
-            return false;
-        if (Bosses == null)
-            return false;
-        if (ChapterResources == null)
-            return false;*/
-
-
-        if(Managers.Game.DidInitData == false)
+        if (Songs == null)
             return false;
 
+
+        if (Managers.Game.DidInitData == false)
+            return false;
+
+        PrintAllData();
         return true;
+    }
+
+    // ëª¨ë“  ì£¼ìš” ë°ì´í„° ì¶œë ¥
+    public void PrintAllData()
+    {
+        Debug.Log($"[DataManager] ìºë¦­í„° ë°ì´í„°: {Characters?.Count ?? 0}ê°œ");
+
+        Debug.Log($"[DataManager] ê³¡ ë°ì´í„°: {Songs?.Count ?? 0}ê°œ");
+
+
+        /* Debug.Log($"[DataManager] í”Œë ˆì´ì–´ ìŠ¤íƒ¯ ë°ì´í„°: {PlayerStats?.Count ?? 0}ê°œ");
+         foreach (var s in PlayerStats)
+             Debug.Log($"ID: {s.Key}, ...");
+
+         Debug.Log($"[DataManager] UI í…ìŠ¤íŠ¸ ë°ì´í„°: {UITexts?.Count ?? 0}ê°œ");
+         foreach (var u in UITexts)
+             Debug.Log($"ID: {u.Key}, ...");
+
+         Debug.Log($"[DataManager] ìºë¦­í„° í…ìŠ¤íŠ¸ ë°ì´í„°: {CharacterTexts?.Count ?? 0}ê°œ");
+         foreach (var t in CharacterTexts)
+             Debug.Log($"ID: {t.Key}, ...");
+
+         Debug.Log($"[DataManager] ìŠ¤í† ë¦¬ ë°ì´í„°: {Stories?.Count ?? 0}ê°œ");
+         foreach (var d in Stories)
+             Debug.Log($"ID: {d.Key}, ...");*/
+
+        /*        
+        foreach (var c in Characters)
+            Debug.Log($"ID: {c.Key}, Name: {c.Value.Name}, Concept: {c.Value.Concept}");
+
+        foreach (var s in Songs)
+            Debug.Log($"ID: {s.Key}, Name: {s.Value.Name}, MainConcept: {s.Value.MainConcept}, SubConcept: {s.Value.SubConcept}, PlayLength: {s.Value.PlayLength}");
+    
+        */
+    }
+
+    // ì œë„¤ë¦­ ë²„ì „: ì›í•˜ëŠ” íƒ€ì…ìœ¼ë¡œ ë°”ë¡œ íŒŒì‹±í•´ì„œ ë°˜í™˜, ì„±ê³µ ì‹œ ë°ì´í„° ì „ì²´ ë¡œê·¸ ì¶œë ¥
+    public T LoadData<T>(string sheetName)
+    {
+        var asset = Managers.Resource.Load<TextAsset>($"{JsonPath}/{sheetName}");
+        if (asset == null)
+        {
+            Debug.LogError($"{sheetName} íŒŒì¼ì„ ì°¾ì„ ìˆ˜ ì—†ìŠµë‹ˆë‹¤.");
+            return default;
+        }
+
+        //ì˜ˆì™¸ì²˜ë¦¬
+        try
+        {
+            T result = JsonUtility.FromJson<T>(asset.text);
+            Debug.Log($"[DataManager] {sheetName} ë°ì´í„° íŒŒì‹± ì„±ê³µ: {asset.text}");
+            return result;
+        }
+        catch (Exception e)
+        {
+            Debug.LogError($"{sheetName} íŒŒì‹± ì‹¤íŒ¨: {e.Message}");
+            return default;
+        }
     }
 
     /*IEnumerator SaveSheetToJson(string sheetName)
@@ -156,7 +212,7 @@ public class DataManager
 
         if (request.result != UnityWebRequest.Result.Success)
         {
-            Debug.LogError($"[DataManager] {sheetName} ·Îµå ½ÇÆĞ: {request.error}");
+            Debug.LogError($"[DataManager] {sheetName} ë¡œë“œ ì‹¤íŒ¨: {request.error}");
             yield break;
         }
 
@@ -164,22 +220,13 @@ public class DataManager
 
         if (string.IsNullOrEmpty(jsonData))
         {
-            Debug.LogError($"[DataManager] {sheetName} ·Îµå ½ÇÆĞ: µ¥ÀÌÅÍ ¾øÀ½");
+            Debug.LogError($"[DataManager] {sheetName} ë¡œë“œ ì‹¤íŒ¨: ë°ì´í„° ì—†ìŒ");
             yield break;
         }
 
-        string path = Path.Combine(Application.dataPath, $"Resources/{JsonPath}/{sheetName}.json"); // ÀúÀå °æ·Î
-        File.WriteAllText(path, jsonData); // ·ÎÄÃ ÆÄÀÏ ÀúÀå
-        Debug.Log($"[DataManager] {sheetName} ÀúÀå ¿Ï·á: {path}");
+        string path = Path.Combine(Application.dataPath, $"Resources/{JsonPath}/{sheetName}.json"); // ì €ì¥ ê²½ë¡œ
+        File.WriteAllText(path, jsonData); // ë¡œì»¬ íŒŒì¼ ì €ì¥
+        Debug.Log($"[DataManager] {sheetName} ì €ì¥ ì™„ë£Œ: {path}");
 
     }*/
-
-    IEnumerator LoadData(string sheetName, Action<string> callback)
-    {
-        string data = Managers.Resource.Load<TextAsset>($"{JsonPath}/{sheetName}").text;
-        Debug.Log($"[DataManager] {sheetName} µ¥ÀÌÅÍ ·Îµå ¼º°ø: {data}"); // ½ÃÆ® ÀÌ¸§ ·Î±× Ãâ·Â
-        callback?.Invoke(data);
-        yield return null;
-
-    }
 }

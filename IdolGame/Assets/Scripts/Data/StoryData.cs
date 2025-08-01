@@ -1,8 +1,8 @@
-using JetBrains.Annotations;
+ï»¿using JetBrains.Annotations;
 using System;
 using System.Collections.Generic;
 
-#region µ¥ÀÌÅÍ¸ñ·Ï
+#region ë°ì´í„°ëª©ë¡
 [System.Serializable]
 public class DialogueData
 {
@@ -13,25 +13,23 @@ public class DialogueData
 
     public string background;
     public int branchID;
-    public string kor;
-    public string eng;
-    public string chn;
-    public string jpn;
+    public string dialogue;
+ 
 
 }
 
 //[System.Serializable]
 /*public class StoryData
 {
-    public int storyID; //½ºÅä¸® °íÀ¯ ¾ÆÀÌµğ
+    public int storyID; //ìŠ¤í† ë¦¬ ê³ ìœ  ì•„ì´ë””
     //public List<int> dialogueIDs;
-    public int startID; //½ºÅä¸®ÀÇ ½ÃÀÛ ´ë»ç ¹øÈ£
-    public int endID; //... Á¾·á ´ë»ç ¹øÈ£
+    public int startID; //ìŠ¤í† ë¦¬ì˜ ì‹œì‘ ëŒ€ì‚¬ ë²ˆí˜¸
+    public int endID; //... ì¢…ë£Œ ëŒ€ì‚¬ ë²ˆí˜¸
 
 
     public bool hasBranch;
-    public int successStoryID; //¼º°ø ºĞ±â ´ë»ç ÁıÇÕ
-    public int failureStoryID; //½ÇÆĞ ´ë»ç ºĞ±â ÁıÇÕ
+    public int successStoryID; //ì„±ê³µ ë¶„ê¸° ëŒ€ì‚¬ ì§‘í•©
+    public int failureStoryID; //ì‹¤íŒ¨ ëŒ€ì‚¬ ë¶„ê¸° ì§‘í•©
 }*/
 #endregion
 
