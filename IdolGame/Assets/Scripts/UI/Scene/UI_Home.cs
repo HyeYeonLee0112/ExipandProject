@@ -32,8 +32,9 @@ public class UI_Home : UI_Scene
         Stat_Text,
         SNS_Text,
 
+        DateText,
         StageText,
-        WeekText,
+        DDayText,
     }
     #endregion
 
@@ -56,8 +57,9 @@ public class UI_Home : UI_Scene
             GetText(i).text = Define.HomeButtonText[i];
 
         // 스테이지와 주 텍스트는 별도로 할당
+        GetText((int)Txts.DateText).text = $"8월 7일";
         GetText((int)Txts.StageText).text = $"Stage {Managers.Game.Stage}";
-        GetText((int)Txts.WeekText).text = $"Week {Managers.Game.Week}";
+        GetText((int)Txts.DDayText).text = $"D-{Managers.Game.Week * 7}";
 
         for (int i = 0; i < Util.GetEnumSize<Btns>(); ++i)
         {

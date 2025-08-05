@@ -1,7 +1,6 @@
 ﻿using System;
 using System.IO;
 using UnityEngine;
-using static UnityEditor.ShaderGraph.Internal.KeywordDependentCollection;
 
 [Serializable]
 public enum Record
@@ -18,6 +17,8 @@ public class GameData{
     public int stage;
     public int routine;
     public int week;
+    public int month;    // 월 (1-12)
+    public int day;      // 일 (1-31)
 
     public float[] Stats;
     public float stress;
@@ -76,6 +77,18 @@ public class GameManagerEx
         set { _gameData.routine = value; }
     }
 
+    public int Month
+    {
+        get { return _gameData.month; }
+        set { _gameData.month = Mathf.Clamp(value, 1, 12); } // 1-12 범위로 제한
+    }
+
+    public int Day
+    {
+        get { return _gameData.day; }
+        set { _gameData.day = Mathf.Clamp(value, 1, 31); } // 1-31 범위로 제한
+    }
+
     public float[] Stats 
     {
         get { return _gameData.Stats; }
@@ -119,6 +132,48 @@ public class GameManagerEx
     public bool DidInitData
     {
         get { return didInitData; }
+    }
+
+
+    public void NextDay()
+    {
+        Day++;
+        if (Day > 31)
+        {
+            Day = 1;
+            Month++;
+            if (Month > 12)
+            {
+                Month = 1; // 1월로 리셋
+            }
+        }
+    }
+
+    // n일 후로 날짜를 변경하는 메서드
+    public void AddDays(int n)
+    {
+        int daysInMonth = 31; // 간단하게 31일로 가정
+
+        int newDay = Day + n;
+        int newMonth = Month;
+
+        while (newDay > daysInMonth)
+        {
+            newDay -= daysInMonth;
+            newMonth++;
+            if (newMonth > 12)
+                newMonth = 1;
+        }
+
+        Day = newDay;
+        Month = newMonth;
+    }
+
+
+
+    public bool IsValidDate()
+    {
+        return Month >= 1 && Month <= 12 && Day >= 1 && Day <= 31;
     }
 
     public void Init()
@@ -279,6 +334,8 @@ public class GameManagerEx
         Routine = startData.routine;
         //Week = startData.week;
         Week = routinePeriod;
+        Month = 7;  // 7월부터 시작
+        Day = 1;    // 1일부터 시작
         Stats = new float[(int)Define.StatType.Max];
         Array.Copy(startData.Stats, _gameData.Stats, startData.Stats.Length);
 
