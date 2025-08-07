@@ -98,9 +98,9 @@ public class Define
         "100%",
         "100%",
         "100%",
-        "���� ����",
-        "���� ����",
-        "������"
+        "게임 시작",
+        "게임 설정",
+        "나가기"
     };
 
     //public const int MAX_ENDING_COUNT = 10;
