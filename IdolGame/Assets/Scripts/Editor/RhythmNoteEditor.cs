@@ -11,12 +11,12 @@ public class RhythmNoteEditor : EditorWindow
     private float playSpeed = 1f;
     
     private List<NoteData> notes = new List<NoteData>();
-    private int selectedLane = 0;
+    //private int selectedLane = 0;
     private int laneCount = 4; // 레인 개수 (S, D, J, K)
     
     private Vector2 scrollPosition; // 스크롤 위치
     private float timelineHeight = 100f; // 타임라인 높이
-    private float laneHeight = 50f; // 레인 높이
+    //private float laneHeight = 50f; // 레인 높이
     
     [MenuItem("Tools/리듬 노트 에디터")]
     public static void ShowWindow()
