@@ -62,7 +62,7 @@ public class SubUI_Schedule : UI_Popup
             if (i <= (int)Txts.Personality_Text)
                 GetText(i).text = Define.StatText[i];
             else if (i <= (int)Txts.Fri_Text)
-                GetText(i).text = Define.SchedulePanelText[i - (int)Txts.Personality_Text - 1];
+                GetText(i).text = Define.WeekText[i - (int)Txts.Personality_Text - 1];
             else
                 GetText(i).text = "";
         }

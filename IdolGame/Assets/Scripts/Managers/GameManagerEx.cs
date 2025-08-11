@@ -279,7 +279,7 @@ public class GameManagerEx
         if (stat >= maxValue)
             stat = maxValue;
 
-        return stat;
+        return value;
     }
     
     
