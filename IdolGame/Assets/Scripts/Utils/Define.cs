@@ -27,7 +27,7 @@ public class Define
     public static string[] RythmGameSongs =
     {
         null,
-        "1내꺼야",
+        "내꺼야",
             
     };
 

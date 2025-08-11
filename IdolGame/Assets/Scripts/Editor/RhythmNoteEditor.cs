@@ -10,7 +10,7 @@ public class RhythmNoteEditor : EditorWindow
     private bool isPlaying = false;
     private float playSpeed = 1f;
     
-    private List<RythmNoteData> notes = new List<RythmNoteData>();
+    private List<NoteData> notes = new List<NoteData>();
     private int selectedLane = 0;
     private int laneCount = 5; // 레인 개수
     
@@ -211,7 +211,7 @@ public class RhythmNoteEditor : EditorWindow
     
     private void AddNote()
     {
-        RythmNoteData newNote = new RythmNoteData
+        NoteData newNote = new NoteData
         {
             time = currentTime,
             lane = selectedLane,

@@ -6,7 +6,7 @@ public class NotePatternData
 {
     public int songID;           // 곡 ID (SongData와 연결)
     public string songName;      // 곡 이름
-    public List<RythmNoteData> notes;  // 노트 패턴
+    public List<NoteData> notes;  // 노트 패턴
 }
 
 // 노트 패턴 데이터 로더

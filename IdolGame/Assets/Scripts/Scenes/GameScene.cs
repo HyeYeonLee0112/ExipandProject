@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -19,7 +19,7 @@ public class GameScene : BaseScene
 
     IEnumerator CoWaitLoad()
     {
-        //µ¥ÀÌÅÍ ·Îµåtrue µÉ¶§±îÁö ´ë±â
+        //ë°ì´í„° ë¡œë“œtrue ë ë•Œê¹Œì§€ ëŒ€ê¸°
         while (Managers.Data.Loaded() == false)
             yield return null;
 
@@ -35,7 +35,7 @@ public class GameScene : BaseScene
     }
     public override void Clear()
     {
-        //Á¾·áµÆÀ» ¶§ ³¯¶ó°¡´Â ºÎºĞ
+        //ì¢…ë£Œëì„ ë•Œ ë‚ ë¼ê°€ëŠ” ë¶€ë¶„
         Debug.Log("GameScene Clear!");
 
         Destroy(this);

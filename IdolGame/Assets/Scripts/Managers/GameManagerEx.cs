@@ -25,7 +25,7 @@ public class GameData{
     
     public _CharacterData Character;
 
-    public SongData Song;
+    public string SongName;
 
 }
 
@@ -101,11 +101,11 @@ public class GameManagerEx
         set { _gameData.stress = value; }
     }
 
-    public SongData Song
+/*    public SongData Song
     {
         get { return _gameData.Song; }
         set { _gameData.Song = value; }
-    }
+    }*/
 
     public _CharacterData Character
     {
