@@ -1,15 +1,13 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.ComponentModel;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class RythmGameScene : BaseScene
 {
-
     Vector2[] Pos = new Vector2[4];
     GameObject noteContainer;
+
     enum KeyBoard
     {
         S,
@@ -18,21 +16,24 @@ public class RythmGameScene : BaseScene
         K
     }
     int numsOfNote = 0; 
+
     float delta = 0; //리듬게임 판정용 시간 데이터
-    float requiredTiming = 2.5f; //노트가 바에 도착하는데 걸리는 시간
-    float Velocity = 1f;
+    float requiredTiming = 1.5f; //노트가 바에 도착하는데 걸리는 시간
+
     List<NoteData> notes;
     String songName;
 
     bool isPlaying = false;
 
+
     #region 개발 편의를 위한 곡 선정 세팅
-    public bool Test = true;
+    //인스펙터 곡 선정 가능
+    public static bool Test = true;
     public Songs DevSong = Songs.내꺼야;
     public enum Songs
     {
         내꺼야,
-        으르렁
+        세븐신스 //임시
     }
     #endregion
 
@@ -52,6 +53,11 @@ public class RythmGameScene : BaseScene
         else
             songName = Managers.Game.SongName;
 
+        //입력 처리
+        Managers.Input.KeyAction -= OnRhythmKeyInput;
+        Managers.Input.KeyAction += OnRhythmKeyInput;
+
+        //로드
         StartCoroutine(CoWaitLoad());
 
         return true;
@@ -86,6 +92,15 @@ public class RythmGameScene : BaseScene
         yield break;
     }
 
+    IEnumerator CoGameEnd()
+    {
+        yield return new WaitForSeconds(5f);
+
+        Managers.Sound.StopBGM();
+        Clear();
+
+    }
+
     private void Reset()
     {
         string[] names = Enum.GetNames(typeof(KeyBoard));
@@ -97,7 +112,6 @@ public class RythmGameScene : BaseScene
         //데이터 리셋
         numsOfNote = 0;
         delta = 0;
-
         isPlaying = true;
     }
 
@@ -116,36 +130,94 @@ public class RythmGameScene : BaseScene
 
     private void Play()
     {
-        delta += Time.deltaTime;
-        NoteData note = notes[numsOfNote];
-
-        if(note == null)
+        //종료 조건 체크
+        if (notes.Count <= numsOfNote)
         {
             isPlaying = false;
+
+            //리듬 게임 종료
+            StartCoroutine(CoGameEnd());
+
+
             return;
         }
 
+        //정지 조건 체크
+        if (isPlaying == false)
+            return;
+
+        delta += Time.deltaTime;
+        NoteData note = notes[numsOfNote];
+
+
+
+        //노트 생성
         if (delta + requiredTiming >= note.time)
         {
             Debug.Log($"노트 {numsOfNote}");
-
             GameObject go_Note = Managers.Resource.Instantiate("Notes");
             go_Note.transform.SetParent(noteContainer.transform);
             go_Note.transform.position = new Vector2(Pos[note.lane].x, noteContainer.transform.position.y);
 
+            //notesQueue[note.lane].Enqueue(go_Note.GetComponent<NoteController>());
             ++numsOfNote;
         }
 
 
     }
 
+    private void OnRhythmKeyInput()
+    {
+        // SDJK 키 입력 처리
+        if (Input.GetKeyDown(KeyCode.S))
+        {
+            HandleNoteHit(0);  // 첫 번째 레인
+        }
+        else if (Input.GetKeyDown(KeyCode.D))
+        {
+            HandleNoteHit(1);  // 두 번째 레인
+        }
+        else if (Input.GetKeyDown(KeyCode.J))
+        {
+            HandleNoteHit(2);  // 세 번째 레인
+        }
+        else if (Input.GetKeyDown(KeyCode.K))
+        {
+            HandleNoteHit(3);  // 네 번째 레인
+        }
+
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            //정지 여부 토글 기능
+            if(isPlaying == false) 
+                isPlaying = true;
+            else
+                isPlaying = false;
+            
+            //음악 재생 토글 기능 추가해야 함
+            //Managers.Sound.
+        }
+    }
+
+    private void HandleNoteHit(int lane)
+    {
+        Debug.Log($"레인 {lane} 노트 히트!");
+        // 노트 판정 로직
+
+       // if( lane == noteContainer[] )
+    }
+    
+    
     public override void Clear()
     {
-        // 리듬게임 클리어 시 호출
-        Managers.Sound.StopBGM();
+        //등록한 이벤트들 구독 해제
+        Managers.Input.KeyAction -= OnRhythmKeyInput;
 
-        Destroy(this); 
+
+        Destroy(this);
+        Managers.Game.RoutineExcute();
+
     }
- 
-    
+
+
 }

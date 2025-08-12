@@ -150,6 +150,12 @@ public class Managers : MonoBehaviour
         init?.Invoke();
     }
 
+    private void Update()
+    {
+        // InputManager 업데이트 호출
+        Input.OnUpdate();
+    }
+
     //이건 왜 여기에 있을까
     public static string GetText(int id)
     {
