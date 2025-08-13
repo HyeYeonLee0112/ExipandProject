@@ -50,8 +50,6 @@ public class SubUI_Schedule : UI_Popup
     public override bool Init()
     {
 
-        Debug.Log("SubUI_Schedule 초기화");
-
         //매핑
         Bind<Button>(typeof(Btns), true);
         Bind<TextMeshProUGUI>(typeof(Txts), true);

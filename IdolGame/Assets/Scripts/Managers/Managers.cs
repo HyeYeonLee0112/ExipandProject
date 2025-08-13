@@ -33,10 +33,7 @@ public class Managers : MonoBehaviour
     [Header("Data")]
     public bool Write = false;
 
-    public bool skipIntro = true;
-
-
-    [SerializeField] public float coeffient = 0.5f;
+    public bool skipIntro;
 
     #endregion
 

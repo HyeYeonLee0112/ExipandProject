@@ -23,9 +23,18 @@ public class GameScene : BaseScene
         while (Managers.Data.Loaded() == false)
             yield return null;
 
+
+        //UI: 시작 화면
         Managers.UI.CloseAllPopupUI();
-        Managers.UI.CloseSceneUI();
-        Managers.UI.ShowSceneUI<UI_Home>();
+        if (Managers.Instance.skipIntro == false 
+            && Managers.Game.didStart == false)
+        {
+            Managers.UI.ShowSceneUI<UI_TitleScene>();
+            Managers.Game.didStart = true;
+        }
+        else
+            Managers.UI.ShowSceneUI<UI_Home>();
+
 
         //Managers.Sound.Play($"Song/{Define.RythmGameSongs[Managers.Game.Stage]}", Define.Sound.Bgm);
 

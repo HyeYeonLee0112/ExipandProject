@@ -56,7 +56,6 @@ public class GameManagerEx
         set { _gameData = value; } 
     }
 
-
     #region _gameData의 getter&setter
 
     public int Stage
@@ -114,6 +113,7 @@ public class GameManagerEx
     }
     #endregion
 
+    public bool didStart = false;
     int[] subjects = new int[5]; //수업
     public int[] Subjects
     {
@@ -218,7 +218,7 @@ public class GameManagerEx
 
     public void RoutineExcute()
     {
-        //Debug.Log($"[GameManager] 루틴 실행 시작 - 현재 루틴: {(Define.Routine)Routine}, Week: {Week}");
+        Debug.Log($"[GameManager] 루틴 실행 시작 - 현재 루틴: {(Define.Routine)Routine}, Week: {Week}");
         Managers.UI.CloseSceneUI();
         Managers.UI.ClosePopupUI();
 
@@ -254,7 +254,7 @@ public class GameManagerEx
                 Managers.Scene.ChangeScene(Define.Scene.GameScene);
                 break;
         }
-        //Debug.Log($"[GameManager] 현재 루틴: {(Define.Routine)Routine}, Week: {Week}");
+        Debug.Log($"[GameManager] 현재 루틴: {(Define.Routine)Routine}, Week: {Week}");
     }
 
     public float Training(int statType)
@@ -339,10 +339,5 @@ public class GameManagerEx
         Stats = new float[(int)Define.StatType.Max];
         Array.Copy(startData.Stats, _gameData.Stats, startData.Stats.Length);
 
-        //UI: 시작 화면
-        if (Managers.Instance.skipIntro == true)
-            Managers.UI.ShowSceneUI<UI_Home>();
-        else
-            Managers.UI.ShowSceneUI<UI_TitleScene>();
     }
 }
