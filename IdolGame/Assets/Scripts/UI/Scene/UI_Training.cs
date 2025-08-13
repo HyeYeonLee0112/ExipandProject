@@ -38,7 +38,15 @@ public class UI_Training : UI_Scene
 
     void Click(PointerEventData e)
     {
-        if(numsOfChecked ==  5)
+        #region 디버깅 편의
+        if(Managers.Instance.skipTraning == true)
+        {
+            Managers.Game.RoutineExcute();
+            return;
+        }
+        #endregion
+
+        if (numsOfChecked ==  5)
             Managers.Game.RoutineExcute();
         else
             GetText(numsOfChecked++).gameObject.SetActive(true);
@@ -54,5 +62,15 @@ public class UI_Training : UI_Scene
             GetText(i).text = $"{Define.WeekText[i]} : {Define.StatText[subject]} + {Managers.Game.Training(subject)}";
 
         }
+
+        #region 디버깅 편의
+        if (Managers.Instance.skipTraning == true)
+        {
+            for (int i = 0; i < 5; ++i)
+                GetText(i).gameObject.SetActive(true);
+
+            return;
+        }
+        #endregion
     }
 }

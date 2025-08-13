@@ -1,4 +1,5 @@
-﻿using TMPro;
+﻿using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -109,6 +110,25 @@ public class SubUI_Schedule : UI_Popup
 
     void ExecuteButtonFunc(PointerEventData e)
     {
+        #region 디버깅 편의
+        if (Managers.Instance.skipInputSubject == true)
+        {
+            Array.Fill( Managers.Game.Subjects, (int)Managers.Instance.subject);
+
+            Managers.UI.CloseSceneUI();
+            Managers.UI.ShowSceneUI<UI_Training>();
+            foreach(var s in Managers.Game.Subjects)
+            {
+                Debug.Log($"과목: {s}");
+                Debug.Log($"스킵");
+
+            }
+            Debug.Log($"4번: {Managers.Game.Subjects[3]}");
+
+            return;
+        }
+        #endregion
+
         if (numsOfSelect != maxSubject )
             return;
 

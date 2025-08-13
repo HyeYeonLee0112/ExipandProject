@@ -218,7 +218,7 @@ public class GameManagerEx
 
     public void RoutineExcute()
     {
-        Debug.Log($"[GameManager] 루틴 실행 시작 - 현재 루틴: {(Define.Routine)Routine}, Week: {Week}");
+        //Debug.Log($"[GameManager] 루틴 실행 시작 - 현재 루틴: {(Define.Routine)Routine}, Week: {Week}");
         Managers.UI.CloseSceneUI();
         Managers.UI.ClosePopupUI();
 
@@ -252,9 +252,11 @@ public class GameManagerEx
                 Week = routinePeriod; // 루틴동안의 기간(주수)로 초기화
 
                 Managers.Scene.ChangeScene(Define.Scene.GameScene);
+                Debug.Log($"리듬게임 => {(Define.Routine)Routine}, ");
+                
                 break;
         }
-        Debug.Log($"[GameManager] 현재 루틴: {(Define.Routine)Routine}, Week: {Week}");
+        Debug.Log($"[GameManager] 현재 루틴: {Week} 주차 {(Define.Routine)Routine}, ");
     }
 
     public float Training(int statType)

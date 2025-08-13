@@ -30,11 +30,14 @@ public class Managers : MonoBehaviour
     #endregion
 
     #region 디버깅 모드 관리
-    [Header("Data")]
+    //[Header("Data")
     public bool Write = false;
+    public bool skipIntro; //인트로(스타트씬+캐릭터 선택) 생략
+    public bool skipTraning = true; //트레이닝 개별 클릭 생략
 
-    public bool skipIntro;
-
+    [Header("스케쥴")]
+    public bool skipInputSubject = true; //수업 선택 생략
+    public Define.StatType subject = 0; //수업 일괄 선택
     #endregion
 
     static Action init;

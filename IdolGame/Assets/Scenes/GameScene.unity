@@ -310,8 +310,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Write: 0
-  skipIntro: 0
-  coeffient: 0.5
+  skipIntro: 1
+  skipTraning: 1
+  skipInputSubject: 1
+  subject: 
 --- !u!1001 &7681972135739364637
 PrefabInstance:
   m_ObjectHideFlags: 0
