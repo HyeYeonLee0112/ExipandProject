@@ -103,9 +103,9 @@ public class Define
         "100%",
         "100%",
         "100%",
-        "���� ����",
-        "���� ����",
-        "������"
+        "인코딩이",
+        "깨져서",
+        "임시텍스트"
     };
 
     //public const int MAX_ENDING_COUNT = 10;
