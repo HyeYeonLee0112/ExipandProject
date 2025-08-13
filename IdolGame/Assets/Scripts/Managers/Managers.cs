@@ -33,6 +33,7 @@ public class Managers : MonoBehaviour
     [Header("Data")]
     public bool Write = false;
 
+    public bool skipIntro = true;
 
 
     [SerializeField] public float coeffient = 0.5f;
@@ -44,13 +45,6 @@ public class Managers : MonoBehaviour
     public static bool IsPreloaded { get; private set; } = false;
 
     public static GameObject scene;
-
-/*    public static IEnumerator StartCoroutineStatic(IEnumerator coroutine)
-    {
-        if (Instance != null)
-            yield return _instance.StartCoroutine(coroutine);
-    }*/
-
 
     void Start()
     {
@@ -148,6 +142,12 @@ public class Managers : MonoBehaviour
         UI.CloseSceneUI();
 
         init?.Invoke();
+    }
+
+    private void Update()
+    {
+        // InputManager 업데이트 호출
+        Input.OnUpdate();
     }
 
     //이건 왜 여기에 있을까

@@ -23,8 +23,6 @@ public class GameScene : BaseScene
         while (Managers.Data.Loaded() == false)
             yield return null;
 
-        /*        Managers.UI.ShowSceneUI<UI_Title>();
-        Managers.UI.ShowPopupUI<UI_TitlePopup>(); */
         Managers.UI.CloseAllPopupUI();
         Managers.UI.CloseSceneUI();
         Managers.UI.ShowSceneUI<UI_Home>();

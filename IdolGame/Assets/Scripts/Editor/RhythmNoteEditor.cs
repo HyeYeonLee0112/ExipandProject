@@ -11,12 +11,12 @@ public class RhythmNoteEditor : EditorWindow
     private float playSpeed = 1f;
     
     private List<NoteData> notes = new List<NoteData>();
-    private int selectedLane = 0;
-    private int laneCount = 5; // 레인 개수
+    //private int selectedLane = 0;
+    private int laneCount = 4; // 레인 개수 (S, D, J, K)
     
     private Vector2 scrollPosition; // 스크롤 위치
     private float timelineHeight = 100f; // 타임라인 높이
-    private float laneHeight = 50f; // 레인 높이
+    //private float laneHeight = 50f; // 레인 높이
     
     [MenuItem("Tools/리듬 노트 에디터")]
     public static void ShowWindow()
@@ -59,20 +59,14 @@ public class RhythmNoteEditor : EditorWindow
         // 현재 시간 표시
         GUILayout.Label($"Current Time: {currentTime:F2}s / {currentAudioClip.length:F2}s");
         
+        // 키보드 입력 안내
+        EditorGUILayout.HelpBox("재생 중에 S, D, J, K 키를 눌러서 노트를 생성하세요.", MessageType.Info);
+        
         // 타임라인
         DrawTimeline();
         
         // 레인 정보
         DrawLanes();
-        
-        // 노트 추가 버튼
-        EditorGUILayout.BeginHorizontal();
-        if (GUILayout.Button("Add Note", GUILayout.Width(100)))
-        {
-            AddNote();
-        }
-        selectedLane = EditorGUILayout.IntSlider("Lane", selectedLane, 0, laneCount - 1);
-        EditorGUILayout.EndHorizontal();
         
         // 저장/로드 버튼
         EditorGUILayout.BeginHorizontal();
@@ -92,6 +86,12 @@ public class RhythmNoteEditor : EditorWindow
         
         // 노트 리스트
         DrawNoteList();
+        
+        // 키보드 입력 처리 (OnGUI 내에서)
+        if (isPlaying)
+        {
+            HandleKeyboardInput();
+        }
     }
     
     private void LoadAudioClip()
@@ -161,8 +161,51 @@ public class RhythmNoteEditor : EditorWindow
                 currentTime = 0f;
                 audioSource.time = 0f;
             }
+            
             Repaint();
         }
+    }
+    
+    private void HandleKeyboardInput()
+    {
+        // 키보드 이벤트 처리 - null 체크 추가
+        Event e = Event.current;
+        if (e == null) return;
+        
+        if (e.type == EventType.KeyDown)
+        {
+            switch (e.keyCode)
+            {
+                case KeyCode.S:
+                    AddNoteAtLane(0);
+                    break;
+                case KeyCode.D:
+                    AddNoteAtLane(1);
+                    break;
+                case KeyCode.J:
+                    AddNoteAtLane(2);
+                    break;
+                case KeyCode.K:
+                    AddNoteAtLane(3);
+                    break;
+            }
+        }
+    }
+    
+    private void AddNoteAtLane(int lane)
+    {
+        NoteData newNote = new NoteData
+        {
+            time = currentTime,
+            lane = lane,
+            type = "normal",
+            duration = 0f
+        };
+        
+        notes.Add(newNote);
+        notes.Sort((a, b) => a.time.CompareTo(b.time));
+        
+        Debug.Log($"노트 추가: 시간 {currentTime:F2}s, 레인 {lane}");
     }
     
     private void DrawTimeline()
@@ -192,10 +235,12 @@ public class RhythmNoteEditor : EditorWindow
     private void DrawLanes()
     {
         GUILayout.Label("Lanes:", EditorStyles.boldLabel);
+        string[] laneKeys = { "S", "D", "J", "K" };
+        
         for (int i = 0; i < laneCount; i++)
         {
             EditorGUILayout.BeginHorizontal();
-            GUILayout.Label($"Lane {i}", GUILayout.Width(60));
+            GUILayout.Label($"Lane {i} ({laneKeys[i]})", GUILayout.Width(80));
             
             // 해당 레인의 노트 개수 표시
             int noteCount = 0;
@@ -209,19 +254,7 @@ public class RhythmNoteEditor : EditorWindow
         }
     }
     
-    private void AddNote()
-    {
-        NoteData newNote = new NoteData
-        {
-            time = currentTime,
-            lane = selectedLane,
-            type = "normal",
-            duration = 0f
-        };
-        
-        notes.Add(newNote);
-        notes.Sort((a, b) => a.time.CompareTo(b.time));
-    }
+
     
     private void DrawNoteList()
     {

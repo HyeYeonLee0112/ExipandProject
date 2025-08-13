@@ -90,7 +90,7 @@ public class Define
         "인성"
     };
 
-    public static readonly string[] SchedulePanelText = {
+    public static readonly string[] WeekText = {
         "월요일",
         "화요일",
         "수요일",
@@ -103,9 +103,9 @@ public class Define
         "100%",
         "100%",
         "100%",
-        "���� ����",
-        "���� ����",
-        "������"
+        "인코딩이",
+        "깨져서",
+        "임시텍스트"
     };
 
     //public const int MAX_ENDING_COUNT = 10;

@@ -68,43 +68,15 @@ public class DataManager
         return true;
     }
 
-    // 노트 데이터 로딩 (리듬게임 특성상 단순 로딩)
-    public RhythmChartData GetSongNoteData(int songId)
-    {
-        // 곡 정보에서 곡 이름 가져오기
-        if (!Songs.ContainsKey(songId))
-        {
-            Debug.LogError($"곡 ID {songId}에 해당하는 곡 정보가 없습니다.");
-            return null;
-        }
-
-        string songName = Songs[songId].Name;
-        return LoadSongNoteData(songName);
-    }
-
-    // 곡 이름으로 ID 찾기
-    public int GetSongIdByName(string songName)
-    {
-        foreach (var song in Songs)
-        {
-            if (song.Value.Name == songName)
-            {
-                return song.Key;
-            }
-        }
-        Debug.LogWarning($"곡 이름 '{songName}'에 해당하는 ID를 찾을 수 없습니다.");
-        return -1;
-    }
-
     // 특정 곡의 노트 데이터 로드
-    private RhythmChartData LoadSongNoteData(string songName)
+    public RhythmChartData LoadSongNoteData(string songName)
     {
-        string jsonPath = $"Json/Songs/{songName}";
+        string jsonPath = $"{JsonPath}/Songs/{songName}";
         TextAsset jsonFile = Managers.Resource.Load<TextAsset>(jsonPath);
         
         if (jsonFile == null)
         {
-            Debug.LogWarning($"노트 데이터 파일을 찾을 수 없습니다: {jsonPath}");
+            Debug.LogWarning($"{songName}노트 데이터 파일을 찾을 수 없습니다: {jsonPath}");
             return null;
         }
 

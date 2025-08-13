@@ -310,6 +310,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Write: 0
+  skipIntro: 0
   coeffient: 0.5
 --- !u!1001 &7681972135739364637
 PrefabInstance:

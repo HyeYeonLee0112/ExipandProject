@@ -101,11 +101,11 @@ public class GameManagerEx
         set { _gameData.stress = value; }
     }
 
-/*    public SongData Song
+    public String SongName
     {
-        get { return _gameData.Song; }
-        set { _gameData.Song = value; }
-    }*/
+        get { return _gameData.SongName; }
+        set { _gameData.SongName = value; }
+    }
 
     public _CharacterData Character
     {
@@ -279,7 +279,7 @@ public class GameManagerEx
         if (stat >= maxValue)
             stat = maxValue;
 
-        return stat;
+        return value;
     }
     
     
@@ -321,7 +321,7 @@ public class GameManagerEx
 
     void StartNewGame()
     {
-        //2. 게임 로드: 새 게임 데이터로 로드
+        //게임 로드: 새 게임 데이터로 로드
         StartData startData = Managers.Data.Start;
 
         //startData 초기화
@@ -339,5 +339,10 @@ public class GameManagerEx
         Stats = new float[(int)Define.StatType.Max];
         Array.Copy(startData.Stats, _gameData.Stats, startData.Stats.Length);
 
+        //UI: 시작 화면
+        if (Managers.Instance.skipIntro == true)
+            Managers.UI.ShowSceneUI<UI_Home>();
+        else
+            Managers.UI.ShowSceneUI<UI_TitleScene>();
     }
 }

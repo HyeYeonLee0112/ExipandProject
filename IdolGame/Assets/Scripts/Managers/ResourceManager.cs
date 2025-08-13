@@ -1,14 +1,11 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEditor.VersionControl;
 using UnityEngine;
 
 public class ResourceManager 
 {
     public T Load<T> (string path) where T : Object
     {
-/*        if (Resources.Load<T>(path) == null)
-            Debug.Log($"[Load] �����, ���� �ּ�:{path} ");*/
+        if (Resources.Load<T>(path) == null)
+            Debug.Log($"[Load] 로드 실패:{path} ");
 
         return Resources.Load<T>(path);
     }
