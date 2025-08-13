@@ -35,6 +35,8 @@ public class UI_RythmGameScene : UI_Scene
     void ExecuteButtonFunc(PointerEventData e)
     {
         Debug.Log("´©¸§");
-        Managers.Game.RoutineExcute();
+        RythmGameScene.QuitAction.Invoke();
+
+
     }
 }

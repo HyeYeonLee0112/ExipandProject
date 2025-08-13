@@ -25,6 +25,7 @@ public class RythmGameScene : BaseScene
 
     bool isPlaying = false;
 
+    public static Action QuitAction;
 
     #region 개발 편의를 위한 곡 선정 세팅
     //인스펙터 곡 선정 가능
@@ -56,6 +57,9 @@ public class RythmGameScene : BaseScene
         //입력 처리
         Managers.Input.KeyAction -= OnRhythmKeyInput;
         Managers.Input.KeyAction += OnRhythmKeyInput;
+
+        QuitAction -= Clear;
+        QuitAction += Clear;
 
         //로드
         StartCoroutine(CoWaitLoad());
@@ -97,8 +101,9 @@ public class RythmGameScene : BaseScene
         yield return new WaitForSeconds(5f);
 
         Managers.Sound.StopBGM();
-        Clear();
 
+        Destroy(this);
+        Managers.Game.RoutineExcute();
     }
 
     private void Reset()
@@ -134,9 +139,7 @@ public class RythmGameScene : BaseScene
         if (notes.Count <= numsOfNote)
         {
             isPlaying = false;
-
-            //리듬 게임 종료
-            StartCoroutine(CoGameEnd());
+            QuitAction.Invoke();
 
 
             return;
@@ -212,10 +215,10 @@ public class RythmGameScene : BaseScene
     {
         //등록한 이벤트들 구독 해제
         Managers.Input.KeyAction -= OnRhythmKeyInput;
+        QuitAction -= Clear;
 
-
-        Destroy(this);
-        Managers.Game.RoutineExcute();
+        //리듬 게임 종료
+        StartCoroutine(CoGameEnd());
 
     }
 
