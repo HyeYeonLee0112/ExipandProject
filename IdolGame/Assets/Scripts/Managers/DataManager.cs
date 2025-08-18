@@ -26,6 +26,7 @@ public class DataManager
 
     public Dictionary<int, SongData> Songs { get; private set; } = new Dictionary<int, SongData>();
 
+    
 
     public Dictionary<int, UITextData> UITexts { get; private set; } = new Dictionary<int, UITextData>();
     public Dictionary<int, PlayerStatData> PlayerStats { get; private set; } = new Dictionary<int, PlayerStatData>();
@@ -33,10 +34,7 @@ public class DataManager
     public Dictionary<int, CharacterTextData> CharacterTexts { get; private set; } = new Dictionary<int, CharacterTextData>();
 
     public Dictionary<int, DialogueData> Stories { get; private set; } = new Dictionary<int, DialogueData>();
-/*    public Dictionary<int, BranchData> Branches { get; private set; } = new Dictionary<int, BranchData>();
-    public Dictionary<int, EffectData> Effects { get; private set; } = new Dictionary<int, EffectData>();
-    public Dictionary<string, MapData> Maps { get; private set; } = new Dictionary<string, MapData>();*/
-
+    //public Dictionary<int, BranchData> Branches { get; private set; } = new Dictionary<int, BranchData>(); 
 
     private string JsonPath = "2Data/Json";
 
@@ -51,81 +49,6 @@ public class DataManager
         Characters = LoadData<_CharacterDataLoader>("CharacterData").MakeDict();
         Songs = LoadData<SongDataLoader>("SongData").MakeDict();
 
-        /*
-
-        yield return Managers.StartCoroutineStatic(LoadData("UITextData", (json) =>
-        {
-            UITexts = JsonUtility.FromJson<UITextDataLoader>(json).MakeDict();
-
-        }));
-
-
-        yield return Managers.StartCoroutineStatic(LoadData("CharacterTextData", (json) =>
-        {
-            CharacterTexts = JsonUtility.FromJson<CharacterTextDataLoader>(json).MakeDict();
-
-        }));
-
-        yield return Managers.StartCoroutineStatic(LoadData("CharacterData", (json) =>
-        {
-            Characters = JsonUtility.FromJson<_CharacterDataLoader>(json).MakeDict();
-
-
-        }));
-
-        yield return Managers.StartCoroutineStatic(LoadData("StoryData", (json) =>
-        {
-            Stories = JsonUtility.FromJson<DialogueDataLoader>(json).MakeDict();
-
-            foreach (var dialogue in Stories)
-            {
-                if (Characters.TryGetValue(dialogue.Value.characterStr, out var charData))
-                    dialogue.Value.speaker = charData;
-                else
-                    continue;
-
-            }
-        }));
-
-        yield return Managers.StartCoroutineStatic(LoadData("EffectData", (json) =>
-        {
-            Effects = JsonUtility.FromJson<EffectDataLoader>(json).MakeDict();
-        }));
-
-        yield return Managers.StartCoroutineStatic(LoadData("BranchData", (json) =>
-        {
-            Branches = JsonUtility.FromJson<BranchDataLoader>(json).MakeDict();
-
-            foreach(var  branch in Branches)
-            {
-                if (Effects.TryGetValue(branch.Value.trueEffectID, out var effect))
-                {
-                    branch.Value.trueEffect = effect;
-
-                }
-                if (Effects.TryGetValue(branch.Value.falseEffectID, out effect))
-                {
-                    branch.Value.falseEffect = effect;
-
-                }
-
-            }
-        }));
-
-        yield return Managers.StartCoroutineStatic(LoadData("Mapdata", (json)=> 
-        { 
-            Maps = JsonUtility.FromJson<MapDataLoader>(json).MakeDict();
-
-            foreach(var map in Maps)
-            {
-                map.Value.didVisit = false;
-                if(map.Value.npc != "")
-                    map.Value.Character = Characters[map.Value.npc];
-            }
-        
-        }));
-
-        yield break; */
     }
 
     public bool Loaded()
@@ -143,6 +66,31 @@ public class DataManager
 
         PrintAllData();
         return true;
+    }
+
+    // 특정 곡의 노트 데이터 로드
+    public RhythmChartData LoadSongNoteData(string songName)
+    {
+        string jsonPath = $"{JsonPath}/Songs/{songName}";
+        TextAsset jsonFile = Managers.Resource.Load<TextAsset>(jsonPath);
+        
+        if (jsonFile == null)
+        {
+            Debug.LogWarning($"{songName}노트 데이터 파일을 찾을 수 없습니다: {jsonPath}");
+            return null;
+        }
+
+        try
+        {
+            RhythmChartData songData = JsonUtility.FromJson<RhythmChartData>(jsonFile.text);
+            Debug.Log($"[DataManager] 노트 데이터 로드: {songName} ({songData.notes.Length}개 노트)");
+            return songData;
+        }
+        catch (Exception e)
+        {
+            Debug.LogError($"노트 데이터 파싱 실패: {songName} - {e.Message}");
+            return null;
+        }
     }
 
     // 모든 주요 데이터 출력

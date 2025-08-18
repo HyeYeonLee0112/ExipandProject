@@ -26,13 +26,10 @@ public class Define
 
     public static string[] RythmGameSongs =
     {
-            null,
-            "1내꺼야",
+        null,
+        "내꺼야",
             
     };
-
-
-
 
     public enum Routine
     {
@@ -81,7 +78,7 @@ public class Define
             "능력치",
             "SNS",
             $"Stage {Managers.Game.Stage}",
-            $"{Managers.Game.Day}일 차",
+            $"{Managers.Game.Week}주 차",
     };
 
     public static readonly string[] StatText = {
@@ -93,14 +90,22 @@ public class Define
         "인성"
     };
 
+    public static readonly string[] WeekText = {
+        "월요일",
+        "화요일",
+        "수요일",
+        "목요일",
+        "금요일",
+    };
+
     public static readonly string[] StartSceneText = {
         "Idol Debut Diary",
         "100%",
         "100%",
         "100%",
-        "게임 시작",
-        "게임 설정",
-        "나가기"
+        "인코딩이",
+        "깨져서",
+        "임시텍스트"
     };
 
     //public const int MAX_ENDING_COUNT = 10;

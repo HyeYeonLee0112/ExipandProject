@@ -30,13 +30,14 @@ public class Managers : MonoBehaviour
     #endregion
 
     #region 디버깅 모드 관리
-    [Header("Data")]
+    //[Header("Data")
     public bool Write = false;
+    public bool skipIntro; //인트로(스타트씬+캐릭터 선택) 생략
+    public bool skipTraning = true; //트레이닝 개별 클릭 생략
 
-
-
-    [SerializeField] public float coeffient = 0.5f;
-
+    [Header("스케쥴")]
+    public bool skipInputSubject = true; //수업 선택 생략
+    public Define.StatType subject = 0; //수업 일괄 선택
     #endregion
 
     static Action init;
@@ -45,20 +46,12 @@ public class Managers : MonoBehaviour
 
     public static GameObject scene;
 
-/*    public static IEnumerator StartCoroutineStatic(IEnumerator coroutine)
-    {
-        if (Instance != null)
-            yield return _instance.StartCoroutine(coroutine);
-    }*/
-
-
     void Start()
     {
         savePath = Application.persistentDataPath + "/SaveData.json";
 
         //임시적으로 여기에 둠..
         //나중에 게임 로드하는 부분으로 아래 코드 이동 필요할 거 같음
-        //StartCoroutine(PreloadData());
         PreloadData();
         Init();
 
@@ -89,8 +82,6 @@ public class Managers : MonoBehaviour
 
             init += () =>
             {
-
-
                 Sound.Init();
                 Game.Init();
                 Story.Init();
@@ -100,8 +91,6 @@ public class Managers : MonoBehaviour
                 if (scene == null)
                 {
                     scene = new GameObject { name = "@Scene" };
-
-                    //scene.AddComponent<GameScene>(); //오류 발생 예견
 
                     Scene.ChangeScene(Define.Scene.GameScene);
                 }
@@ -154,6 +143,12 @@ public class Managers : MonoBehaviour
         UI.CloseSceneUI();
 
         init?.Invoke();
+    }
+
+    private void Update()
+    {
+        // InputManager 업데이트 호출
+        Input.OnUpdate();
     }
 
     //이건 왜 여기에 있을까

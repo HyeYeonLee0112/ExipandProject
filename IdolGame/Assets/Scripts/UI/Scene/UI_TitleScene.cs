@@ -1,6 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
-using TMPro;
+﻿using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
@@ -50,38 +48,58 @@ public class UI_TitleScene : UI_Scene
             GetText(i).text = Define.StartSceneText[i];
 
 
-        //���� �г� ��Ȱ��
+        //설정 패널 비성활성
         GetObject((int)Panels.Panel).SetActive(false);
 
 
 
         for (int i = 0; i < Util.GetEnumSize<Sliders>(); ++i)
         {
-            Get<Slider>(i).value = 100f; //�����̴� 100����
+            Get<Slider>(i).value = 100f; //슬라이더 100으로
         }
 
-        AddUIEvent(GetButton(0).gameObject,StartButton);
+
+
+        //AddUIEvent(GetButton(0).gameObject,StartButton);
+        AddUIEvent(GetButton((int)Btns.StartButton).gameObject,StartButton);
+        /* 혜연 코멘트
+        매개변수가 되는 인덱스 번호를 직접 0, 1, 2로 하면 
+        나중에 버튼 열거자 순서를 바꾸면
+        수동으로 또 다시 숫자를 바꿔줘야 함
+        그러므로 변수+타입캐스팅 기반으로 인덱스를 쓰는 것이 좋음
+         */
         AddUIEvent(GetButton(1).gameObject,SettingButton);
         AddUIEvent(GetButton(2).gameObject, ExitButton);
 
-        // �����̴� �� ���� �̺�Ʈ ����
+        // 슬라이더 값 변경 이벤트 연결
         Get<Slider>((int)Sliders.VolumeSlider).onValueChanged.AddListener((value) => {
             GetText((int)Texts.VolumeText).text = $"{Mathf.RoundToInt(value)}%";
-            // ���⿡ ��ü ���� ���� �ڵ� �߰�
+            // 여기에 전체 볼륨 조절 코드 추가
         });
         Get<Slider>((int)Sliders.BGMSlider).onValueChanged.AddListener((value) => {
             GetText((int)Texts.VolumeText).text = $"{Mathf.RoundToInt(value)}%";
-            // ���⿡ BGM ���� ���� �ڵ� �߰�
+            // 여기에 BGM 볼륨 조절 코드 추가
         });
         Get<Slider>((int)Sliders.SESlider).onValueChanged.AddListener((value) => {
             GetText((int)Texts.VolumeText).text = $"{Mathf.RoundToInt(value)}%";
-            // ���⿡ ȿ���� ���� ���� �ڵ� �߰�
+            // 여기에 효과음 볼륨 조절 코드 추가
         });
         return true;
     }
-    #region ��ư �Լ�
+
+    #region 버튼 함수
     void StartButton(PointerEventData e) {
-        Debug.Log("���� ��ư");
+        Debug.Log("시작 버튼");
+
+
+        /* 혜연 코멘트
+        현재의 씬을 제거하고
+        원하는 씬을 로드하는 방법은
+        아래 코드를 참고
+         */
+        Managers.UI.CloseSceneUI();
+        Managers.UI.ShowSceneUI<UI_Home>();
+
     }
     void SettingButton(PointerEventData e)
     {

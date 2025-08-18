@@ -1,52 +1,76 @@
-using System.Collections;
-using System.Collections.Generic;
-using TMPro;
+﻿using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
 public class UI_Training : UI_Scene
 {
-    #region ������
+    #region 열거자
     enum Texts
     {
-        ResultText,
-        TypeText,
-        ValueText,
-    }
-
-    enum Images
-    {
+        Mon_Text,
+        Tues_Text,
+        Wed_Text,
+        Thurs_Text,
+        Fri_Text,
 
     }
 
     enum GameObjects
     {
         BlockPanel,
-        SubjectSlider
     }
 
     #endregion
+
+    int numsOfChecked = 0; //확인한 요일
 
     public override bool Init()
     {
         Bind<TextMeshProUGUI>(typeof(Texts));
         Bind<GameObject>(typeof(GameObjects));
 
-        AddUIEvent(GetObject((int)GameObjects.BlockPanel), NextScene );
+        AddUIEvent(GetObject((int)GameObjects.BlockPanel), Click);
 
         Reset();
 
         return true;
     }
 
-    void NextScene(PointerEventData e)
+    void Click(PointerEventData e)
     {
-        Managers.UI.CloseSceneUI();
-        Managers.UI.ShowSceneUI<UI_StoryScene>();
+        #region 디버깅 편의
+        if(Managers.Instance.skipTraning == true)
+        {
+            Managers.Game.RoutineExcute();
+            return;
+        }
+        #endregion
+
+        if (numsOfChecked ==  5)
+            Managers.Game.RoutineExcute();
+        else
+            GetText(numsOfChecked++).gameObject.SetActive(true);
+
     }
 
     private void Reset()
     {
-        
+        for(int i = 0; i < 5; i++)
+        {
+            GetText(i).gameObject.SetActive(false);
+            ref int subject = ref Managers.Game.Subjects[i];
+            GetText(i).text = $"{Define.WeekText[i]} : {Define.StatText[subject]} + {Managers.Game.Training(subject)}";
+
+        }
+
+        #region 디버깅 편의
+        if (Managers.Instance.skipTraning == true)
+        {
+            for (int i = 0; i < 5; ++i)
+                GetText(i).gameObject.SetActive(true);
+
+            return;
+        }
+        #endregion
     }
 }

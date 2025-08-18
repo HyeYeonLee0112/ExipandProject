@@ -16,6 +16,7 @@ public class InputManager
         //마우스든, 키보드든 모든 입력(anyKey) 확인
         if (Input.anyKey == false)
             return;
+
         if(KeyAction != null)
         {
             KeyAction.Invoke();

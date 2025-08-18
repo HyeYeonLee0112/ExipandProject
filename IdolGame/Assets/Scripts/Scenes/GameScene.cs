@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -19,15 +19,22 @@ public class GameScene : BaseScene
 
     IEnumerator CoWaitLoad()
     {
-        //µ¥ÀÌÅÍ ·Îµåtrue µÉ¶§±îÁö ´ë±â
+        //ë°ì´í„° ë¡œë“œtrue ë ë•Œê¹Œì§€ ëŒ€ê¸°
         while (Managers.Data.Loaded() == false)
             yield return null;
 
-        /*        Managers.UI.ShowSceneUI<UI_Title>();
-        Managers.UI.ShowPopupUI<UI_TitlePopup>(); */
+
+        //UI: ì‹œì‘ í™”ë©´
         Managers.UI.CloseAllPopupUI();
-        Managers.UI.CloseSceneUI();
-        Managers.UI.ShowSceneUI<UI_Home>();
+        if (Managers.Instance.skipIntro == false 
+            && Managers.Game.didStart == false)
+        {
+            Managers.UI.ShowSceneUI<UI_TitleScene>();
+            Managers.Game.didStart = true;
+        }
+        else
+            Managers.UI.ShowSceneUI<UI_Home>();
+
 
         //Managers.Sound.Play($"Song/{Define.RythmGameSongs[Managers.Game.Stage]}", Define.Sound.Bgm);
 
@@ -35,7 +42,7 @@ public class GameScene : BaseScene
     }
     public override void Clear()
     {
-        //Á¾·áµÆÀ» ¶§ ³¯¶ó°¡´Â ºÎºĞ
+        //ì¢…ë£Œëì„ ë•Œ ë‚ ë¼ê°€ëŠ” ë¶€ë¶„
         Debug.Log("GameScene Clear!");
 
         Destroy(this);

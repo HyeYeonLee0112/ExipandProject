@@ -31,7 +31,7 @@ public class SceneManagerEx
 
         if (CurrentScene != null)
         {
-            Debug.Log(CurrentScene);
+            //Debug.Log(CurrentScene);
             CurrentScene.Clear();
 
         }

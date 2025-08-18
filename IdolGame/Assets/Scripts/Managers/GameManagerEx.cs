@@ -1,7 +1,6 @@
 ﻿using System;
 using System.IO;
 using UnityEngine;
-using static UnityEditor.ShaderGraph.Internal.KeywordDependentCollection;
 
 [Serializable]
 public enum Record
@@ -17,14 +16,16 @@ public class GameData{
 
     public int stage;
     public int routine;
-    public int day;
+    public int week;
+    public int month;    // 월 (1-12)
+    public int day;      // 일 (1-31)
 
     public float[] Stats;
     public float stress;
     
     public _CharacterData Character;
 
-    public SongData Song;
+    public string SongName;
 
 }
 
@@ -55,9 +56,6 @@ public class GameManagerEx
         set { _gameData = value; } 
     }
 
-
-    public int gameSpeed = 1;//임시 
-
     #region _gameData의 getter&setter
 
     public int Stage
@@ -66,16 +64,28 @@ public class GameManagerEx
         set { _gameData.stage = value; }
     }
 
-    public int Day
+    public int Week
     {
-        get { return _gameData.day; }
-        set { _gameData.day = value; }
+        get { return _gameData.week; }
+        set { _gameData.week = value; }
     }
 
     public int Routine
     {
         get { return _gameData.routine; }
         set { _gameData.routine = value; }
+    }
+
+    public int Month
+    {
+        get { return _gameData.month; }
+        set { _gameData.month = Mathf.Clamp(value, 1, 12); } // 1-12 범위로 제한
+    }
+
+    public int Day
+    {
+        get { return _gameData.day; }
+        set { _gameData.day = Mathf.Clamp(value, 1, 31); } // 1-31 범위로 제한
     }
 
     public float[] Stats 
@@ -90,10 +100,10 @@ public class GameManagerEx
         set { _gameData.stress = value; }
     }
 
-    public SongData Song
+    public String SongName
     {
-        get { return _gameData.Song; }
-        set { _gameData.Song = value; }
+        get { return _gameData.SongName; }
+        set { _gameData.SongName = value; }
     }
 
     public _CharacterData Character
@@ -103,13 +113,20 @@ public class GameManagerEx
     }
     #endregion
 
+    public bool didStart = false;
+    int[] subjects = new int[5]; //수업
+    public int[] Subjects
+    {
+        get { return subjects; }
+        set { subjects = value; }
+    }
+
     int maxValue = 100; //능력치 최대값
     int minDelta = 3; //능력치 증분값 최소값
     int maxDelta = 7; //능력치 증분값 최대값+1, 6이라고 보면 됨
 
-    const int routinePeriod = 21; // 루틴동안의 기간(일수)
-    const int weekDayDelta = 5; // 평일 일수
-    const int weekEndDayDelta = 2; // 주말 일수
+    const int routinePeriod = 3; // 루틴동안의 기간(주수)
+    const int weekDelta = 1; // 평일
 
     bool didInitData = false;
     public bool DidInitData
@@ -117,12 +134,54 @@ public class GameManagerEx
         get { return didInitData; }
     }
 
+
+    public void NextDay()
+    {
+        Day++;
+        if (Day > 31)
+        {
+            Day = 1;
+            Month++;
+            if (Month > 12)
+            {
+                Month = 1; // 1월로 리셋
+            }
+        }
+    }
+
+    // n일 후로 날짜를 변경하는 메서드
+    public void AddDays(int n)
+    {
+        int daysInMonth = 31; // 간단하게 31일로 가정
+
+        int newDay = Day + n;
+        int newMonth = Month;
+
+        while (newDay > daysInMonth)
+        {
+            newDay -= daysInMonth;
+            newMonth++;
+            if (newMonth > 12)
+                newMonth = 1;
+        }
+
+        Day = newDay;
+        Month = newMonth;
+    }
+
+
+
+    public bool IsValidDate()
+    {
+        return Month >= 1 && Month <= 12 && Day >= 1 && Day <= 31;
+    }
+
     public void Init()
     {
         //1. 게임 로드: 이전 저장 데이터 로드
         if(LoadGame() == true)
         {
-            Debug.Log("저장된 버전이 있어");
+            Debug.Log("저장된 버전이 있음");
             //저장된 버전 데이터 덮어 쓰기
 
         }
@@ -159,51 +218,45 @@ public class GameManagerEx
 
     public void RoutineExcute()
     {
-        Debug.Log($"[GameManager] 루틴 실행 시작 - 현재 루틴: {(Define.Routine)Routine}, Day: {Day}");
+        //Debug.Log($"[GameManager] 루틴 실행 시작 - 현재 루틴: {(Define.Routine)Routine}, Week: {Week}");
+        Managers.UI.CloseSceneUI();
+        Managers.UI.ClosePopupUI();
 
         switch (Routine)
         {
             case (int)Define.Routine.Week1:
-                Managers.UI.CloseSceneUI();
                 Managers.UI.ShowSceneUI<UI_Ranking>();
-                Day -= weekDayDelta;
                 ++Routine;
                 break;
 
             case (int)Define.Routine.Ranking:
             case (int)Define.Routine.Story:
-                Managers.UI.CloseSceneUI();
                 Managers.UI.ShowSceneUI<UI_Home>();
-                Day -= weekEndDayDelta;
+                Week -= weekDelta;
                 ++Routine;
                 break;
 
             case (int)Define.Routine.Week2:
-                Managers.UI.CloseSceneUI();
                 Managers.UI.ShowSceneUI<UI_StoryScene>();
-                Day -= weekDayDelta;
                 ++Routine;
                 break;
 
             case (int)Define.Routine.Week3:
                 Managers.Scene.ChangeScene(Define.Scene.RythmGameScene);
-                Managers.UI.CloseSceneUI();
-                Managers.UI.ShowSceneUI<UI_RythmGameScene>();
-                Day -= weekDayDelta;
                 ++Routine;
                 break;
 
             case (int)Define.Routine.RythmGame:
                 Routine = (int)Define.Routine.Week1;
                 ++Stage;
-                Day = routinePeriod; // 루틴동안의 기간(일수)로 초기화
+                Week = routinePeriod; // 루틴동안의 기간(주수)로 초기화
 
                 Managers.Scene.ChangeScene(Define.Scene.GameScene);
-                Managers.UI.CloseSceneUI();
-                Managers.UI.ShowSceneUI<UI_Home>();
+                Debug.Log($"리듬게임 => {(Define.Routine)Routine}, ");
+                
                 break;
         }
-        Debug.Log($"[GameManager] 현재 루틴: {(Define.Routine)Routine}, Day: {Day}");
+        Debug.Log($"[GameManager] 현재 루틴: {Week} 주차 {(Define.Routine)Routine}, ");
     }
 
     public float Training(int statType)
@@ -228,7 +281,7 @@ public class GameManagerEx
         if (stat >= maxValue)
             stat = maxValue;
 
-        return stat;
+        return value;
     }
     
     
@@ -270,7 +323,7 @@ public class GameManagerEx
 
     void StartNewGame()
     {
-        //2. 게임 로드: 새 게임 데이터로 로드
+        //게임 로드: 새 게임 데이터로 로드
         StartData startData = Managers.Data.Start;
 
         //startData 초기화
@@ -281,8 +334,10 @@ public class GameManagerEx
         //_gameData 초기화 : 시작 데이터 복사
         Stage = startData.stage;
         Routine = startData.routine;
-        //Day = startData.day;
-        Day = routinePeriod;
+        //Week = startData.week;
+        Week = routinePeriod;
+        Month = 7;  // 7월부터 시작
+        Day = 1;    // 1일부터 시작
         Stats = new float[(int)Define.StatType.Max];
         Array.Copy(startData.Stats, _gameData.Stats, startData.Stats.Length);
 
