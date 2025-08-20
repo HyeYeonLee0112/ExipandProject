@@ -84,6 +84,7 @@ public class Managers : MonoBehaviour
             {
                 Sound.Init();
                 Game.Init();
+                Story.Init();
 
                 scene = GameObject.Find("@Scene");
 

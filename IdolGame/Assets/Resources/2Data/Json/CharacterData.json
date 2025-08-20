@@ -1,10 +1,52 @@
 {
   "data": [
-    { "ID": 1, "Name": "Choha", "Concept": "Fresh" },
-    { "ID": 2, "Name": "Jian", "Concept": "Mature" },
-    { "ID": 3, "Name": "Yeonwoo", "Concept": "Cute" },
-    { "ID": 4, "Name": "Seungyeon", "Concept": "Sexy" },
-    { "ID": 5, "Name": "Chahyun", "Concept": "Hiphop" },
-    { "ID": 6, "Name": "Heena", "Concept": "Pure" }
+    {
+        "ID": 1,
+        "Name": "Choha",
+        "NameKR": "초하",
+        "Concept": "Fresh",
+        "ConceptKR": "청량 틴크러쉬",
+        "Info": "청량하고 상큼한 매력의 소유자\n밝고 긍정적인 에너지로 주변을 밝게 만드는 캐릭터"
+    },
+    {
+        "ID": 2,
+        "Name": "Jian",
+        "NameKR": "지안",
+        "Concept": "Mature",
+        "ConceptKR": "성숙 우아",
+        "Info": "성숙하고 우아한 매력의 소유자\n차분하고 지적인 분위기로 신뢰감을 주는 캐릭터"
+    },
+    {
+        "ID": 3,
+        "Name": "Yeonwoo",
+        "NameKR": "연우",
+        "Concept": "Cute",
+        "ConceptKR": "큐티 발랄",
+        "Info": "귀엽고 발랄한 매력의 소유자\n사랑스럽고 친근한 매력으로 인기를 끄는 캐릭터"
+    },
+    {
+        "ID": 4,
+        "Name": "Seungyeon",
+        "NameKR": "승연",
+        "Concept": "Sexy",
+        "ConceptKR": "섹시 카리스마",
+        "Info": "섹시하고 카리스마 있는 매력의 소유자\n강렬하고 임팩트 있는 무대를 선보이는 캐릭터"
+    },
+    {
+        "ID": 5,
+        "Name": "Chahyun",
+        "NameKR": "차현",
+        "Concept": "Hiphop",
+        "ConceptKR": "힙합 걸크러시",
+        "Info": "힙합과 걸크러시의 매력의 소유자\n자유분방하고 개성 넘치는 스타일의 캐릭터"
+    },
+    {
+        "ID": 6,
+        "Name": "Heena",
+        "NameKR": "희나",
+        "Concept": "Pure",
+        "ConceptKR": "청순 몽환",
+        "Info": "청순하고 몽환적인 매력의 소유자\n순수하고 아름다운 분위기로 매료시키는 캐릭터"
+    }
   ]
 }

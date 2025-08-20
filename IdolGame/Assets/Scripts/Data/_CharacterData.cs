@@ -7,7 +7,10 @@ public class _CharacterData
 {
     public int ID;
     public string Name;
+    public string NameKR;
     public string Concept;
+    public string ConceptKR;
+    public string Info;
 
     [NonSerialized] public Define.Characters NameEnum;
     [NonSerialized] public Define.Concept ConceptEnum;
