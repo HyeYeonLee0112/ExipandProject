@@ -30,6 +30,11 @@ public class UI_Character : UI_Scene
         TypeText,
     }
 
+    enum Btns
+    {
+        SelectButton,
+    }
+
     enum GameObjects
     {
         SelectFrame,
@@ -48,6 +53,9 @@ public class UI_Character : UI_Scene
         Bind<Transform>(typeof(CharacterIcons));
         Bind<TextMeshProUGUI>(typeof(Texts));
         Bind<GameObject>(typeof(GameObjects));
+        Bind<Button>(typeof(Btns));
+
+        GetButton((int)Btns.SelectButton).onClick.AddListener(OnSelectButtonClick);
 
         StartCoroutine(WaitForDataAndInitialize());
         return true;
@@ -146,13 +154,19 @@ public class UI_Character : UI_Scene
         UpdateCharacterImage();
     }
 
+    private void OnSelectButtonClick()
+    {
+        ConfirmSelection();
+        // 예시: 게임 씬으로 이동
+        // Managers.Scene.LoadScene("GameScene");
+    }
+
     private void UpdateSelectionFrame()
     {
         GameObject selectFrame = GetObject((int)GameObjects.SelectFrame);
         if (selectFrame != null)
         {
             RectTransform selectFrameRect = selectFrame.GetComponent<RectTransform>();
-
             int iconIndex = (int)CharacterIcons.CharacterIcon_0 + _selectedCharacterIndex;
             Transform selectedIconTransform = Get<Transform>(iconIndex);
 
@@ -160,8 +174,9 @@ public class UI_Character : UI_Scene
             {
                 RectTransform iconRect = selectedIconTransform.GetComponent<RectTransform>();
 
-                // 부모를 같게 하지 않고도 화면 좌표를 그대로 따라가게
-                selectFrameRect.position = iconRect.position;
+                // 부모를 아이콘으로 변경
+                selectFrameRect.SetParent(iconRect, false);
+                selectFrameRect.localPosition = Vector3.zero;
                 selectFrameRect.sizeDelta = iconRect.sizeDelta;
 
                 selectFrame.SetActive(true);

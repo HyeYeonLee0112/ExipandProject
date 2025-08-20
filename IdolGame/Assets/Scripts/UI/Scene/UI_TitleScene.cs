@@ -62,14 +62,8 @@ public class UI_TitleScene : UI_Scene
 
         //AddUIEvent(GetButton(0).gameObject,StartButton);
         AddUIEvent(GetButton((int)Btns.StartButton).gameObject,StartButton);
-        /* 혜연 코멘트
-        매개변수가 되는 인덱스 번호를 직접 0, 1, 2로 하면 
-        나중에 버튼 열거자 순서를 바꾸면
-        수동으로 또 다시 숫자를 바꿔줘야 함
-        그러므로 변수+타입캐스팅 기반으로 인덱스를 쓰는 것이 좋음
-         */
-        AddUIEvent(GetButton(1).gameObject,SettingButton);
-        AddUIEvent(GetButton(2).gameObject, ExitButton);
+        AddUIEvent(GetButton((int)Btns.SettingButton).gameObject, SettingButton);
+        AddUIEvent(GetButton((int)Btns.ExitButton).gameObject, ExitButton);
 
         // 슬라이더 값 변경 이벤트 연결
         Get<Slider>((int)Sliders.VolumeSlider).onValueChanged.AddListener((value) => {
