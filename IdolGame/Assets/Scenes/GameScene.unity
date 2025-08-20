@@ -313,7 +313,7 @@ MonoBehaviour:
   skipIntro: 1
   skipTraning: 1
   skipInputSubject: 1
-  subject: 
+  subject: 0
 --- !u!1001 &7681972135739364637
 PrefabInstance:
   m_ObjectHideFlags: 0

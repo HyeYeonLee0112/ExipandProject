@@ -1,30 +1,11 @@
-using System.Collections;
-using System.Collections.Generic;
 using TMPro;
+using UnityEngine.EventSystems;
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.EventSystems;
-
-// 스토리 데이터 클래스 추가
-[System.Serializable]
-public class StoryData
-{
-    public int ID;
-    public string characterStr;
-    public string background;
-    public string branchID;
-    public string kor;
-}
-
-[System.Serializable]
-public class StoryDataList
-{
-    public List<StoryData> data;
-}
 
 public class UI_StoryScene : UI_Scene
 {
-
+    #region Enum
     enum GameObjects
     {
         BlockPanel,
@@ -32,10 +13,10 @@ public class UI_StoryScene : UI_Scene
         CharacterImage_L,
         DialoguePanel,
         NamePanel,
-
     }
 
-    enum Btns {
+    enum Btns
+    {
         LogButton,
         SaveButton,
         SkipButton,
@@ -45,84 +26,81 @@ public class UI_StoryScene : UI_Scene
 
     enum Texts
     {
-        DialogueText, // DialoguePanel/Text (TMP)
-        NameText,     // NamePanel/Text (TMP)
+        DialogueText,
+        NameText,
     }
-
-    List<StoryData> storyList = new List<StoryData>();
-    int storyIndex = 0;
+    #endregion
 
     public override bool Init()
     {
+        Debug.Log("[UI_StoryScene] 초기화 시작");
+
         Bind<TextMeshProUGUI>(typeof(Texts));
         Bind<GameObject>(typeof(GameObjects));
         Bind<Button>(typeof(Btns));
 
         AddUIEvent(GetObject((int)GameObjects.BlockPanel), OnClickBlockPanel);
         AddUIEvent(GetButton((int)Btns.SkipButton).gameObject, OnClickSkip);
-        
-        /// <이혜연>
-        /// 로드 기능 관련 스크립트
-        /// DataManagers.cs
-        /// StoryManager.cs
-        /// StoryData.cs
-        /// StoryData.json
-        /// BranchData.cs //분기점 판단 관련 데이터
-        LoadStoryData();
-        Reset();
+
+        // 데이터 로딩 완료 후 스토리 표시
+        StartCoroutine(WaitForDataAndShowStory());
 
         return true;
     }
 
-    void LoadStoryData()
+    System.Collections.IEnumerator WaitForDataAndShowStory()
     {
-        TextAsset jsonFile = Resources.Load<TextAsset>("2Data/Json/StoryData");
-        if (jsonFile != null)
+        // DataManager가 초기화될 때까지 대기
+        while (Managers.Data.Start == null)
         {
-            StoryDataList loaded = JsonUtility.FromJson<StoryDataList>(jsonFile.text);
-            storyList = loaded.data;
+            yield return null;
+        }
+
+        //Debug.Log("[UI_StoryScene] 데이터 로딩 완료, 스토리 표시 시작");
+        ShowCurrentStory();
+    }
+
+    void ShowCurrentStory()
+    {
+        //Debug.Log("[UI_StoryScene] ShowCurrentStory 호출");
+
+        // StoryManager가 초기화되었는지 확인
+        if (Managers.Story == null)
+        {
+            Debug.LogError("[UI_StoryScene] Managers.Story가 null입니다!");
+            return;
+        }
+
+        StoryData currentStory = Managers.Story.GetCurrentStory();
+        if (currentStory != null)
+        {
+            GetText((int)Texts.NameText).text = currentStory.characterStr;
+            GetText((int)Texts.DialogueText).text = currentStory.kor;
+            //Debug.Log($"[UI_StoryScene] 스토리 표시: {currentStory.kor}");
         }
         else
         {
-            Debug.LogError("StoryData.json 파일을 찾을 수 없습니다!");
+            Debug.LogWarning("[UI_StoryScene] 현재 스토리가 null입니다!");
+            // 기본 텍스트 설정
+            GetText((int)Texts.NameText).text = "";
+            GetText((int)Texts.DialogueText).text = "스토리를 불러올 수 없습니다.";
         }
-    }
-
-    void ShowStory(StoryData data)
-    {
-        GetText((int)Texts.NameText).text = data.characterStr;
-        GetText((int)Texts.DialogueText).text = data.kor;
-        // 캐릭터 이미지, 배경 등은 필요에 따라 추가
     }
 
     void OnClickBlockPanel(PointerEventData e)
     {
-        storyIndex++;
-        if (storyIndex < storyList.Count)
+        //Debug.Log("[UI_StoryScene] 블록 패널 클릭");
+        if (Managers.Story.NextStory())
         {
-            ShowStory(storyList[storyIndex]);
+            ShowCurrentStory();
         }
         else
         {
             Debug.Log("스토리 끝!");
-            
-            //루틴 진행
             Managers.Game.RoutineExcute();
-
         }
     }
 
-    private void Reset()
-    {
-        storyIndex = 0;
-        if (storyList.Count > 0)
-        {
-            ShowStory(storyList[0]);
-        }
-    }
-
-
-    // 스킵 버튼용: 다음 루틴 강제 진행
     public void OnClickSkip(PointerEventData e)
     {
         Managers.Game.RoutineExcute();
