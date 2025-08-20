@@ -272,7 +272,7 @@ public class GameManagerEx
         //증가율 랜덤
         float value = UnityEngine.Random.Range(minDelta, maxDelta);
 
-        Debug.Log($"{(Define.StatType)statType} : {stat} += {value}");
+        //Debug.Log($"{(Define.StatType)statType} : {stat} += {value}");
 
         //능력치 증가
         stat += value;

@@ -117,13 +117,6 @@ public class SubUI_Schedule : UI_Popup
 
             Managers.UI.CloseSceneUI();
             Managers.UI.ShowSceneUI<UI_Training>();
-            foreach(var s in Managers.Game.Subjects)
-            {
-                Debug.Log($"과목: {s}");
-                Debug.Log($"스킵");
-
-            }
-            Debug.Log($"4번: {Managers.Game.Subjects[3]}");
 
             return;
         }
