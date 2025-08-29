@@ -3683,7 +3683,7 @@ GameObject:
   - component: {fileID: 1932151233669719391}
   - component: {fileID: 3962629601812938649}
   - component: {fileID: 6431743759070510901}
-  - component: {fileID: 8694420276939708997}
+  - component: {fileID: 6584014783273790491}
   m_Layer: 5
   m_Name: SubUI_SNS
   m_TagString: Untagged
@@ -3749,7 +3749,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &8694420276939708997
+--- !u!114 &6584014783273790491
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
