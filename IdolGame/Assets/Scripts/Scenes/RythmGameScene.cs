@@ -213,12 +213,15 @@ public class RythmGameScene : BaseScene
     
     public override void Clear()
     {
+
+        //리듬 게임 종료
+        Managers.Sound.StopBGM();
+        Destroy(this);
+        Managers.Game.RoutineExcute();
+
         //등록한 이벤트들 구독 해제
         Managers.Input.KeyAction -= OnRhythmKeyInput;
         QuitAction -= Clear;
-
-        //리듬 게임 종료
-        StartCoroutine(CoGameEnd());
 
     }
 
