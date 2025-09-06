@@ -159,6 +159,19 @@ public class RythmGameScene : BaseScene
         yield return new WaitForSeconds(delaytime);
         Managers.Game.RoutineExcute();
         Debug.Log($"리듬 게임 종료");
+        
+        // Clear() 완료 후 QuitAction 구독 해제
+        QuitAction -= Clear;
+
+        // @Scene에서 RythmGameScene 컴포넌트 제거 (코루틴 완료 후)
+        if (Managers.scene != null)
+        {
+            RythmGameScene rhythmScene = Managers.scene.GetComponent<RythmGameScene>();
+            if (rhythmScene != null)
+            {
+                Destroy(rhythmScene);
+            }
+        }
 
 
     }
@@ -225,7 +238,8 @@ public class RythmGameScene : BaseScene
         time += Time.deltaTime;
         NoteData note = notes[numsOfNote];
 
-        if (time >= note.time - requiredTiming)
+        //if (time >= note.time - requiredTiming)
+        if (time >= note.time)
         {
             //1. 노트 생성
             GameObject go_Note = Managers.Resource.Instantiate("Notes");
@@ -299,7 +313,7 @@ public class RythmGameScene : BaseScene
         float diff = Math.Abs(nc.JudgmentTime - time);
 
         int curComboType;
-        if (diff < 0.5f)
+        if (diff < 0.3f)
             curComboType = (int)Define.ComboType.Perfect;
         else
             curComboType = (int)Define.ComboType.Good;
@@ -346,6 +360,8 @@ public class RythmGameScene : BaseScene
 
     public override void Clear()
     {
+        isPlaying = false;
+
         // 모든 노트 즉시 파괴
         if (noteContainer != null)
         {
@@ -364,14 +380,15 @@ public class RythmGameScene : BaseScene
                 noteQ[i].Clear();
         }
 
-        StartCoroutine(CoGameEnd());
-
         //등록한 이벤트들 구독 해제
         Managers.Input.KeyAction -= OnRhythmKeyInput;
         MissNoteAction -= MissNote;
-        QuitAction -= Clear;
+        // QuitAction은 Clear() 완료 후 해제
+        
+        // 씬 전환을 위한 코루틴 시작 (컴포넌트 파괴 전에 실행)
+        StartCoroutine(CoGameEnd());
 
     }
-
-
+ 
+    
 }

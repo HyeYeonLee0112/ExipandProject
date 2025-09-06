@@ -5,38 +5,31 @@ using UnityEngine.SceneManagement;
 
 public class SceneManagerEx 
 {
-    public BaseScene CurrentScene  //현재 씬
-    { get { return GameObject.FindObjectOfType<BaseScene>(); } }
-
-    Define.Scene _curSceneType; //현재 씬 종류
-
-    public Define.Scene CurrentSceneType
+    public BaseScene CurrentScene
     {
-        get { 
-
-            if (_curSceneType != Define.Scene.Unknown)
-                return _curSceneType;
-
-            //현재 씬이 없으면 그냥 베이직 씬 
-            return CurrentScene.SceneType; 
-
-
-        }
-        set { _curSceneType = value; }
+        get { return GameObject.FindObjectOfType<BaseScene>(); }
     }
 
-
-    public void ChangeScene(Define.Scene type)
+    public void LoadScene(Define.Scene type)
     {
-
         if (CurrentScene != null)
-        {
-            //Debug.Log(CurrentScene);
             CurrentScene.Clear();
 
-        }
+        // UI 완전 정리
+        Managers.UI.CloseSceneUI();
+        Managers.UI.CloseAllPopupUI();
 
-        CurrentSceneType = type;
+        // @Scene에서 기존 씬 스크립트 컴포넌트 모두 제거
+        if (Managers.scene != null)
+        {
+            // BaseScene을 상속받는 모든 컴포넌트 제거
+            BaseScene[] existingScenes = Managers.scene.GetComponents<BaseScene>();
+            foreach (BaseScene scene in existingScenes)
+            {
+                if (scene != null)
+                    UnityEngine.Object.Destroy(scene);
+            }
+        }
 
         if (type == Define.Scene.GameScene)
             Managers.scene.AddComponent<GameScene>();
@@ -44,10 +37,7 @@ public class SceneManagerEx
             Managers.scene.AddComponent<RythmGameScene>();
 
         SceneManager.LoadScene(GetSceneName(type));
-
-
     }
-
 
     string  GetSceneName(Define.Scene type)
     {

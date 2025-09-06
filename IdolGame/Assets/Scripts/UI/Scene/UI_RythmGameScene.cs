@@ -1,4 +1,4 @@
-using UnityEngine.UI;
+ï»¿using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using System;
 using TMPro;
@@ -20,13 +20,13 @@ public class UI_RythmGameScene : UI_Scene
     }
 #endregion
 
-    //1º¯¼ö: ÄŞº¸Å¸ÀÔ(ÆÛÆå, ¹Ì½º)
-    //2º¯¼ö: ´©Àû ÄŞº¸ °³¼ö(ÆÛÆå * 24)
+    //1ë³€ìˆ˜: ì½¤ë³´íƒ€ì…(í¼í™, ë¯¸ìŠ¤)
+    //2ë³€ìˆ˜: ëˆ„ì  ì½¤ë³´ ê°œìˆ˜(í¼í™ * 24)
     public static Action<int, int> UpdateScoreAction; 
 
     public override bool Init()
     {
-        //¸ÅÇÎ
+        //ë§¤í•‘
         Bind<Button>(typeof(Btns));
         Bind<TextMeshProUGUI>(typeof(Texts));
 
@@ -34,7 +34,7 @@ public class UI_RythmGameScene : UI_Scene
 
         Reset();
 
-        //Á¡¼ö UI °»½Å ÀÌº¥Æ® ±¸µ¶
+        //ì ìˆ˜ UI ê°±ì‹  ì´ë²¤íŠ¸ êµ¬ë…
         UpdateScoreAction -= UpdateScore;
         UpdateScoreAction += UpdateScore;
 

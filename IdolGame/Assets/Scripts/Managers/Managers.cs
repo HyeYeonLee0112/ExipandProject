@@ -92,7 +92,7 @@ public class Managers : MonoBehaviour
                 {
                     scene = new GameObject { name = "@Scene" };
 
-                    Scene.ChangeScene(Define.Scene.GameScene);
+                    Scene.LoadScene(Define.Scene.GameScene);
                 }
 
 
