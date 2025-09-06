@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,13 +8,14 @@ public class SoundManager
     AudioSource[] _audioSources = new AudioSource[(int)Define.Sound.Max]; //소리 재생기 배열 => 재생기 종류 별(브금, 이펙트)로 set
     Dictionary<string, AudioClip> _audioClips = new Dictionary<string, AudioClip>(); //효과음 사운드 (사전 로드)
 
+
     public void Init()
     {
         GameObject root = GameObject.Find("@Sound");
         if (root == null)
         {
             root = new GameObject { name = "@Sound" };
-            Object.DontDestroyOnLoad(root);
+            UnityEngine.Object.DontDestroyOnLoad(root);
 
             string[] soundNames = System.Enum.GetNames(typeof(Define.Sound)); // "Bgm", "Effect"
             
@@ -51,16 +53,31 @@ public class SoundManager
 
         if (type == Define.Sound.Bgm)
         {
-            //브금 재생
+            //재생 시, 세팅 변경
+            if (audioSource.isPlaying == true )
+            {
+                //같은 오디오 재생 요청 시 취소
+                if (audioSource.clip == audioClip)
+                    return;
 
-            //재생 중이던 브금 정지
-            if (audioSource.isPlaying == true)
-                audioSource.Stop(); 
+                audioSource.Stop();
 
-            //입력 받은 브금 설정 세팅
-            audioSource.pitch = pitch; //속도
-            audioSource.clip = audioClip; //음반
-            audioSource.Play(); //재생
+                //입력 받은 브금 설정 세팅
+                audioSource.pitch = pitch; //속도
+                audioSource.clip = audioClip; //음반
+                audioSource.Play(); //재생
+
+            }
+            //초기 재생
+            else
+            {
+                //입력 받은 브금 설정 세팅
+                audioSource.pitch = pitch; //속도
+                audioSource.clip = audioClip; //음반
+                audioSource.Play(); //재생
+            }
+
+
         }
         else
         {
@@ -73,12 +90,17 @@ public class SoundManager
     //사운드 재생 메서드 2-2 : 경로가 매개변수
     public bool Play(string path, Define.Sound type = Define.Sound.Effect, float pitch = 1.0f)
     {
+
+
+        //1. 오디오 클립 추출
         AudioClip audioClip = GetOrAddAudioClip(path, type);
         if (audioClip == null)
         {
             Debug.LogWarning($"[SoundManager] 오디오클립 없음: {path}");
             return false;
         }
+
+        //2. 오디오 재생
         Play(audioClip, type, pitch);
         return true;
     }

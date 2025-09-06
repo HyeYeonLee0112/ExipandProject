@@ -256,7 +256,7 @@ public class GameManagerEx
                 
                 break;
         }
-        Debug.Log($"[GameManager] 현재 루틴: {Week} 주차 {(Define.Routine)Routine}, ");
+        Debug.Log($"[GameManager] 현재 루틴: {Week} 주차 루틴: {(Define.Routine)Routine}");
     }
 
     public float Training(int statType)
