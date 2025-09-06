@@ -9,6 +9,7 @@ public class SongData
     public string MainConcept;
     public string SubConcept;
     public float PlayLength;
+    public float BPM; // 곡의 BPM
 
     [NonSerialized] public Define.Concept MainConceptEnum;
     [NonSerialized] public Define.Concept SubConceptEnum;
