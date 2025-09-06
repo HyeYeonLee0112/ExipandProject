@@ -64,7 +64,7 @@ public class StoryManager
         if (storyIndex < storyList.Count)
         {
             StoryData story = storyList[storyIndex];
-            Debug.Log($"[StoryManager] 현재 스토리: {story.kor}");
+            //Debug.Log($"[StoryManager] 현재 스토리: {story.kor}");
             return story;
         }
         Debug.LogWarning($"[StoryManager] 스토리 인덱스가 범위를 벗어남 - storyIndex: {storyIndex}, storyList.Count: {storyList.Count}");
