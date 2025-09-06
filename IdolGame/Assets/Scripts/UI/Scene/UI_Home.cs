@@ -85,7 +85,7 @@ public class UI_Home : UI_Scene
 
         }
 
-
+        Managers.Sound.Play("BGM/공주의 하루", Define.Sound.Bgm);
     }
 
     #region 버튼 함수
