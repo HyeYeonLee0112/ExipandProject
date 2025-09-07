@@ -225,7 +225,8 @@ public class GameManagerEx
         {
             case (int)Define.Routine.Week1:
                 Managers.UI.ShowSceneUI<UI_Ranking>();
-                ++Routine;
+                Routine = (int)Define.Routine.Ranking;
+
                 break;
 
             case (int)Define.Routine.Ranking:
