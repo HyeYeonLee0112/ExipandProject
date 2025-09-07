@@ -99,8 +99,54 @@ public class RhythmNoteEditor : EditorWindow
         {
             StopPlayback();
         }
-        playSpeed = EditorGUILayout.Slider("Speed", playSpeed, 0.1f, 2f);
+        float newSpeed = EditorGUILayout.Slider($"Speed ({playSpeed:F2}x)", playSpeed, 0.25f, 3f);
+        if (Mathf.Abs(newSpeed - playSpeed) > 0.01f)
+        {
+            playSpeed = newSpeed;
+            // 재생 중일 때 실시간으로 스피드 적용
+            if (isPlaying && audioSource != null)
+            {
+                audioSource.pitch = playSpeed;
+            }
+        }
+        
+        // 스피드 조절 버튼들
+        if (GUILayout.Button("0.5x", GUILayout.Width(40)))
+        {
+            playSpeed = 0.5f;
+            if (isPlaying && audioSource != null)
+            {
+                audioSource.pitch = playSpeed;
+            }
+        }
+        if (GUILayout.Button("1.0x", GUILayout.Width(40)))
+        {
+            playSpeed = 1f;
+            if (isPlaying && audioSource != null)
+            {
+                audioSource.pitch = playSpeed;
+            }
+        }
+        if (GUILayout.Button("1.5x", GUILayout.Width(40)))
+        {
+            playSpeed = 1.5f;
+            if (isPlaying && audioSource != null)
+            {
+                audioSource.pitch = playSpeed;
+            }
+        }
+        if (GUILayout.Button("2.0x", GUILayout.Width(40)))
+        {
+            playSpeed = 2f;
+            if (isPlaying && audioSource != null)
+            {
+                audioSource.pitch = playSpeed;
+            }
+        }
         EditorGUILayout.EndHorizontal();
+        
+        // 스피드 조절 도움말
+        EditorGUILayout.HelpBox("스피드 조절: 슬라이더 또는 버튼 사용\n키보드: Shift++ (증가), - (감소), 0 (리셋)", MessageType.Info);
         
         // 볼륨 조절
         EditorGUILayout.BeginHorizontal();
@@ -142,6 +188,10 @@ public class RhythmNoteEditor : EditorWindow
         
         // 로드/저장 버튼 (로드가 앞에 배치)
         EditorGUILayout.BeginHorizontal();
+        if (GUILayout.Button("Create Pattern", GUILayout.Width(120)))
+        {
+            CreateNewPattern();
+        }
         if (GUILayout.Button("Load Pattern", GUILayout.Width(100)))
         {
             LoadPattern();
@@ -303,9 +353,10 @@ public class RhythmNoteEditor : EditorWindow
         if (isPlaying)
         {
             audioSource.time = currentTime;
+            audioSource.pitch = playSpeed; // 스피드 설정
             audioSource.Play();
             EditorApplication.update += UpdatePlayback;
-            Debug.Log($"재생 시작: {currentTime:F2}s");
+            Debug.Log($"재생 시작: {currentTime:F2}s, Speed: {playSpeed:F2}x");
         }
         else
         {
@@ -331,6 +382,9 @@ public class RhythmNoteEditor : EditorWindow
     {
         if (isPlaying && audioSource != null && audioSource.clip != null)
         {
+            // 스피드 적용: AudioSource의 pitch를 조절하여 재생 속도 변경
+            audioSource.pitch = playSpeed;
+            
             currentTime = audioSource.time;
             if (currentTime >= audioSource.clip.length)
             {
@@ -421,6 +475,37 @@ public class RhythmNoteEditor : EditorWindow
                     else
                     {
                         Debug.LogWarning("스페이스바: 재생할 오디오 클립이 없습니다. 먼저 오디오 클립을 로드해주세요.");
+                    }
+                    e.Use();
+                    break;
+                case KeyCode.Equals:
+                case KeyCode.Plus:
+                    // +: 스피드 증가
+                    if (e.shift)
+                    {
+                        playSpeed = Mathf.Clamp(playSpeed + 0.1f, 0.25f, 3f);
+                        if (isPlaying && audioSource != null)
+                        {
+                            audioSource.pitch = playSpeed;
+                        }
+                        e.Use();
+                    }
+                    break;
+                case KeyCode.Minus:
+                    // -: 스피드 감소
+                    playSpeed = Mathf.Clamp(playSpeed - 0.1f, 0.25f, 3f);
+                    if (isPlaying && audioSource != null)
+                    {
+                        audioSource.pitch = playSpeed;
+                    }
+                    e.Use();
+                    break;
+                case KeyCode.Alpha0:
+                    // 0: 스피드 리셋 (1.0x)
+                    playSpeed = 1f;
+                    if (isPlaying && audioSource != null)
+                    {
+                        audioSource.pitch = playSpeed;
                     }
                     e.Use();
                     break;
@@ -1020,6 +1105,62 @@ public class RhythmNoteEditor : EditorWindow
             string json = JsonUtility.ToJson(pattern, true);
             File.WriteAllText(path, json);
             Debug.Log($"Note pattern saved to: {path} (인게임 체류 시간 {noteTravelTime}초 적용)");
+        }
+    }
+    
+    private void CreateNewPattern()
+    {
+        if (currentAudioClip == null)
+        {
+            EditorUtility.DisplayDialog("오류", "먼저 오디오 클립을 선택해주세요.", "확인");
+            return;
+        }
+        
+        // 노래명으로 자동 파일명 생성
+        string songName = currentAudioClip.name;
+        string fileName = $"{songName}.json";
+        string defaultPath = Path.Combine(Application.dataPath, "Resources", "2Data", "Json", "Songs");
+        string fullPath = Path.Combine(defaultPath, fileName);
+        
+        // 파일이 이미 존재하는지 확인
+        if (File.Exists(fullPath))
+        {
+            bool overwrite = EditorUtility.DisplayDialog("파일 존재", 
+                $"'{fileName}' 파일이 이미 존재합니다. 덮어쓰시겠습니까?", 
+                "덮어쓰기", "취소");
+            
+            if (!overwrite)
+                return;
+        }
+        
+        try
+        {
+            // 기본 패턴 데이터 생성
+            NotePatternData pattern = new NotePatternData
+            {
+                notes = new List<NoteData>(), // 빈 노트 리스트
+                bpm = songBPM,
+                noteTravelTime = noteTravelTime
+            };
+            
+            // JSON으로 변환하여 저장
+            string json = JsonUtility.ToJson(pattern, true);
+            File.WriteAllText(fullPath, json);
+            
+            // 실행 취소 스택 초기화
+            undoStack.Clear();
+            redoStack.Clear();
+            
+            // 에디터에서 새 파일 새로고침
+            AssetDatabase.Refresh();
+            
+            Debug.Log($"새 패턴 파일 생성 완료: {fileName}");
+            EditorUtility.DisplayDialog("완료", $"새 패턴 파일이 생성되었습니다:\n{fileName}", "확인");
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogError($"패턴 파일 생성 실패: {e.Message}");
+            EditorUtility.DisplayDialog("오류", $"패턴 파일 생성에 실패했습니다:\n{e.Message}", "확인");
         }
     }
     
