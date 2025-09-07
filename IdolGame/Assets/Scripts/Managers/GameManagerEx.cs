@@ -218,7 +218,6 @@ public class GameManagerEx
 
     public void RoutineExcute()
     {
-        //Debug.Log($"[GameManager] 루틴 실행 시작 - 현재 루틴: {(Define.Routine)Routine}, Week: {Week}");
         Managers.UI.CloseSceneUI();
         Managers.UI.ClosePopupUI();
 
@@ -226,7 +225,8 @@ public class GameManagerEx
         {
             case (int)Define.Routine.Week1:
                 Managers.UI.ShowSceneUI<UI_Ranking>();
-                ++Routine;
+                Routine = (int)Define.Routine.Ranking;
+
                 break;
 
             case (int)Define.Routine.Ranking:
@@ -242,8 +242,8 @@ public class GameManagerEx
                 break;
 
             case (int)Define.Routine.Week3:
-                Managers.Scene.ChangeScene(Define.Scene.RythmGameScene);
-                ++Routine;
+                Managers.Scene.LoadScene(Define.Scene.RythmGameScene);
+                Routine = (int)Define.Routine.RythmGame; // RythmGame으로 설정
                 break;
 
             case (int)Define.Routine.RythmGame:
@@ -251,12 +251,17 @@ public class GameManagerEx
                 ++Stage;
                 Week = routinePeriod; // 루틴동안의 기간(주수)로 초기화
 
-                Managers.Scene.ChangeScene(Define.Scene.GameScene);
-                Debug.Log($"리듬게임 => {(Define.Routine)Routine}, ");
+                Managers.Scene.LoadScene(Define.Scene.GameScene);
                 
                 break;
+                
+            default:
+                Debug.LogWarning($"알 수 없는 루틴: {Routine}. Week1으로 리셋합니다.");
+                Routine = (int)Define.Routine.Week1;
+                Managers.UI.ShowSceneUI<UI_Home>();
+                break;
         }
-        Debug.Log($"[GameManager] 현재 루틴: {Week} 주차 {(Define.Routine)Routine}, ");
+        Debug.Log($"[GameManager] 현재 루틴: {Week} 주차 루틴: {(Define.Routine)Routine}");
     }
 
     public float Training(int statType)
@@ -272,7 +277,7 @@ public class GameManagerEx
         //증가율 랜덤
         float value = UnityEngine.Random.Range(minDelta, maxDelta);
 
-        Debug.Log($"{(Define.StatType)statType} : {stat} += {value}");
+        //Debug.Log($"{(Define.StatType)statType} : {stat} += {value}");
 
         //능력치 증가
         stat += value;

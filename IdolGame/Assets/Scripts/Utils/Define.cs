@@ -24,6 +24,13 @@ public class Define
         Max,  
     }
 
+    public enum ComboType
+    {
+        Perfect,
+        Good,
+        Miss,
+    }
+
     public static string[] RythmGameSongs =
     {
         null,

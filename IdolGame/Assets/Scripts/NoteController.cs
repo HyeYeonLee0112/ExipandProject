@@ -1,17 +1,25 @@
-﻿using UnityEngine;
+﻿using System.Xml.Serialization;
+using UnityEngine;
 
 public class NoteController : MonoBehaviour
 {
     Rigidbody2D rb;
-    float speed = 3f;
 
-    bool isInJudgmentZone = false;
-    float time = 0;
+    public bool isInJudgmentZone = false;
+    public bool isRemovedFromQueue = false; // 큐에서 제거되었는지 확인하는 플래그
+    
+    public float JudgmentTime;
+    public int lane;
+    public float speed;
+
+    float time = 0; //시간 재기
+    float cometime = 0; //도착 시간
+    float staytime = 0;//체류 시간
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
-
+        
     }
 
     void Update()
@@ -24,37 +32,57 @@ public class NoteController : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D collision)
     {
 
-        //다른 태그(바&노트)면 노트 삭제
-        if ( CompareTag(collision.gameObject.tag) == false)
-        { 
-            Debug.Log($"{time} 소요");
+        //같은 태그(바&노트)는 무시
+        if (CompareTag(collision.gameObject.tag) == true)
+            return;
 
-            //판정 대기
-            isInJudgmentZone = true;
+        cometime = time;
+        Debug.Log($"{cometime} 소요");
+        
+        //판정 대기
+        isInJudgmentZone = true;
 
-            //디버깅 용
-            if (RythmGameScene.Test == true)
-            {
-                gameObject.GetComponent<SpriteRenderer>().color = Color.gray;
-                //판정 대기 상태면 회색 노트로 바꾸기
-            }
-
-            Destroy(rb.gameObject, 1f);
+        //디버깅 용
+        if (RythmGameScene.Test == true)
+        {
+            //판정 대기 상태면 회색 노트로 바꾸기
+            ChangeColor(Color.gray); 
         }
 
     }
 
     private void OnTriggerExit2D(Collider2D collision)
     {
-        //판정 대상 탈출
-        isInJudgmentZone = false;
+
+        //같은 태그(바&노트)는 무시
+        if (CompareTag(collision.gameObject.tag) == true)
+            return;
+
+        #region 디버깅
+        staytime = time - cometime;
+        Debug.Log($"{staytime} 체류");
 
         //디버깅 용
         if (RythmGameScene.Test == true)
         {
-            gameObject.GetComponent<SpriteRenderer>().color = Color.white;
-            //판정 대기 상태면 흰색 노트로 바꾸기
+            //판정 탈출 상태면 색 바꾸기
+            ChangeColor(Color.blue);
+
         }
+        #endregion
+
+        // 이미 큐에서 제거된 노트는 처리하지 않음 (키 입력으로 이미 처리된 경우)
+        if (isRemovedFromQueue)
+            return;
+
+        //판정할 큐에서 제거 및 노트 삭제 (Miss 판정)
+        RythmGameScene.MissNoteAction.Invoke(lane);
+
     }
 
+    public void ChangeColor(Color color)
+    {
+        gameObject.GetComponent<SpriteRenderer>().color = color;
+
+    }
 }

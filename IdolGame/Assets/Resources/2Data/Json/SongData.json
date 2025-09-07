@@ -5,21 +5,24 @@
       "Name": "내꺼야",
       "MainConcept": "Fresh",
       "SubConcept": "Cute",
-      "PlayLength": 90
+      "PlayLength": 90,
+      "BPM": 128.0
     },
     {
       "ID": 2,
       "Name": "러브밤",
       "MainConcept": "Cute",
       "SubConcept": "Fresh",
-      "PlayLength": 85
+      "PlayLength": 85,
+      "BPM": 120.0
     },
     {
       "ID": 3,
       "Name": "붐바야",
       "MainConcept": "Hiphop",
       "SubConcept": "Sexy",
-      "PlayLength": 100
+      "PlayLength": 100,
+      "BPM": 140.0
     }
   ]
 } 

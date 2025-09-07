@@ -57,7 +57,7 @@ public class UI_Home : UI_Scene
             GetText(i).text = Define.HomeButtonText[i];
 
         // 스테이지와 주 텍스트는 별도로 할당
-        GetText((int)Txts.DateText).text = $"8월 7일";
+        GetText((int)Txts.DateText).text = $"{Managers.Game.Month}월 {Managers.Game.Day}일";
         GetText((int)Txts.StageText).text = $"Stage {Managers.Game.Stage}";
         GetText((int)Txts.DDayText).text = $"D-{Managers.Game.Week * 7}";
 
@@ -85,6 +85,9 @@ public class UI_Home : UI_Scene
 
         }
 
+        //Debug.Log($"브금 재생");
+
+        Managers.Sound.Play("BGM/공주의 하루", Define.Sound.Bgm);
 
     }
 
