@@ -238,11 +238,11 @@ public class RythmGameScene : BaseScene
         #endregion
 
         time += Time.deltaTime;
-/*        
+
         // 모든 노트가 생성되었으면 더 이상 진행하지 않음
         if (numsOfNote >= notes.Count)
-            return;*/
-            
+            return;
+
         NoteData note = notes[numsOfNote];
 
         //if (time >= note.time - requiredTiming)
