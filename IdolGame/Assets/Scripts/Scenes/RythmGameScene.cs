@@ -221,21 +221,28 @@ public class RythmGameScene : BaseScene
     private void Play()
     {
         #region 플레이 여집합 조건
-
-        // 정지 조건
-        if (isPlaying == false)
-            return;
-
         //종료 조건 체크
-        if (notes.Count <= numsOfNote)
+        if (checkEnd() == true)
         {
             isPlaying = false;
             QuitAction.Invoke();
             return;
         }
+
+
+        // 정지 조건
+        if (isPlaying == false)
+            return;
+
+
         #endregion
 
         time += Time.deltaTime;
+/*        
+        // 모든 노트가 생성되었으면 더 이상 진행하지 않음
+        if (numsOfNote >= notes.Count)
+            return;*/
+            
         NoteData note = notes[numsOfNote];
 
         //if (time >= note.time - requiredTiming)
@@ -313,7 +320,7 @@ public class RythmGameScene : BaseScene
         float diff = Math.Abs(nc.JudgmentTime - time);
 
         int curComboType;
-        if (diff < 0.3f)
+        if (diff < 0.35f)
             curComboType = (int)Define.ComboType.Perfect;
         else
             curComboType = (int)Define.ComboType.Good;
@@ -345,7 +352,9 @@ public class RythmGameScene : BaseScene
 
         JudgeCombo((int)Define.ComboType.Miss);
 
+        // UI가 존재할 때만 점수 업데이트 호출
         UI_RythmGameScene.UpdateScoreAction.Invoke((int)Define.ComboType.Miss, numsOfCombo);
+
     }
 
     void JudgeCombo(int curComboType)
@@ -356,6 +365,22 @@ public class RythmGameScene : BaseScene
             numsOfCombo = 1;
             preComboType = curComboType;
         }
+    }
+
+    bool checkEnd()
+    {
+        // 모든 노트가 생성되었고, 모든 큐가 비어있을 때 게임 종료
+        if (numsOfNote >= notes.Count)
+        {
+            for (int i = 0; i < noteQ.Length; i++)
+            {
+                if (noteQ[i].Count != 0)
+                    return false;
+            }
+            return true;
+        }
+
+        return false;
     }
 
     public override void Clear()
@@ -383,6 +408,8 @@ public class RythmGameScene : BaseScene
         //등록한 이벤트들 구독 해제
         Managers.Input.KeyAction -= OnRhythmKeyInput;
         MissNoteAction -= MissNote;
+        // UpdateScoreAction 정리
+        UI_RythmGameScene.UpdateScoreAction = null;
         // QuitAction은 Clear() 완료 후 해제
         
         // 씬 전환을 위한 코루틴 시작 (컴포넌트 파괴 전에 실행)
