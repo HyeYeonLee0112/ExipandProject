@@ -165,11 +165,6 @@ public abstract class UI_Base : MonoBehaviour
         }
     }
 
-    protected void GetTexts(int startEnum, int endEnum, int startDefine)
-    {
-        for (int textID = startEnum; textID <= endEnum; textID++)
-            GetText(textID).text = Managers.GetText(startDefine + (textID - startEnum));
-    }
     #endregion
 
 

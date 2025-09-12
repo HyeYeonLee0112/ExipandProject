@@ -26,15 +26,11 @@ public class DataManager
 
     public Dictionary<int, SongData> Songs { get; private set; } = new Dictionary<int, SongData>();
 
-    
-
-    public Dictionary<int, UITextData> UITexts { get; private set; } = new Dictionary<int, UITextData>();
     public Dictionary<int, PlayerStatData> PlayerStats { get; private set; } = new Dictionary<int, PlayerStatData>();
 
     public Dictionary<int, CharacterTextData> CharacterTexts { get; private set; } = new Dictionary<int, CharacterTextData>();
 
     public Dictionary<int, DialogueData> Stories { get; private set; } = new Dictionary<int, DialogueData>();
-    //public Dictionary<int, BranchData> Branches { get; private set; } = new Dictionary<int, BranchData>(); 
 
     private string JsonPath = "2Data/Json";
 

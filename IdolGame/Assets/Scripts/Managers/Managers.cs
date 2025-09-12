@@ -1,7 +1,5 @@
 using System;
-using System.Collections;
 using UnityEngine;
-using UnityEngine.EventSystems;
 
 public class Managers : MonoBehaviour
 {
@@ -59,7 +57,6 @@ public class Managers : MonoBehaviour
 
     static void Init()
     {
-
         if (_instance == null)
         {
 
@@ -72,9 +69,7 @@ public class Managers : MonoBehaviour
                 go.AddComponent<Managers>();
                 Debug.Log("매니저스 게임 오브젝트 생성");
 
-
             }
-
 
             _instance = go.GetComponent<Managers>();
 
@@ -136,17 +131,5 @@ public class Managers : MonoBehaviour
         Input.OnUpdate();
     }
 
-    public static string GetText(int id)
-    {
-        // 1?. 주어진 ID에 해당하는 텍스트 데이터를 가져옴
-        if (Data.UITexts.TryGetValue(id, out UITextData value) == false)
-        {
-            Debug.Log($"{id}의 텍스트 값 없어서 못넣음");
-            return "ID 없는데?"; // ID가 존재하지 않으면 빈 문자열 반환
-
-        }
-
-        return value.kor;
-    }
 }
 

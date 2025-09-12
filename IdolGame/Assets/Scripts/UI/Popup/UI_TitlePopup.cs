@@ -54,7 +54,8 @@ public class UI_TitlePopup : UI_Popup
         GetButton((int)Buttons.settingsBtn).gameObject.AddUIEvent(OnSettingBtnClicked);
         GetButton((int)Buttons.exitBtn).gameObject.AddUIEvent(OnExitBtnClicked);
 
-        GetTexts((int)Texts.titleTxt, (int)Texts.exitTxt, Define.TitlePopupID);
+        for(int i = 0; i < Util.GetEnumSize<Texts>(); ++i)
+            GetText(i).text = Define.StartSceneText[i];
 
     }
 

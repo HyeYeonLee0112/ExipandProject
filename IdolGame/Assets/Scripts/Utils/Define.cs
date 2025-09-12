@@ -76,8 +76,6 @@ public class Define
     }
 
     #region 텍스트
-    public const int TitlePopupID = 1001;
-
     public static string[] HomeButtonText = 
     {
             "스케쥴",
@@ -109,9 +107,9 @@ public class Define
         "100%",
         "100%",
         "100%",
-        "인코딩이",
-        "깨져서",
-        "임시텍스트"
+        "시작",
+        "종료",
+        "설정"
     };
 
     //public const int MAX_ENDING_COUNT = 10;
