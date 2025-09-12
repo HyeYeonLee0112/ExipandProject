@@ -9,6 +9,6 @@ EditorBuildSettings:
     path: Assets/Scenes/GameScene.unity
     guid: 1f177f00cb821ec40b8623a4347d5b04
   - enabled: 1
-    path: Assets/Scenes/RythmGameScene.unity
+    path: Assets/Scenes/GameScene.unity
     guid: e07adbe441ede624dbeebadab2c9d73c
   m_configObjects: {}

@@ -43,7 +43,7 @@ public class NoteController : MonoBehaviour
         isInJudgmentZone = true;
 
         //디버깅 용
-        if (RythmGameScene.Test == true)
+        if (GameScene.Test == true)
         {
             //판정 대기 상태면 회색 노트로 바꾸기
             ChangeColor(Color.gray); 
@@ -63,7 +63,7 @@ public class NoteController : MonoBehaviour
         Debug.Log($"{staytime} 체류");
 
         //디버깅 용
-        if (RythmGameScene.Test == true)
+        if (GameScene.Test == true)
         {
             //판정 탈출 상태면 색 바꾸기
             ChangeColor(Color.blue);
@@ -76,7 +76,7 @@ public class NoteController : MonoBehaviour
             return;
 
         //판정할 큐에서 제거 및 노트 삭제 (Miss 판정)
-        RythmGameScene.MissNoteAction.Invoke(lane);
+        GameScene.MissNoteAction.Invoke(lane);
 
     }
 
