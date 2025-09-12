@@ -1,8 +1,7 @@
 ﻿
-using System;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
+//Unity의 씬 관리 아님.
 public class SceneManagerEx 
 {
     public BaseScene CurrentScene
@@ -31,12 +30,12 @@ public class SceneManagerEx
             }
         }
 
-        if (type == Define.Scene.GameScene)
+/*        if (type == Define.Scene.GameScene)
             Managers.scene.AddComponent<GameScene>();
-        else if (type == Define.Scene.RythmGameScene)
-            Managers.scene.AddComponent<RythmGameScene>();
+        else
+            Managers.scene.AddComponent<RythmGameScene>();*/
 
-        SceneManager.LoadScene(GetSceneName(type));
+
     }
 
     string  GetSceneName(Define.Scene type)

@@ -43,7 +43,7 @@ public class UI_RythmGameScene : UI_Scene
 
     void ExecuteButtonFunc(PointerEventData e)
     {
-        RythmGameScene.QuitAction.Invoke();
+        GameScene.QuitAction.Invoke();
 
     }
 

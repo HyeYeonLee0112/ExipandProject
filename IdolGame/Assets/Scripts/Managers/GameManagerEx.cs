@@ -242,17 +242,15 @@ public class GameManagerEx
                 break;
 
             case (int)Define.Routine.Week3:
-                Managers.Scene.LoadScene(Define.Scene.RythmGameScene);
                 Routine = (int)Define.Routine.RythmGame; // RythmGame으로 설정
                 break;
 
             case (int)Define.Routine.RythmGame:
+                Managers.UI.ShowSceneUI<UI_Home>();
                 Routine = (int)Define.Routine.Week1;
                 ++Stage;
                 Week = routinePeriod; // 루틴동안의 기간(주수)로 초기화
 
-                Managers.Scene.LoadScene(Define.Scene.GameScene);
-                
                 break;
                 
             default:

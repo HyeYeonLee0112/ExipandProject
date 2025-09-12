@@ -6,7 +6,6 @@ public class Define
     {
         Unknown,
         GameScene,
-        RythmGameScene,
     }
 
    public enum UIEvent

@@ -92,7 +92,7 @@ public class Managers : MonoBehaviour
                 {
                     scene = new GameObject { name = "@Scene" };
 
-                    Scene.LoadScene(Define.Scene.GameScene);
+                    scene.AddComponent<GameScene>();
                 }
 
 
@@ -103,22 +103,7 @@ public class Managers : MonoBehaviour
 
 
         }
-        else
-        {
-
-            Managers[] managers = GameObject.FindObjectsOfType<Managers>();
-            if (managers.Length > 1)
-            {
-                //야매로 싱글톤
-                Debug.LogWarning($"[Managers] 현재 하이어라키에 Managers 오브젝트가 {managers.Length}개 있습니다! 중복 생성 주의!");
-
-                for(int i = 1; i < managers.Length; ++i)
-                    Destroy(managers[i].gameObject);
-
-            }
-
-
-        }
+        
 
     }
 /*
@@ -151,14 +136,13 @@ public class Managers : MonoBehaviour
         Input.OnUpdate();
     }
 
-    //이건 왜 여기에 있을까
     public static string GetText(int id)
     {
         // 1?. 주어진 ID에 해당하는 텍스트 데이터를 가져옴
         if (Data.UITexts.TryGetValue(id, out UITextData value) == false)
         {
             Debug.Log($"{id}의 텍스트 값 없어서 못넣음");
-            return ""; // ID가 존재하지 않으면 빈 문자열 반환
+            return "ID 없는데?"; // ID가 존재하지 않으면 빈 문자열 반환
 
         }
 
