@@ -43,7 +43,7 @@ public class NoteController : MonoBehaviour
         isInJudgmentZone = true;
 
         //디버깅 용
-        if (GameScene.Test == true)
+        if (Managers.Instance.리듬게임_테스트 == true)
         {
             //판정 대기 상태면 회색 노트로 바꾸기
             ChangeColor(Color.gray); 
@@ -63,7 +63,7 @@ public class NoteController : MonoBehaviour
         Debug.Log($"{staytime} 체류");
 
         //디버깅 용
-        if (GameScene.Test == true)
+        if (Managers.Instance.리듬게임_테스트 == true)
         {
             //판정 탈출 상태면 색 바꾸기
             ChangeColor(Color.blue);

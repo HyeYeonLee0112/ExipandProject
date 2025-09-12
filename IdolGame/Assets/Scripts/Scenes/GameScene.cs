@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class GameScene : BaseScene
@@ -36,9 +35,10 @@ public class GameScene : BaseScene
     String songName;
     public String SongName
     {
-        get { 
-            if(String.IsNullOrEmpty(songName))
-                songName = Define.RythmGameSongs[1]; //없으면 내꺼야로 set
+        get {
+            if (String.IsNullOrEmpty(songName))
+                songName = Enum.GetNames(typeof(Define.Songs))[0];
+                //없으면 내꺼야로 set
 
                 return songName; }
         set { songName = value; }
@@ -51,25 +51,6 @@ public class GameScene : BaseScene
 
     public static Action QuitAction; //게임 종료 처리
 
-
-    #region 개발 편의를 위한 곡 선정 세팅
-
-
-    //인스펙터 곡 선정 가능
-    static bool test = true;
-    public static bool Test
-    {
-        get { return test; }
-        set { test = value; }
-    }
-
-    public Songs DevSong = Songs.내꺼야;
-    public enum Songs
-    {
-        내꺼야,
-        세븐신스 //임시
-    }
-    #endregion
     #endregion
 
     protected override bool Init()
@@ -84,15 +65,18 @@ public class GameScene : BaseScene
 
     private void Update()
     {
-        if (Managers.Game.Routine != (int)Define.Routine.RythmGame)
+        if (Managers.Game.Routine != (int)Define.Routine.RythmGame 
+            && Managers.Instance.리듬게임_테스트 != true)
             return;
 
+        //리듬게임 초기화
         if(didReset == false)
         {
             RythmGameReset();
             didReset = true;
         }
 
+        //리듬게임 플레이
         PlayRythmGame();
     }
 
@@ -102,11 +86,17 @@ public class GameScene : BaseScene
         while (Managers.Data.Loaded() == false)
             yield return null;
 
-
         //UI: 시작 화면
         Managers.UI.CloseAllPopupUI();
-        if (Managers.Instance.skipIntro == false 
-            && Managers.Game.didStart == false)
+
+        if(Managers.Instance.리듬게임_테스트 == true)
+        {
+            Managers.UI.ShowSceneUI<UI_RythmGameScene>();
+            yield break;
+        }
+
+        if ( Managers.Game.didStart == false 
+            && Managers.Instance.인트로_스킵 == false  )
         {
             Managers.UI.ShowSceneUI<UI_TitleScene>();
             Managers.Game.didStart = true;
@@ -205,15 +195,15 @@ public class GameScene : BaseScene
         #region 개발 모드 시 개발 모드 적용
         //곡선정
         //1. 개발 모드
-        if (Test == true)
+        if (Managers.Instance.리듬게임_테스트 == true)
         {
             Managers.Game.Routine = (int)Define.Routine.RythmGame;
 
         }
 
         //2.경연곡 선정 안되어 있는 경우=> 직접 고르기
-        if (Test == true || String.IsNullOrEmpty(Managers.Game.SongName))
-            songName = DevSong.ToString();
+        if (Managers.Instance.리듬게임_테스트 == true )
+            songName = Managers.Instance.테스트곡.ToString();
         else
             songName = Managers.Game.SongName;
 

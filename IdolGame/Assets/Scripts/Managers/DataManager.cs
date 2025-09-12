@@ -1,10 +1,6 @@
 ﻿using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Networking;
-using System.IO;
-using System.Threading;
 
 public interface ILoader<Key, Value>
 {
@@ -44,6 +40,7 @@ public class DataManager
 
         Characters = LoadData<_CharacterDataLoader>("CharacterData").MakeDict();
         Songs = LoadData<SongDataLoader>("SongData").MakeDict();
+        //스토리 로드 해야 함
 
     }
 
@@ -55,7 +52,7 @@ public class DataManager
             return false;
         if (Songs == null)
             return false;
-
+        //스토리 로드 체크 추가해야 함
 
         if (Managers.Game.DidInitData == false)
             return false;
@@ -147,30 +144,4 @@ public class DataManager
         }
     }
 
-    /*IEnumerator SaveSheetToJson(string sheetName)
-    {
-        string url = googleSheetsBaseUrl + "?sheet=" + sheetName;
-        UnityWebRequest request = UnityWebRequest.Get(url);
-
-        yield return request.SendWebRequest();
-
-        if (request.result != UnityWebRequest.Result.Success)
-        {
-            Debug.LogError($"[DataManager] {sheetName} 로드 실패: {request.error}");
-            yield break;
-        }
-
-        string jsonData = request.downloadHandler.text;
-
-        if (string.IsNullOrEmpty(jsonData))
-        {
-            Debug.LogError($"[DataManager] {sheetName} 로드 실패: 데이터 없음");
-            yield break;
-        }
-
-        string path = Path.Combine(Application.dataPath, $"Resources/{JsonPath}/{sheetName}.json"); // 저장 경로
-        File.WriteAllText(path, jsonData); // 로컬 파일 저장
-        Debug.Log($"[DataManager] {sheetName} 저장 완료: {path}");
-
-    }*/
-}
+    }
