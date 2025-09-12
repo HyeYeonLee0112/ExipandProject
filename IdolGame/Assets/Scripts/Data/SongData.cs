@@ -6,18 +6,16 @@ public class SongData
 {
     public int ID;
     public string Name;
-    public string MainConcept;
-    public string SubConcept;
+    public string Concept;
+    public float BPM;
     public float PlayLength;
-    public float BPM; // 곡의 BPM
 
-    [NonSerialized] public Define.Concept MainConceptEnum;
-    [NonSerialized] public Define.Concept SubConceptEnum;
+
+    [NonSerialized] public Define.Concept ConceptEnum;
 
     public void ParseEnums()
     {
-        MainConceptEnum = (Define.Concept)Enum.Parse(typeof(Define.Concept), MainConcept);
-        SubConceptEnum = (Define.Concept)Enum.Parse(typeof(Define.Concept), SubConcept);
+        ConceptEnum = (Define.Concept)Enum.Parse(typeof(Define.Concept), Concept);
     }
 }
 
