@@ -157,8 +157,8 @@ public class UI_Character : UI_Scene
     private void OnSelectButtonClick()
     {
         ConfirmSelection();
-        // 예시: 게임 씬으로 이동
-        // Managers.Scene.LoadScene("GameScene");
+        // 루틴 진행
+        Managers.Game.RoutineExcute();
     }
 
     private void UpdateSelectionFrame()
