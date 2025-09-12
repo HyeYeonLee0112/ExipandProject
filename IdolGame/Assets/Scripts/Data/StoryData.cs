@@ -1,5 +1,4 @@
-﻿using JetBrains.Annotations;
-using System;
+﻿using System;
 using System.Collections.Generic;
 
 #region 데이터목록
@@ -18,19 +17,6 @@ public class DialogueData
 
 }
 
-//[System.Serializable]
-/*public class StoryData
-{
-    public int storyID; //스토리 고유 아이디
-    //public List<int> dialogueIDs;
-    public int startID; //스토리의 시작 대사 번호
-    public int endID; //... 종료 대사 번호
-
-
-    public bool hasBranch;
-    public int successStoryID; //성공 분기 대사 집합
-    public int failureStoryID; //실패 대사 분기 집합
-}*/
 #endregion
 
 [System.Serializable]

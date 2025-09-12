@@ -15,7 +15,16 @@ public class SongData
 
     public void ParseEnums()
     {
-        ConceptEnum = (Define.Concept)Enum.Parse(typeof(Define.Concept), Concept);
+        // Concept 필드가 비어있거나 잘못된 값인 경우 기본값 사용
+        if (string.IsNullOrEmpty(Concept) || !Enum.TryParse<Define.Concept>(Concept, out Define.Concept parsedConcept))
+        {
+            ConceptEnum = Define.Concept.Fresh; // 기본값으로 Fresh 설정
+            //Debug.LogWarning($"[SongData] Concept 파싱 실패: '{Concept}' -> 기본값 'Fresh'로 설정 (ID: {ID})");
+        }
+        else
+        {
+            ConceptEnum = parsedConcept;
+        }
     }
 }
 

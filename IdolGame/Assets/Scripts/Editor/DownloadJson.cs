@@ -106,7 +106,15 @@ public class CustomWindow : EditorWindow
                 Debug.Log($"[DownloadJson] 디렉토리 생성: {directory}");
             }
             
-            File.WriteAllText(path, jsonData); // 로컬 파일 저장
+            // JSON 구조 통일: "sheetName"을 "data"로 변경
+            string processedJsonData = jsonData;
+            if (jsonData.Contains("\"sheetName\""))
+            {
+                processedJsonData = jsonData.Replace("\"sheetName\"", "\"data\"");
+                Debug.Log($"[DownloadJson] {sheetName} JSON 키 이름 변경: sheetName -> data");
+            }
+            
+            File.WriteAllText(path, processedJsonData); // 로컬 파일 저장
             Debug.Log($"[DownloadJson] {sheetName} 저장 완료: {path}");
         }
 
