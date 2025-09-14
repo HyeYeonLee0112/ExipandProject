@@ -26,8 +26,6 @@ public class DataManager
 
     public Dictionary<int, SongData> Songs { get; private set; } = new Dictionary<int, SongData>();
 
-    public Dictionary<int, PlayerStatData> PlayerStats { get; private set; } = new Dictionary<int, PlayerStatData>();
-
     public Dictionary<int, CharacterTextData> CharacterTexts { get; private set; } = new Dictionary<int, CharacterTextData>();
 
     public Dictionary<int, DialogueData> Stories { get; private set; } = new Dictionary<int, DialogueData>();
@@ -42,9 +40,11 @@ public class DataManager
         TextAsset _textAsset = Managers.Resource.Load<TextAsset>($"{JsonPath}/StartData");
         Start = JsonUtility.FromJson<StartData>(_textAsset.text);
 
+        //데이터 로드
         Characters = LoadData<_CharacterDataLoader>("CharacterData").MakeDict();
         Songs = LoadData<SongDataLoader>("SongData").MakeDict();
-
+        Stories = LoadData<DialogueDataLoader>("StoryData").MakeDict();
+        //Stories 
     }
 
     public bool Loaded()
@@ -55,7 +55,8 @@ public class DataManager
             return false;
         if (Songs == null)
             return false;
-
+        if (Stories == null)
+            return false;
 
         if (Managers.Game.DidInitData == false)
             return false;

@@ -152,7 +152,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Write: 0
-  skipIntro: 1
+  skipIntro: 0
   skipTraning: 1
   skipInputSubject: 1
   subject: 1
@@ -340,132 +340,13 @@ MonoBehaviour:
     m_MipBias: 0
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
---- !u!1001 &1148580727
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 2006647448218901437, guid: 312999afa0ac72441906fdae2343c089, type: 3}
-      propertyPath: m_Name
-      value: UI_StoryScene
-      objectReference: {fileID: 0}
-    - target: {fileID: 6934228585240676414, guid: 312999afa0ac72441906fdae2343c089, type: 3}
-      propertyPath: m_Pivot.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6934228585240676414, guid: 312999afa0ac72441906fdae2343c089, type: 3}
-      propertyPath: m_Pivot.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6934228585240676414, guid: 312999afa0ac72441906fdae2343c089, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6934228585240676414, guid: 312999afa0ac72441906fdae2343c089, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6934228585240676414, guid: 312999afa0ac72441906fdae2343c089, type: 3}
-      propertyPath: m_AnchorMin.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6934228585240676414, guid: 312999afa0ac72441906fdae2343c089, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6934228585240676414, guid: 312999afa0ac72441906fdae2343c089, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6934228585240676414, guid: 312999afa0ac72441906fdae2343c089, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6934228585240676414, guid: 312999afa0ac72441906fdae2343c089, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6934228585240676414, guid: 312999afa0ac72441906fdae2343c089, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6934228585240676414, guid: 312999afa0ac72441906fdae2343c089, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6934228585240676414, guid: 312999afa0ac72441906fdae2343c089, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6934228585240676414, guid: 312999afa0ac72441906fdae2343c089, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6934228585240676414, guid: 312999afa0ac72441906fdae2343c089, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6934228585240676414, guid: 312999afa0ac72441906fdae2343c089, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6934228585240676414, guid: 312999afa0ac72441906fdae2343c089, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6934228585240676414, guid: 312999afa0ac72441906fdae2343c089, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6934228585240676414, guid: 312999afa0ac72441906fdae2343c089, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6934228585240676414, guid: 312999afa0ac72441906fdae2343c089, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6934228585240676414, guid: 312999afa0ac72441906fdae2343c089, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 312999afa0ac72441906fdae2343c089, type: 3}
---- !u!4 &1279231394 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3750379847616885880, guid: ef7db6fd491e19946bfc1f68a4fd1732, type: 3}
-  m_PrefabInstance: {fileID: 7681972135739364637}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &1865849026
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 623033655}
-  - component: {fileID: 623033654}
-  m_Layer: 0
-  m_Name: JudgeBar
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
 --- !u!212 &623033654
 SpriteRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 623033653}
+  m_GameObject: {fileID: 1865849026}
   m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
@@ -517,7 +398,7 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 623033653}
+  m_GameObject: {fileID: 1865849026}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -2, y: -4, z: 0}
@@ -938,6 +819,23 @@ Transform:
   - {fileID: 296279412}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1865849026
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 623033655}
+  - component: {fileID: 623033654}
+  m_Layer: 0
+  m_Name: JudgeBar
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
 --- !u!4 &3950750079982112428 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3950750081351022777, guid: b1577dabe1af1c04ca1d93ce6e6203b3, type: 3}
@@ -1036,6 +934,6 @@ PrefabInstance:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 802394311}
-  - {fileID: 1865849027}
-  - {fileID: 1148580727}
+  - {fileID: 24231401}
+  - {fileID: 297858238}
+  - {fileID: 1615348037}
