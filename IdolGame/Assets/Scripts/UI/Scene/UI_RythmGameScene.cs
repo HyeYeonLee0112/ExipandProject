@@ -55,11 +55,6 @@ public class UI_RythmGameScene : UI_Scene
 
     void UpdateScore(int comboType, int stack)
     {
-/*        // UI가 파괴되었거나 텍스트 컴포넌트가 null인 경우 무시
-        if (this == null || GetText((int)Texts.JudgeText) == null || GetText((int)Texts.ComboText) == null)
-        {
-            return;
-        }*/
 
         GetText((int)Texts.JudgeText).gameObject.SetActive(true);
         GetText((int)Texts.ComboText).gameObject.SetActive(true);

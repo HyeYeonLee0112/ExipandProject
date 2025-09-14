@@ -151,11 +151,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a4f3ffe1e59d3544c9050a2e68a17f5f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Write: 0
-  skipIntro: 1
-  skipTraning: 1
-  skipInputSubject: 1
+  "\uC778\uD2B8\uB85C_\uC2A4\uD0B5": 1
+  "\uD6C8\uB828_\uD654\uBA74_\uD074\uB9AD_\uC2A4\uD0B5": 1
+  "\uC218\uC5C5_\uC785\uB825_\uC77C\uAD04_\uC2A4\uD0B5": 1
   subject: 1
+  "\uB9AC\uB4EC\uAC8C\uC784_\uD14C\uC2A4\uD2B8": 1
+  "\uD14C\uC2A4\uD2B8\uACE1": 0
 --- !u!4 &24231401
 Transform:
   m_ObjectHideFlags: 0
