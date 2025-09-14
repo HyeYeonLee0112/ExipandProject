@@ -111,7 +111,7 @@ public class SubUI_Schedule : UI_Popup
     void ExecuteButtonFunc(PointerEventData e)
     {
         #region 디버깅 편의
-        if (Managers.Instance.skipInputSubject == true)
+        if (Managers.Instance.수업_입력_일괄_스킵 == true)
         {
             Array.Fill( Managers.Game.Subjects, (int)Managers.Instance.subject);
 

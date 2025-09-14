@@ -1,5 +1,4 @@
-﻿using System.Xml.Serialization;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class NoteController : MonoBehaviour
 {
@@ -7,7 +6,7 @@ public class NoteController : MonoBehaviour
 
     public bool isInJudgmentZone = false;
     public bool isRemovedFromQueue = false; // 큐에서 제거되었는지 확인하는 플래그
-    
+
     public float JudgmentTime;
     public int lane;
     public float speed;
@@ -37,13 +36,13 @@ public class NoteController : MonoBehaviour
             return;
 
         cometime = time;
-        Debug.Log($"{cometime} 소요");
+        //Debug.Log($"{cometime} 소요");
         
         //판정 대기
         isInJudgmentZone = true;
 
         //디버깅 용
-        if (GameScene.Test == true)
+        if (Managers.Instance.리듬게임_테스트 == true)
         {
             //판정 대기 상태면 회색 노트로 바꾸기
             ChangeColor(Color.gray); 
@@ -60,10 +59,10 @@ public class NoteController : MonoBehaviour
 
         #region 디버깅
         staytime = time - cometime;
-        Debug.Log($"{staytime} 체류");
+        //Debug.Log($"{staytime} 체류");
 
         //디버깅 용
-        if (GameScene.Test == true)
+        if (Managers.Instance.리듬게임_테스트 == true)
         {
             //판정 탈출 상태면 색 바꾸기
             ChangeColor(Color.blue);
