@@ -41,9 +41,9 @@ public class Define
     public enum Songs
     {
         내꺼야,
-        세븐신스,
         맘마미아,
         슈퍼소닉,
+        날바라바라봐,
 
 
     }

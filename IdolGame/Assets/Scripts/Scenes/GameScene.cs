@@ -37,11 +37,16 @@ public class GameScene : BaseScene
     public String SongName
     {
         get {
+
+            //테스트 모드
+            if (Managers.Instance.리듬게임_테스트 == true)
+                songName = Enum.GetName(typeof(Define.Songs), Managers.Instance.테스트곡);
+
             if (String.IsNullOrEmpty(songName))
                 songName = Enum.GetNames(typeof(Define.Songs))[0];
-                //없으면 내꺼야로 set
+            //없으면 내꺼야로 set
 
-                return songName; }
+            return songName; }
         set { songName = value; }
     }
 
@@ -112,7 +117,7 @@ public class GameScene : BaseScene
 
     void RythmGameReset()
     {
-        Debug.Log("리듬게임RythmGameReset");
+        //Debug.Log("리듬게임RythmGameReset");
 
         //이벤트 구독: 키 입력, 게임 종료
         Managers.Input.KeyAction -= OnRhythmKeyInput;
