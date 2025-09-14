@@ -28,14 +28,19 @@ public class Managers : MonoBehaviour
     #endregion
 
     #region 디버깅 모드 관리
-    //[Header("Data")
-    public bool Write = false;
-    public bool skipIntro; //인트로(스타트씬+캐릭터 선택) 생략
-    public bool skipTraning = true; //트레이닝 개별 클릭 생략
+    [Header("부분 스킵")]
+    public bool 인트로_스킵; //인트로(스타트씬+캐릭터 선택) 생략
+    public bool 훈련_화면_클릭_스킵 = true; //트레이닝 개별 클릭 생략
 
     [Header("스케쥴")]
-    public bool skipInputSubject = true; //수업 선택 생략
+    public bool 수업_입력_일괄_스킵 = true; //수업 선택 생략
     public Define.StatType subject = 0; //수업 일괄 선택
+
+    [Header("리듬게임 테스트")]
+    public bool 리듬게임_테스트 = false;
+    public Define.Songs 테스트곡 = 0; 
+
+
     #endregion
 
     static Action init;
@@ -89,7 +94,6 @@ public class Managers : MonoBehaviour
 
                     scene.AddComponent<GameScene>();
                 }
-
 
                 DontDestroyOnLoad(scene); //삭제 방지
 

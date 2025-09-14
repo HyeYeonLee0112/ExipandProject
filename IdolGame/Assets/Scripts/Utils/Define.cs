@@ -30,12 +30,19 @@ public class Define
         Miss,
     }
 
-    public static string[] RythmGameSongs =
+/*    public static string[] RythmGameSongs =
     {
         null,
         "내꺼야",
             
-    };
+    };*/
+
+    //리듬게임 노래
+    public enum Songs
+    {
+        내꺼야,
+        세븐신스
+    }
 
     public enum Routine
     {
@@ -78,11 +85,11 @@ public class Define
     #region 텍스트
     public static string[] HomeButtonText = 
     {
-            "스케쥴",
-            "능력치",
-            "SNS",
-            $"Stage {Managers.Game.Stage}",
-            $"{Managers.Game.Week}주 차",
+        "스케쥴",
+        "능력치",
+        "SNS",
+        $"Stage {Managers.Game.Stage}",
+        $"{Managers.Game.Week}주 차",
     };
 
     public static readonly string[] StatText = {
@@ -112,7 +119,6 @@ public class Define
         "설정"
     };
 
-    //public const int MAX_ENDING_COUNT = 10;
     #endregion
 
 }
