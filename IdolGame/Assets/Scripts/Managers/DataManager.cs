@@ -43,8 +43,8 @@ public class DataManager
         //데이터 로드
         Characters = LoadData<_CharacterDataLoader>("CharacterData").MakeDict();
         Songs = LoadData<SongDataLoader>("SongData").MakeDict();
-        Stories = LoadData<DialogueDataLoader>("StoryData").MakeDict();
-        //Stories 
+        //혜연: 이전에 아래 코드 실행 결과에 파싱실패가 뜸.
+        //Stories = LoadData<DialogueDataLoader>("StoryData").MakeDict();
     }
 
     public bool Loaded()
@@ -55,8 +55,8 @@ public class DataManager
             return false;
         if (Songs == null)
             return false;
-        if (Stories == null)
-            return false;
+/*        if (Stories == null)
+            return false;*/
 
         if (Managers.Game.DidInitData == false)
             return false;

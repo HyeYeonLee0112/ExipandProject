@@ -113,7 +113,7 @@ public class SubUI_Schedule : UI_Popup
         #region 디버깅 편의
         if (Managers.Instance.수업_입력_일괄_스킵 == true)
         {
-            Array.Fill( Managers.Game.Subjects, (int)Managers.Instance.subject);
+            Array.Fill( Managers.Game.Subjects, (int)Managers.Instance.선택할_수업);
 
             Managers.UI.CloseSceneUI();
             Managers.UI.ShowSceneUI<UI_Training>();

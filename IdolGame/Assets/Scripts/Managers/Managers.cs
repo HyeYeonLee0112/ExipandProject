@@ -34,7 +34,7 @@ public class Managers : MonoBehaviour
 
     [Header("스케쥴")]
     public bool 수업_입력_일괄_스킵 = true; //수업 선택 생략
-    public Define.StatType subject = 0; //수업 일괄 선택
+    public Define.StatType 선택할_수업 = 0; //수업 일괄 선택
 
     [Header("리듬게임 테스트")]
     public bool 리듬게임_테스트 = false;
@@ -84,7 +84,8 @@ public class Managers : MonoBehaviour
             {
                 Sound.Init();
                 Game.Init();
-                Story.Init();
+                //일시적 작동을 위해 주석처리함
+                //Story.Init();
 
                 scene = GameObject.Find("@Scene");
 
