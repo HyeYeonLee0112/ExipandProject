@@ -123,6 +123,9 @@ public class Managers : MonoBehaviour
 
         Debug.Log("데이터 이닛");
         Data.Init(); // 데이터 매니저 초기화 (비동기 로딩)
+        
+        // 웹에서 스토리 데이터 로드
+        StartCoroutine(Data.LoadStoryDataFromWeb());
 
         IsPreloaded = true; // 프리로딩 완료 플래그 설정
         UI.CloseSceneUI();
