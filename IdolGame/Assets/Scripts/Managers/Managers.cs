@@ -55,8 +55,8 @@ public class Managers : MonoBehaviour
 
         //임시적으로 여기에 둠..
         //나중에 게임 로드하는 부분으로 아래 코드 이동 필요할 거 같음
-        PreloadData();
         Init();
+        PreloadData();
 
     }
 
@@ -84,8 +84,7 @@ public class Managers : MonoBehaviour
             {
                 Sound.Init();
                 Game.Init();
-                //일시적 작동을 위해 주석처리함
-                //Story.Init();
+                Story.Init();
 
                 scene = GameObject.Find("@Scene");
 
@@ -123,9 +122,6 @@ public class Managers : MonoBehaviour
 
         Debug.Log("데이터 이닛");
         Data.Init(); // 데이터 매니저 초기화 (비동기 로딩)
-        
-        // 웹에서 스토리 데이터 로드
-        StartCoroutine(Data.LoadStoryDataFromWeb());
 
         IsPreloaded = true; // 프리로딩 완료 플래그 설정
         UI.CloseSceneUI();

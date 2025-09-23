@@ -15,8 +15,8 @@ public class DataManager
 {
     static private SOContainer so;
 
-    private const string googleSheetsBaseUrl =
-        "https://script.google.com/macros/s/AKfycbxEiyQLkjWDytu2-BhtvFv920zSm8Iob9xuks4UEcQurm11md5y07GFGfVaqHxNI1CSxQ/exec?sheet=StoryData";
+    //private const string googleSheetsBaseUrl =
+    //    "";
 
     public StartData Start { get; private set; }
 
@@ -40,9 +40,10 @@ public class DataManager
         //데이터 로드
         Characters = LoadData<_CharacterDataLoader>("CharacterData").MakeDict();
         Songs = LoadData<SongDataLoader>("SongData").MakeDict();
-        
-        // 스토리 데이터는 별도로 로드 (웹 요청은 GameManager에서 호출)
-        Stories = new Dictionary<int, DialogueData>();
+
+        // 스토리 데이터 로드 (StoryData.json 사용, 기존 DialogueDataLoader 재활용)
+        var storyLoader = LoadData<DialogueDataLoader>("StoryData");
+        Stories = storyLoader != null ? storyLoader.MakeDict() : new Dictionary<int, DialogueData>();
     }
 
     public bool Loaded()
@@ -146,56 +147,5 @@ public class DataManager
         }
     }
 
-    // 웹에서 스토리 데이터 로드
-    public IEnumerator LoadStoryDataFromWeb()
-    {
-        string url = $"{googleSheetsBaseUrl}?sheet=StoryData";
-        Debug.Log($"[DataManager] 웹에서 스토리 데이터 로드 시작: {url}");
-
-        using (UnityWebRequest request = UnityWebRequest.Get(url))
-        {
-            yield return request.SendWebRequest();
-
-            if (request.result == UnityWebRequest.Result.Success)
-            {
-                string jsonData = request.downloadHandler.text;
-                Debug.Log($"[DataManager] 웹 응답 받음: {jsonData}");
-
-                try
-                {
-                    // 구글 앱스 스크립트 응답 형식에 맞게 파싱
-                    var response = JsonUtility.FromJson<GoogleSheetsResponse>(jsonData);
-                    if (response.StoryData != null)
-                    {
-                        Stories = new Dictionary<int, DialogueData>();
-                        foreach (var story in response.StoryData)
-                        {
-                            Stories.Add(story.DialogueID, story);
-                        }
-                        Debug.Log($"[DataManager] 스토리 데이터 로드 완료: {Stories.Count}개");
-                    }
-                    else
-                    {
-                        Debug.LogError("[DataManager] StoryData가 null입니다.");
-                    }
-                }
-                catch (Exception e)
-                {
-                    Debug.LogError($"[DataManager] 스토리 데이터 파싱 실패: {e.Message}");
-                }
-            }
-            else
-            {
-                Debug.LogError($"[DataManager] 웹 요청 실패: {request.error}");
-            }
-        }
-    }
-
-    // 구글 앱스 스크립트 응답 형식
-    [System.Serializable]
-    public class GoogleSheetsResponse
-    {
-        public DialogueData[] StoryData;
-    }
 
     }

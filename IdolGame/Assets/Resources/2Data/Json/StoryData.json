@@ -1,152 +1,171 @@
 {
     "data": [
         {
-            "ID": 1001,
-            "characterStr": "",
-            "background": "",
-            "branchID": "",
-            "kor": "적막으로 가득했던 무대에 웅장한 음악이 울려퍼지기 시작한다."
+            "DialogueID": 1001,
+            "Character": "",
+            "Dialogue": "적막으로 가득했던 무대에 웅장한 음악이 울려퍼지기 시작한다.",
+            "Reaction": "",
+            "Effect": "",
+            "IsEnding": ""
         },
         {
-            "ID": 1002,
-            "characterStr": "",
-            "background": "",
-            "branchID": "",
-            "kor": "거대한 스크린 위로 육각형 문양이 떠오르고, 이내 새 시작을 알리는 로고가 형성된다."
+            "DialogueID": 1002,
+            "Character": "",
+            "Dialogue": "거대한 스크린 위로 육각형 문양이 떠오르고, 이내 새 시작을 알리는 로고가 형성된다.",
+            "Reaction": "",
+            "Effect": "",
+            "IsEnding": ""
         },
         {
-            "ID": 1003,
-            "characterStr": "",
-            "background": "",
-            "branchID": "",
-            "kor": "세상은 늘 새로운 빛을 갈망했다."
+            "DialogueID": 1003,
+            "Character": "",
+            "Dialogue": "세상은 늘 새로운 빛을 갈망했다.",
+            "Reaction": "",
+            "Effect": "",
+            "IsEnding": ""
         },
         {
-            "ID": 1004,
-            "characterStr": "",
-            "background": "",
-            "branchID": "",
-            "kor": "완벽함을 추구하는 여섯 개의 별과, 그 조화가 자아내는 궁극의 반짝임."
+            "DialogueID": 1004,
+            "Character": "",
+            "Dialogue": "완벽함을 추구하는 여섯 개의 별과, 그 조화가 자아내는 궁극의 반짝임.",
+            "Reaction": "",
+            "Effect": "",
+            "IsEnding": ""
         },
         {
-            "ID": 1005,
-            "characterStr": "",
-            "background": "",
-            "branchID": "",
-            "kor": "바로 이곳───EXIPAND PROJECT에서, 당신이 그려오던 빛이 완성될 것이다."
+            "DialogueID": 1005,
+            "Character": "",
+            "Dialogue": "바로 이곳───EXIPAND PROJECT에서, 당신이 그려오던 빛이 완성될 것이다.",
+            "Reaction": "",
+            "Effect": "",
+            "IsEnding": ""
         },
         {
-            "ID": 1006,
-            "characterStr": "",
-            "background": "",
-            "branchID": "",
-            "kor": "어두웠던 무대에 조명이 비춰지고, 한 사람의 모습이 보인다."
+            "DialogueID": 1006,
+            "Character": "",
+            "Dialogue": "어두웠던 무대에 조명이 비춰지고, 한 사람의 모습이 보인다.",
+            "Reaction": "",
+            "Effect": "",
+            "IsEnding": ""
         },
         {
-            "ID": 1007,
-            "characterStr": "MC",
-            "background": "",
-            "branchID": "",
-            "kor": "안녕하십니까, 국민 프로듀서 여러분! 여러분을 대신해 국민 프로듀서 대표를 맡게 된 나유성입니다."
+            "DialogueID": 1007,
+            "Character": "MC",
+            "Dialogue": "안녕하십니까, 국민 프로듀서 여러분! 여러분을 대신해 국민 프로듀서 대표를 맡게 된 나유성입니다.",
+            "Reaction": "",
+            "Effect": "",
+            "IsEnding": ""
         },
         {
-            "ID": 1008,
-            "characterStr": "MC",
-            "background": "",
-            "branchID": "",
-            "kor": "이 자리에 여러분과 함께하게 되어 매우 영광입니다."
+            "DialogueID": 1008,
+            "Character": "MC",
+            "Dialogue": "이 자리에 여러분과 함께하게 되어 매우 영광입니다.",
+            "Reaction": "",
+            "Effect": "",
+            "IsEnding": ""
         },
         {
-            "ID": 1009,
-            "characterStr": "MC",
-            "background": "",
-            "branchID": "",
-            "kor": "지금 이곳에는 66명의 원석들이 함께하고 있습니다."
+            "DialogueID": 1009,
+            "Character": "MC",
+            "Dialogue": "지금 이곳에는 66명의 원석들이 함께하고 있습니다.",
+            "Reaction": "",
+            "Effect": "",
+            "IsEnding": ""
         },
         {
-            "ID": 1010,
-            "characterStr": "MC",
-            "background": "",
-            "branchID": "",
-            "kor": "이 수많은 원석들은, 지금부터 서로 부딪혀가며 더욱 자신을 연마할 것입니다."
+            "DialogueID": 1010,
+            "Character": "MC",
+            "Dialogue": "이 수많은 원석들은, 지금부터 서로 부딪혀가며 더욱 자신을 연마할 것입니다.",
+            "Reaction": "",
+            "Effect": "",
+            "IsEnding": ""
         },
         {
-            "ID": 1011,
-            "characterStr": "MC",
-            "background": "",
-            "branchID": "",
-            "kor": "그리고 이중에서 가장 완벽한 반짝임을 이뤄내는 6명만이 최종 멤버로 데뷔할 수 있습니다."
+            "DialogueID": 1011,
+            "Character": "MC",
+            "Dialogue": "그리고 이중에서 가장 완벽한 반짝임을 이뤄내는 6명만이 최종 멤버로 데뷔할 수 있습니다.",
+            "Reaction": "",
+            "Effect": "",
+            "IsEnding": ""
         },
         {
-            "ID": 1012,
-            "characterStr": "MC",
-            "background": "",
-            "branchID": "",
-            "kor": "6명이라는 숫자에서 예상하셨듯, 이 EXIPAND PROJECT의 핵심은 바로 육각형입니다."
+            "DialogueID": 1012,
+            "Character": "MC",
+            "Dialogue": "6명이라는 숫자에서 예상하셨듯, 이 EXIPAND PROJECT의 핵심은 바로 육각형입니다.",
+            "Reaction": "",
+            "Effect": "",
+            "IsEnding": ""
         },
         {
-            "ID": 1013,
-            "characterStr": "MC",
-            "background": "",
-            "branchID": "",
-            "kor": "보컬, 랩, 댄스, 표현력, 비주얼, 인성까지."
+            "DialogueID": 1013,
+            "Character": "MC",
+            "Dialogue": "보컬, 랩, 댄스, 표현력, 비주얼, 인성까지.",
+            "Reaction": "",
+            "Effect": "",
+            "IsEnding": ""
         },
         {
-            "ID": 1014,
-            "characterStr": "MC",
-            "background": "",
-            "branchID": "",
-            "kor": "이 여섯 가지 중 그 무엇도 빠지지 않는 완벽한 아이돌을 여러분의 손으로 만들어 주세요."
+            "DialogueID": 1014,
+            "Character": "MC",
+            "Dialogue": "이 여섯 가지 중 그 무엇도 빠지지 않는 완벽한 아이돌을 여러분의 손으로 만들어 주세요.",
+            "Reaction": "",
+            "Effect": "",
+            "IsEnding": ""
         },
         {
-            "ID": 1015,
-            "characterStr": "MC",
-            "background": "",
-            "branchID": "",
-            "kor": "자, 국민 프로듀서 여러분. 여러분을 기다리는 원석들과 만날 준비는 되셨나요?"
+            "DialogueID": 1015,
+            "Character": "MC",
+            "Dialogue": "자, 국민 프로듀서 여러분. 여러분을 기다리는 원석들과 만날 준비는 되셨나요?",
+            "Reaction": "",
+            "Effect": "",
+            "IsEnding": ""
         },
         {
-            "ID": 1016,
-            "characterStr": "",
-            "background": "",
-            "branchID": "",
-            "kor": "화면이 전환되고 큰 숫자가 나타나 카운트다운을 시작한다."
+            "DialogueID": 1016,
+            "Character": "",
+            "Dialogue": "화면이 전환되고 큰 숫자가 나타나 카운트다운을 시작한다.",
+            "Reaction": "",
+            "Effect": "",
+            "IsEnding": ""
         },
         {
-            "ID": 1017,
-            "characterStr": "",
-            "background": "",
-            "branchID": "",
-            "kor": "5, 4, 3, 2, 1───"
+            "DialogueID": 1017,
+            "Character": "",
+            "Dialogue": "5, 4, 3, 2, 1───",
+            "Reaction": "",
+            "Effect": "",
+            "IsEnding": ""
         },
         {
-            "ID": 1018,
-            "characterStr": "MC",
-            "background": "",
-            "branchID": "",
-            "kor": "국민 프로듀서 여러분, 그리고 여섯 개의 별이 될 연습생 여러분!"
+            "DialogueID": 1018,
+            "Character": "MC",
+            "Dialogue": "국민 프로듀서 여러분, 그리고 여섯 개의 별이 될 연습생 여러분!",
+            "Reaction": "",
+            "Effect": "",
+            "IsEnding": ""
         },
         {
-            "ID": 1019,
-            "characterStr": "MC",
-            "background": "",
-            "branchID": "",
-            "kor": "드디어 EXIPAND PROJECT의 막이 올랐습니다!"
+            "DialogueID": 1019,
+            "Character": "MC",
+            "Dialogue": "드디어 EXIPAND PROJECT의 막이 올랐습니다!",
+            "Reaction": "",
+            "Effect": "",
+            "IsEnding": ""
         },
         {
-            "ID": 1020,
-            "characterStr": "",
-            "background": "",
-            "branchID": "",
-            "kor": "거대한 문이 열리고, 각 소속사별 연습생들이 차례로 입장한다."
+            "DialogueID": 1020,
+            "Character": "",
+            "Dialogue": "거대한 문이 열리고, 각 소속사별 연습생들이 차례로 입장한다.",
+            "Reaction": "",
+            "Effect": "",
+            "IsEnding": ""
         },
         {
-            "ID": 1021,
-            "characterStr": "",
-            "background": "",
-            "branchID": "",
-            "kor": "그중에서도 당신의 시선을 끄는 연습생은───"
+            "DialogueID": 1021,
+            "Character": "",
+            "Dialogue": "",
+            "Reaction": "",
+            "Effect": "",
+            "IsEnding": ""
         }
-       
-    ]
-}
+    ]}

@@ -4,13 +4,27 @@ using UnityEngine.EventSystems;
 
 public class UI_Ranking : UI_Scene
 {
+    #region Enum
     enum Btns {
         SkipButton,
     }
+    enum GameObjects
+    {
+        CharacterObj,
+    }
+
+    enum Trans
+    { 
+        DebutTransform,
+        OtherTransform,
+    }
+    #endregion
 
     public override bool Init()
     {
         Bind<Button>(typeof(Btns));
+        Bind<GameObject>(typeof(GameObjects));
+        Bind<Transform>(typeof(Trans));
         AddUIEvent(GetButton((int)Btns.SkipButton).gameObject, OnClickSkip);
         return true;
     }

@@ -50,13 +50,14 @@ public class UI_StoryScene : UI_Scene
 
     System.Collections.IEnumerator WaitForDataAndShowStory()
     {
-        // DataManager가 초기화될 때까지 대기
-        while (Managers.Data.Start == null)
+        while (Managers.Data.Start == null ||
+               Managers.Data.Stories == null ||
+               Managers.Data.Stories.Count == 0 ||
+               Managers.Story == null ||
+               Managers.Data.Stories.ContainsKey(Managers.Story.startID) == false)
         {
             yield return null;
         }
-
-        //Debug.Log("[UI_StoryScene] 데이터 로딩 완료, 스토리 표시 시작");
         ShowCurrentStory();
     }
 
