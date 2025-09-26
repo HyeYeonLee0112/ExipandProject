@@ -1,8 +1,6 @@
 ﻿using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Networking;
 
 public interface ILoader<Key, Value>
 {
@@ -13,10 +11,6 @@ public interface ILoader<Key, Value>
 
 public class DataManager  
 {
-    static private SOContainer so;
-
-    //private const string googleSheetsBaseUrl =
-    //    "";
 
     public StartData Start { get; private set; }
 

@@ -4,7 +4,7 @@ using System.Collections.Generic;
 
 public class StoryManager
 {
-    // 대화 시스템 변수
+    //  ㅽ 蹂
     public int startID = 1001;
     public int curID;
     private int _lastID;
@@ -19,10 +19,10 @@ public class StoryManager
     public void Init()
     {
         curID = startID;
-        Debug.Log($"[StoryManager] 초기화 완료 - 시작 ID: {startID}");
+        Debug.Log($"[StoryManager] 珥湲고 猷 -  ID: {startID}");
     }
 
-    // 현재 대화 라인 프로퍼티
+    //   쇱 濡쇳
     public DialogueData Line
     {
         get
@@ -31,14 +31,14 @@ public class StoryManager
                 Managers.Data.Stories.TryGetValue(curID, out var dlg))
                 return dlg;
 
-            Debug.LogWarning($"대화 데이터[{curID}] 없음 → 기본 1001 시도");
+            Debug.LogWarning($" 곗댄[{curID}]   湲곕낯 1001 ");
             curID = 1001;
 
             if (Managers.Data.Stories != null &&
                 Managers.Data.Stories.TryGetValue(curID, out var fallback))
                 return fallback;
 
-            Debug.LogWarning("[StoryManager] 기본 1001도 없음. 스토리 데이터/키 확인 필요");
+            Debug.LogWarning("[StoryManager] 湲곕낯 1001 . ㅽ由 곗댄/  ");
             return null;
         }
     }
@@ -56,40 +56,28 @@ public class StoryManager
         get { return (Managers.Data.Stories.ContainsKey(curID) == false); }
     }
 
-    // 스토리가 끝나면 false 반환
+    // ㅽ由ш 硫 false 諛
     public bool NextLine()
     {
-        //didBranchStart = false; // 분기 스토리 시작했는지 체크(나중에 UI에서 사용할 예정...)
 
-        // 분기가 발생하지 않은 경우
+        // 遺湲곌 諛吏  寃쎌
         //if (hasBranched == false)
         
             ++curID;
             if (didStoryEnd == true)
             {
-                //// 분기 스토리 끝
+                //// 遺湲 ㅽ由 
                 //if (isBranch == true)
                 //{
-                //    isBranch = false; // 분기 종료
+                //    isBranch = false; // 遺湲 醫猷
                 //    curID = lastID + 1;
                 //}
 
                 {
-                    Debug.LogWarning($"스토리 끝 : {curID}");
+                    Debug.LogWarning($"ㅽ由  : {curID}");
                     return false;
                 }
-            }
         
-        // 분기 발생한 경우
-        //else
-        //{
-        //    lastID = curID;
-        //    //BranchEffect();
-        //    ++curID;
-        //    Debug.LogWarning($"분기 발생 : {lastID}");
-        //    //isBranch = true; // 분기 시작
-        //    //didBranchStart = true; // 분기 시작했으므로 UI에서 분기 선택지 표시하도록 신호 보내기
-        //}
 
         return true;
     }
