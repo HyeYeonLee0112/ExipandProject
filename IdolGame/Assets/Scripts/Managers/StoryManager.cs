@@ -4,11 +4,7 @@ using System.Collections.Generic;
 
 public class StoryManager
 {
-    // ½ºÅä¸® µ¥ÀÌÅÍ °ü·Ã
-    private List<StoryData> storyList = new List<StoryData>();
-    private int storyIndex = 0;
-
-    // ºĞ±â ½Ã½ºÅÛ °ü·Ã
+    // ÂŒÂ€Â™Â” Â‹ÂœÂŠã…½Â…Âœ è¹‚Â€ÂˆÂ˜
     public int startID = 1001;
     public int curID;
     private int _lastID;
@@ -22,92 +18,37 @@ public class StoryManager
 
     public void Init()
     {
-        //Debug.Log("[StoryManager] ÃÊ±âÈ­ ½ÃÀÛ");
         curID = startID;
-        LoadStoryData();
-        Reset();
-        //Debug.Log($"[StoryManager] ÃÊ±âÈ­ ¿Ï·á - ½ºÅä¸® °³¼ö: {storyList.Count}");
+        Debug.Log($"[StoryManager] ç¥Âˆæ¹²ê³ Â™Â” Â™Â„çŒ·ÂŒ - Â‹ÂœÂÂ‘ ID: {startID}");
     }
 
-    void LoadStoryData()
-    {
-        //Debug.Log("[StoryManager] ½ºÅä¸® µ¥ÀÌÅÍ ·Îµù ½ÃÀÛ");
-        TextAsset jsonFile = Managers.Resource.Load<TextAsset>("2Data/Json/StoryData");
-        if (jsonFile != null)
-        {
-            Debug.Log($"[StoryManager] JSON ÆÄÀÏ ·Îµå ¼º°ø: {jsonFile.text.Length} ¹®ÀÚ");
-            StoryDataList loaded = JsonUtility.FromJson<StoryDataList>(jsonFile.text);
-            storyList = loaded.data;
-            Debug.Log($"[StoryManager] ½ºÅä¸® µ¥ÀÌÅÍ ·Îµå ¿Ï·á: {storyList.Count}°³");
-
-            //if (storyList.Count > 0)
-            //{
-            //    Debug.Log($"[StoryManager] Ã¹ ¹øÂ° ½ºÅä¸®: {storyList[0].kor}");
-            //}
-        }
-        else
-        {
-            Debug.LogError("[StoryManager] StoryData.json ÆÄÀÏÀ» Ã£À» ¼ö ¾ø½À´Ï´Ù!");
-        }
-    }
-
-    public StoryData GetCurrentStory()
-    {
-        //Debug.Log($"[StoryManager] GetCurrentStory È£Ãâ - storyIndex: {storyIndex}, storyList.Count: {storyList.Count}");
-
-        if (storyList == null || storyList.Count == 0)
-        {
-            Debug.LogError("[StoryManager] storyList°¡ ºñ¾îÀÖ½À´Ï´Ù!");
-            return null;
-        }
-
-        if (storyIndex < storyList.Count)
-        {
-            StoryData story = storyList[storyIndex];
-            //Debug.Log($"[StoryManager] ÇöÀç ½ºÅä¸®: {story.kor}");
-            return story;
-        }
-        Debug.LogWarning($"[StoryManager] ½ºÅä¸® ÀÎµ¦½º°¡ ¹üÀ§¸¦ ¹ş¾î³² - storyIndex: {storyIndex}, storyList.Count: {storyList.Count}");
-        return null;
-    }
-
-    public bool NextStory()
-    {
-        storyIndex++;
-        //Debug.Log($"[StoryManager] NextStory - »õ·Î¿î ÀÎµ¦½º: {storyIndex}");
-        return storyIndex < storyList.Count;
-    }
-
-    public void Reset()
-    {
-        storyIndex = 0;
-        //Debug.Log($"[StoryManager] ½ºÅä¸® ÀÎµ¦½º ¸®¼Â - storyIndex: {storyIndex}");
-    }
-
-    // ±âÁ¸ ºĞ±â ½Ã½ºÅÛ ¸Ş¼­µåµé
+    // Â˜Â„Â ÂŒÂ€Â™Â” Âì‡±Â Â”Â„æ¿¡ÂœÂì‡³Â‹
     public DialogueData Line
     {
         get
         {
-            try
-            {
-                return Managers.Data.Stories[curID];
-            }
-            catch (Exception e)
-            {
-                Debug.LogWarning($"´ëÈ­ µ¥ÀÌÅÍ[{curID}]¸¦ Ã£À» ¼ö ¾ø¾î ÀÓ½Ã ´ëÈ­[1001]·Î ÀÌµ¿ \n {e}");
-                curID = 1001;
-                return Managers.Data.Stories[curID];
-            }
+            if (Managers.Data.Stories != null &&
+                Managers.Data.Stories.TryGetValue(curID, out var dlg))
+                return dlg;
+
+            Debug.LogWarning($"ÂŒÂ€Â™Â” Âê³—ÂëŒ„Â„[{curID}] Â—Â†ÂÂŒ Â†Â’ æ¹²ê³•ë‚¯ 1001 Â‹ÂœÂ„");
+            curID = 1001;
+
+            if (Managers.Data.Stories != null &&
+                Managers.Data.Stories.TryGetValue(curID, out var fallback))
+                return fallback;
+
+            Debug.LogWarning("[StoryManager] æ¹²ê³•ë‚¯ 1001Â„ Â—Â†ÂÂŒ. ÂŠã…½Â†ç”± Âê³—ÂëŒ„Â„/Â‚ Â™Â•Â Â•Â„ÂšÂ”");
+            return null;
         }
     }
 
-    private bool hasBranched
-    {
-        get { return (Line.branchID != 0); }
-    }
+    //private bool hasBranched
+    //{
+    //    get { return (!string.IsNullOrEmpty(Line.Effect)); }
+    //}
 
-    private bool isBranch = false;
+    //private bool isBranch = false;
     bool didSuccess;
 
     private bool didStoryEnd
@@ -115,70 +56,29 @@ public class StoryManager
         get { return (Managers.Data.Stories.ContainsKey(curID) == false); }
     }
 
-    // ½ºÅä¸®ÀÇ ¸¶Áö¸·±îÁö °¡¸é false ¹İÈ¯
+    // ÂŠã…½Â†ç”±ÑˆÂ€ ÂÂÂ‚Â˜ï§ false è«›Â˜Â™Â˜
     public bool NextLine()
     {
-        //didBranchStart = false; // ºĞ±â ½ºÅä¸® ½ÃÀÛÇÑ°ÇÁö Ã¼Å©(Áö¿ìÁö ¸¶¶ó ¤©¤·...)
 
-        // ºĞ±â°¡ ¾È°¥¸®´Â °æ¿ì
-        if (hasBranched == false)
-        {
+        // éºÂ„æ¹²ê³ŒÂ€ è«›ÂœÂƒÂÂ•Â˜ï§Â€ Â•ÂŠÂÂ€ å¯ƒìŒÂš
+        //if (hasBranched == false)
+        
             ++curID;
             if (didStoryEnd == true)
             {
-                // ºĞ±â ½ºÅä¸® Á¾·á
-                if (isBranch == true)
+                //// éºÂ„æ¹² ÂŠã…½Â†ç”± ÂÂ
+                //if (isBranch == true)
+                //{
+                //    isBranch = false; // éºÂ„æ¹² é†«Â…çŒ·ÂŒ
+                //    curID = lastID + 1;
+                //}
+
                 {
-                    isBranch = false; // ºê·£Ä¡ Å»Ãâ
-                    curID = lastID + 1;
-                }
-                // ÀÏ¹İ ½ºÅä¸® Á¾·á
-                else
-                {
-                    Debug.LogWarning($"½ºÅä¸® Á¾·á : {curID}");
+                    Debug.LogWarning($"ÂŠã…½Â†ç”± ÂÂ : {curID}");
                     return false;
                 }
-            }
-        }
+        
 
         return true;
     }
-
-
-    /*    private void applyEffect(EffectData effect)
-        {
-            curID = effect.nextDialogue;
-            startID = effect.nextStory;
-            Debug.Log($"{startID}: {effect.nextStory}");
-            int stat1= effect.stat1;
-
-            UI_BranchNotice.SetInfo(stat1, Managers.Game.stats[stat1], effect.effect1, didSuccess);
-
-            if (stat1 <= (int)Define.stat.yeoksahak)
-            {
-                Managers.Game.stats[stat1] += effect.effect1;
-            }
-
-
-        }*/
-
-
-
-}
-
-// µ¥ÀÌÅÍ Å¬·¡½ºµé
-[System.Serializable]
-public class StoryData
-{
-    public int ID;
-    public string characterStr;
-    public string background;
-    public string branchID;
-    public string kor;
-}
-
-[System.Serializable]
-public class StoryDataList
-{
-    public List<StoryData> data;
 }

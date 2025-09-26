@@ -11,10 +11,6 @@ public interface ILoader<Key, Value>
 
 public class DataManager  
 {
-/*    static private SOContainer so;
-
-    private const string googleSheetsBaseUrl =
-        "https://script.google.com/macros/s/AKfycbxEiyQLkjWDytu2-BhtvFv920zSm8Iob9xuks4UEcQurm11md5y07GFGfVaqHxNI1CSxQ/exec";*/
 
     public StartData Start { get; private set; }
 
@@ -30,7 +26,6 @@ public class DataManager
 
     public void Init()
     {
-
         Debug.Log("데이터 이닛 시작");
 
         TextAsset _textAsset = Managers.Resource.Load<TextAsset>($"{JsonPath}/StartData");
@@ -39,8 +34,10 @@ public class DataManager
         //데이터 로드
         Characters = LoadData<_CharacterDataLoader>("CharacterData").MakeDict();
         Songs = LoadData<SongDataLoader>("SongData").MakeDict();
-        //혜연: 이전에 아래 코드 실행 결과에 파싱실패가 뜸.
-        //Stories = LoadData<DialogueDataLoader>("StoryData").MakeDict();
+
+        // 스토리 데이터 로드 (StoryData.json 사용, 기존 DialogueDataLoader 재활용)
+        var storyLoader = LoadData<DialogueDataLoader>("StoryData");
+        Stories = storyLoader != null ? storyLoader.MakeDict() : new Dictionary<int, DialogueData>();
     }
 
     public bool Loaded()
@@ -51,8 +48,8 @@ public class DataManager
             return false;
         if (Songs == null)
             return false;
-/*        if (Stories == null)
-            return false;*/
+        if (Stories == null)
+            return false;
 
         if (Managers.Game.DidInitData == false)
             return false;
@@ -144,30 +141,5 @@ public class DataManager
         }
     }
 
-    /*IEnumerator SaveSheetToJson(string sheetName)
-    {
-        string url = googleSheetsBaseUrl + "?sheet=" + sheetName;
-        UnityWebRequest request = UnityWebRequest.Get(url);
 
-        yield return request.SendWebRequest();
-
-        if (request.result != UnityWebRequest.Result.Success)
-        {
-            Debug.LogError($"[DataManager] {sheetName} 로드 실패: {request.error}");
-            yield break;
-        }
-
-        string jsonData = request.downloadHandler.text;
-
-        if (string.IsNullOrEmpty(jsonData))
-        {
-            Debug.LogError($"[DataManager] {sheetName} 로드 실패: 데이터 없음");
-            yield break;
-        }
-
-        string path = Path.Combine(Application.dataPath, $"Resources/{JsonPath}/{sheetName}.json"); // 저장 경로
-        File.WriteAllText(path, jsonData); // 로컬 파일 저장
-        Debug.Log($"[DataManager] {sheetName} 저장 완료: {path}");
-
-    }*/
-}
+    }
