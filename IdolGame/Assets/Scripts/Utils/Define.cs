@@ -35,9 +35,9 @@ public class Define
     //리듬게임 노래
     public enum Songs
     {
-        내꺼야,
-        맘마미아,
+        내꺼야 = 1,
         슈퍼소닉,
+        맘마미아,
         날바라바라봐,
 
 

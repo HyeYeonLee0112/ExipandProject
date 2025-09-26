@@ -45,21 +45,9 @@ public class GameScene : BaseScene
     }
     float noteSpeed = 6f; //노트 이동 속도 (NoteController와 동일)
     float requiredTiming = 1.425f; //노트가 바에 도착하는데 걸리는 시간 (한 번만 계산)
-
-    static int songID = 0;
-    static String songName;
-    static public String SongName
+    static public string SongName
     {
-        get {
-
-            //테스트 모드
-            if (Managers.Instance.리듬게임_테스트 == true)
-                songName = Enum.GetName(typeof(Define.Songs), Managers.Instance.테스트곡);
-
-            songName = Enum.GetNames(typeof(Define.Songs))[songID];
-
-            return songName; }
-        set { songName = value; }
+        get { return Managers.Game.SongName; }
     }
 
     static SongData song;
@@ -67,7 +55,7 @@ public class GameScene : BaseScene
     {
         get
         {
-            Managers.Data.Songs.TryGetValue(songID , out song);
+            Managers.Data.Songs.TryGetValue(Managers.Game.SongID , out song);
             return song;
         }
     }
@@ -87,17 +75,17 @@ public class GameScene : BaseScene
         if(!base.Init())
             return false;
 
-        StartCoroutine(CoWaitLoad());
-
         RythmInitAction -= RythmGameReset;
         RythmInitAction += RythmGameReset;
 
         if (Managers.Instance.리듬게임_테스트 == true)
         {
             isEnd = false;
-            RythmInitAction.Invoke();
 
-            return true;
+            Managers.Game.SongID = (int)Managers.Instance.테스트곡; // enum은 0부터 시작하므로 +1
+            Debug.Log($"테스트할 경연곡: {Managers.Game.SongName} (ID: {Managers.Game.SongID})");
+            RythmInitAction.Invoke(); //데이터 로드
+
         }
 
         return true;
@@ -130,7 +118,6 @@ public class GameScene : BaseScene
         if (Managers.Instance.리듬게임_테스트 == true)
         {
             isEnd = false;
-
             yield break;
         }
 
@@ -191,7 +178,7 @@ public class GameScene : BaseScene
         }
         else
         {
-            Debug.LogWarning($"노트 데이터 로드 실패: {songName}");
+            Debug.LogWarning($"노트 데이터 로드 실패: {SongName}");
             notes = new List<NoteData>();
         }
         #endregion
@@ -234,20 +221,6 @@ public class GameScene : BaseScene
         }*/
         #endregion
 
-        #region 개발 모드 시 개발 모드 적용
-        if (Managers.Instance.리듬게임_테스트 == true)
-        {
-
-            //1. 리듬게임 모드
-            Managers.Game.Routine = (int)Define.Routine.RythmGame;
-            //2. 경연곡 직접 고르기
-            songName = Managers.Instance.테스트곡.ToString();
-
-        }
-        else
-            songName = Managers.Game.SongName;
-
-        #endregion
 
         #region 데이터 초기화
         numsOfNote = 0;
@@ -284,7 +257,7 @@ public class GameScene : BaseScene
 
     void PlaySong()
     {
-        string path = $"Song/{songName}";
+        string path = $"Song/{SongName}";
         bool success = Managers.Sound.Play(path, Define.Sound.Bgm);
         if (!success)
         {
@@ -292,7 +265,7 @@ public class GameScene : BaseScene
             Managers.Sound.Play($"Song/내꺼야", Define.Sound.Bgm);
         }
 
-        Debug.Log($"{songName} 재생: {success}");
+        Debug.Log($"{SongName} 재생: {success}");
 
 
     }

@@ -47,7 +47,7 @@ public class UI_RGResult : UI_Scene
             Get<TextMeshProUGUI>(i).text = $"{GameScene.comboArr[i]:N0}";
 
         Get<TextMeshProUGUI>((int)Texts.SongNameTxt).text = 
-            $"{Managers.Game.Stage}차 경연\n{GameScene.SongName}";
+            $"{Managers.Game.Stage}차 경연\n{Managers.Game.SongName}";
 
         Get<TextMeshProUGUI>((int)Texts.ScoreText).text = 
             $"현장 투표수\n{GameScene.Score} 표";

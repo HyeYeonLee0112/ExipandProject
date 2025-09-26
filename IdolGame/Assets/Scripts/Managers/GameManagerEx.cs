@@ -1,16 +1,6 @@
 ﻿using System;
 using System.IO;
 using UnityEngine;
-using UnityEngine.TextCore.Text;
-
-[Serializable]
-public enum Record
-{
-    //커스터마이징 필요
-    None,
-    Uncheck,
-    Done
-}
 
 [Serializable]
 public class GameData{
@@ -27,7 +17,8 @@ public class GameData{
     
     public _CharacterData Character;
 
-    public string SongName;
+    public int songID = 1; 
+    
 
 }
 
@@ -102,10 +93,20 @@ public class GameManagerEx
         set { _gameData.stress = value; }
     }
 
+    public int SongID
+    {
+        get { return _gameData.songID; }
+
+        set { _gameData.songID = value; }
+    }
+
     public String SongName
     {
-        get { return _gameData.SongName; }
-        set { _gameData.SongName = value; }
+        get
+        {
+            Debug.Log($"현재 경연곡: {Managers.Data.Songs[_gameData.songID].Name}");
+            return Managers.Data.Songs[_gameData.songID].Name; 
+        }
     }
 
     public _CharacterData Character
@@ -312,13 +313,21 @@ public class GameManagerEx
         for (int stat = 0; stat < Stats.Length; stat++)
         {
             //곡의 시너지 능력치는 가중치 1.5배해서 더해줌
-            if ((int)GameScene.Song.Stat1Enum == stat)
+            if (GameScene.Song != null && (
+                //능력치 1이거나 능력치 2이거나
+                (GameScene.Song.Stat1Enum != null 
+                && (int)GameScene.Song.Stat1Enum == stat)
+                || ( GameScene.Song.Stat2Enum != null 
+                && (int)GameScene.Song.Stat2Enum == stat)
+                ))
                 avgStat += 1.5f * Stats[stat];
             else
                 avgStat += Stats[stat];
         }
+        Debug.Log($"능력치 합:{avgStat}");
         avgStat /= Stats.Length;
         Debug.Log($"평균 능력치:{avgStat}");
+
 
         //2. 평균 능력치 기댓값 * 리듬게임 점수
         benefit += (GameScene.Score * avgStat); //능력 점수 적용

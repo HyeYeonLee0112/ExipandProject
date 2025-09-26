@@ -12,23 +12,23 @@ public class SongData
     public string Stat2;
 
 
-    [NonSerialized] public Define.Concept ConceptEnum;
-    [NonSerialized] public Define.StatType Stat1Enum;
-    [NonSerialized] public Define.StatType Stat2Enum;
+    [NonSerialized] public Define.Concept? ConceptEnum;
+    [NonSerialized] public Define.StatType? Stat1Enum;
+    [NonSerialized] public Define.StatType? Stat2Enum;
 
     public void ParseEnums()
     {
-        // Concept 필드가 비어있거나 잘못된 값인 경우 기본값 사용
-        if (string.IsNullOrEmpty(Concept) || !Enum.TryParse<Define.Concept>(Concept, out Define.Concept ConceptEnum))
-            ConceptEnum = Define.Concept.Fresh; // 기본값으로 Fresh 설정
+        // Concept 필드 파싱
+        if (!string.IsNullOrEmpty(Concept) && Enum.TryParse<Define.Concept>(Concept, out Define.Concept conceptEnum))
+            ConceptEnum = conceptEnum;
 
         // Stat1 필드 파싱
-        if (string.IsNullOrEmpty(Stat1) || !Enum.TryParse<Define.StatType>(Stat1, out Define.StatType Stat1Enum))
-            Stat1Enum = Define.StatType.Vocal; // 기본값으로 Vocal 설정
+        if (!string.IsNullOrEmpty(Stat1) && Enum.TryParse<Define.StatType>(Stat1, out Define.StatType stat1Enum))
+            Stat1Enum = stat1Enum;
 
         // Stat2 필드 파싱
-        if (string.IsNullOrEmpty(Stat2) || !Enum.TryParse<Define.StatType>(Stat2, out Define.StatType Stat2Enum))
-            Stat2Enum = Define.StatType.Dance; // 기본값으로 Dance 설정
+        if (!string.IsNullOrEmpty(Stat2) && Enum.TryParse<Define.StatType>(Stat2, out Define.StatType stat2Enum))
+            Stat2Enum = stat2Enum;
 
     }
 }

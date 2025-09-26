@@ -24,9 +24,9 @@ public class _CharacterData
     public void ParseEnums()
     {
         
-        Enum.TryParse<Define.Characters>(Name, out Define.Characters NameEnum);
-        Enum.TryParse<Define.Characters>(Stat1, out Define.Characters Stat1Enum);
-        Enum.TryParse<Define.Characters>(Stat2, out Define.Characters Stat2Enum);
+        Enum.TryParse(Name, out Define.Characters NameEnum);
+        Enum.TryParse(Stat1, out Define.Characters Stat1Enum);
+        Enum.TryParse(Stat2, out Define.Characters Stat2Enum);
 
     }
 }
