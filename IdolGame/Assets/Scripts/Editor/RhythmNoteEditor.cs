@@ -33,7 +33,10 @@ public class RhythmNoteEditor : EditorWindow
     private float noteViewerHeight = 300f; // 노트 뷰어 높이
     private float noteViewerZoom = 1f; // 노트 뷰어 줌 레벨
     private Rect noteViewerRect; // 노트 뷰어 영역
-
+    
+    // 현재 로드된 JSON 파일 정보
+    private string currentJsonFileName = ""; // 현재 로드된 JSON 파일명
+ 
 
     
     [MenuItem("Tools/리듬 노트 에디터")]
@@ -47,6 +50,9 @@ public class RhythmNoteEditor : EditorWindow
         // 에디터 창이 열릴 때 기본 설정 로드
         LoadDefaultAudioAndPattern();
         LoadBPMFromSongData();
+        
+        // JSON 파일명 초기화 (아무 파일도 로드되지 않은 상태)
+        currentJsonFileName = "";
         
         // 스크롤 위치를 맨 아래(시작 부분)로 초기화
         ResetScrollToBottom();
@@ -186,15 +192,33 @@ public class RhythmNoteEditor : EditorWindow
         // 키보드 입력 안내
         EditorGUILayout.HelpBox("재생 중에 S, D, J, K 키를 눌러서 노트를 생성하세요.\nSpace: 재생/정지, Ctrl+Z: 실행 취소, Ctrl+Y: 다시 실행\n←/→: 1초 이동, Ctrl+←/→: 5초 이동, Home/End: 처음/끝\n↑/↓: 볼륨 조절", MessageType.Info);
         
-        // 로드/저장 버튼 (로드가 앞에 배치)
+        // 현재 로드된 JSON 파일 정보 및 로드 기능
+        EditorGUILayout.Space();
+        EditorGUILayout.LabelField("JSON 패턴 데이터", EditorStyles.boldLabel);
+        
+        EditorGUILayout.BeginHorizontal();
+        GUILayout.Label("패턴 파일:", GUILayout.Width(80));
+        
+        if (string.IsNullOrEmpty(currentJsonFileName))
+        {
+            GUILayout.Label("로드되지 않음", EditorStyles.miniLabel);
+        }
+        else
+        {
+            GUILayout.Label(currentJsonFileName, EditorStyles.boldLabel);
+        }
+        
+        if (GUILayout.Button("로드", GUILayout.Width(60)))
+        {
+            LoadPattern();
+        }
+        EditorGUILayout.EndHorizontal();
+        
+        // 저장/관리 버튼
         EditorGUILayout.BeginHorizontal();
         if (GUILayout.Button("Create Pattern", GUILayout.Width(120)))
         {
             CreateNewPattern();
-        }
-        if (GUILayout.Button("Load Pattern", GUILayout.Width(100)))
-        {
-            LoadPattern();
         }
         if (GUILayout.Button("Save Pattern", GUILayout.Width(100)))
         {
@@ -1151,6 +1175,10 @@ public class RhythmNoteEditor : EditorWindow
             undoStack.Clear();
             redoStack.Clear();
             
+            // 새로 생성된 파일명 설정
+            currentJsonFileName = fileName;
+            Debug.Log($"새 JSON 파일 생성: {currentJsonFileName}");
+            
             // 에디터에서 새 파일 새로고침
             AssetDatabase.Refresh();
             
@@ -1172,6 +1200,10 @@ public class RhythmNoteEditor : EditorWindow
         {
             try
         {
+            // 파일명 저장
+            currentJsonFileName = Path.GetFileName(path);
+            Debug.Log($"JSON 파일 로드: {currentJsonFileName}");
+            
             string json = File.ReadAllText(path);
                 Debug.Log($"JSON 내용: {json}");
                 
@@ -1233,6 +1265,10 @@ public class RhythmNoteEditor : EditorWindow
         SaveStateForUndo();
         notes.Clear();
         redoStack.Clear();
+        
+        // JSON 파일명 초기화
+        currentJsonFileName = "";
+        Debug.Log("JSON 파일명 초기화됨");
     }
 
     // 실행 취소/다시 실행 관련 메서드들
@@ -1357,8 +1393,8 @@ public class RhythmNoteEditor : EditorWindow
             // BPM 로드
             LoadBPMFromSongData();
             
-            // 기본 노트 패턴 로드
-            LoadDefaultPattern();
+            // 기본 노트 패턴 로드는 제거 (빈 상태로 시작)
+            // LoadDefaultPattern();
             
             // 오디오 로드 후 스크롤 위치 재설정
             ResetScrollToBottom();
@@ -1378,6 +1414,10 @@ public class RhythmNoteEditor : EditorWindow
         {
             try
             {
+                // 기본 파일명 설정
+                currentJsonFileName = "내꺼야.json";
+                Debug.Log($"기본 JSON 파일 로드: {currentJsonFileName}");
+                
                 string json = File.ReadAllText(patternPath);
                 NotePatternData pattern = JsonUtility.FromJson<NotePatternData>(json);
                 
