@@ -1,11 +1,20 @@
 {
-  "PerfectDiff": 0.045,
-  "GoodDiff": 0.08,
+  "PerfectDiff": 0.05,
+  "GoodDiff": 0.085,
+
   "StageCut": [
     1000,
     2000,
     3000,
     4000,
     5000
+  ],
+
+  "ComboScore": [
+    100,
+    70,
+    30
   ]
+
+
 }

@@ -41,9 +41,10 @@ public class UI_RGResult : UI_Scene
 
         //UI 결과
         for (int i = (int)Texts.Perfect_Text; i < (int)Texts.Miss_Text; i++)
-            Get<TextMeshProUGUI>(i).text = GameScene.score[i].ToString();
+            Get<TextMeshProUGUI>(i).text = $"{GameScene.comboArr[i]:N0}";
 
-        Get<TextMeshProUGUI>((int)Texts.SongNameTxt).text = GameScene.SongName;
+        Get<TextMeshProUGUI>((int)Texts.SongNameTxt).text = 
+            $"{Managers.Game.Stage}차 경연\n{GameScene.SongName}";
 
         return true;
     }

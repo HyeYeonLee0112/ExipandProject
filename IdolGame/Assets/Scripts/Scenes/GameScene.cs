@@ -12,7 +12,6 @@ public class GameScene : BaseScene
 
     List<NoteData> notes; //노트 생성을 위한 리듬 노트 데이터
     public static Queue<NoteController>[] noteQ; //리듬 판정을 위한 노트 관리용 큐
-    public static int[] score = new int[4];//점수 데이터 저장 
 
     public bool didInitalize = false; //리듬게임 시작(로딩)이 완료되었는지
     bool didFinalize = false; //리듬게임 끝날 때, 종료effect 처리를 했는지
@@ -20,6 +19,15 @@ public class GameScene : BaseScene
 
     public int preComboType = -1; //이전 콤보 유형
     public int numsOfCombo = 1; // 연속 콤보 누적
+
+    public static int[] comboArr = new int[Define.numsOfComboType];//점수 데이터 저장 
+    static int score;
+    static public int Score
+    {
+        get { return score; }
+        set { score = value; }
+    }
+
 
     enum KeyBoard
     {
@@ -36,8 +44,7 @@ public class GameScene : BaseScene
         get { return time; }
     }
     float noteSpeed = 6f; //노트 이동 속도 (NoteController와 동일)
-    float requiredTiming = 1.44f; //노트가 바에 도착하는데 걸리는 시간 (한 번만 계산)
-    public float perfectDiff = 0.2f;
+    float requiredTiming = 1.425f; //노트가 바에 도착하는데 걸리는 시간 (한 번만 계산)
 
     static String songName;
     static public String SongName
@@ -113,7 +120,6 @@ public class GameScene : BaseScene
 
         if (Managers.Instance.리듬게임_테스트 == true)
         {
-            Managers.UI.ShowSceneUI<UI_RythmGameScene>();
             isEnd = false;
 
             yield break;
@@ -122,7 +128,7 @@ public class GameScene : BaseScene
         if ( Managers.Game.didStart == false 
             && Managers.Instance.인트로_스킵 == false  )
         {
-            Managers.UI.ShowSceneUI<UI_TitleScene>();
+            //Managers.UI.ShowSceneUI<UI_TitleScene>();
             Managers.Game.didStart = true;
         }
         else
@@ -135,7 +141,15 @@ public class GameScene : BaseScene
 
     void RythmGameReset()
     {
+        StartCoroutine(CoRythmGameLoad());
+
+    }
+
+    IEnumerator CoRythmGameLoad()
+    {
         Debug.Log("리듬게임RythmGameReset--------------------------------------------");
+
+        Managers.UI.ShowSceneUI<UI_Loading>();
 
         Managers.Input.KeyAction -= OnRhythmKeyInput;
         Managers.Input.KeyAction += OnRhythmKeyInput;
@@ -145,15 +159,6 @@ public class GameScene : BaseScene
 
         MissNoteAction -= MissNote;
         MissNoteAction += MissNote;
-
-        StartCoroutine(CoRythmGameLoad());
-
-    }
-
-    IEnumerator CoRythmGameLoad()
-    {
-
-        Managers.UI.ShowSceneUI<UI_Loading>();
 
         //데이터 로드true 될때까지 대기
         while (Managers.Data.Loaded() == false)
@@ -329,11 +334,11 @@ public class GameScene : BaseScene
     void OnRhythmKeyInput()
     {
         // FDJK 키 입력 처리
-        if (Input.GetKeyDown(KeyCode.F))
+        if (Input.GetKeyDown(KeyCode.D))
         {
             HandleNoteHit(0);  // 첫 번째 레인
         }
-        else if (Input.GetKeyDown(KeyCode.D))
+        else if (Input.GetKeyDown(KeyCode.F))
         {
             HandleNoteHit(1);  // 두 번째 레인
         }
@@ -377,14 +382,15 @@ public class GameScene : BaseScene
         //Debug.Log($"원래 시간 {nc.JudgmentTime}, 오차: {diff} ");
 
         int curComboType;
-        if (diff < Define.PerfectDiff)
+        if (diff < Managers.Data.Valance.PerfectDiff)
             curComboType = (int)Define.ComboType.Perfect;
-        else if (diff < Define.GoodDiff)
+        else if (diff < Managers.Data.Valance.GoodDiff)
             curComboType = (int)Define.ComboType.Good;
         else
             curComboType = (int)Define.ComboType.Bad;
 
-        ++score[curComboType];
+        ++comboArr[curComboType];
+        Score += Managers.Data.Valance.ComboScore[curComboType];
 
         //3.2. 연속 콤보
         JudgeCombo(curComboType);
@@ -408,7 +414,7 @@ public class GameScene : BaseScene
         nc.isRemovedFromQueue = true; // 플래그 설정
 
         //Miss판정 집계
-        ++score[(int)Define.ComboType.Miss];
+        ++comboArr[(int)Define.ComboType.Miss];
 
         JudgeCombo((int)Define.ComboType.Miss);
 
