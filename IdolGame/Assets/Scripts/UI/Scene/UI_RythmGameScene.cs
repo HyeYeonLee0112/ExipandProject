@@ -1,5 +1,4 @@
-﻿using UnityEngine;
-using UnityEngine.UI;
+﻿using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using System;
 using TMPro;
@@ -44,18 +43,7 @@ public class UI_RythmGameScene : UI_Scene
 
     void SkipButtonFunc(PointerEventData e)
     {
-        //Debug.Log("SkipButtonFunc-------------------");
-
         GameScene.QuitAction();
-
-/*        if (GameScene.QuitAction != null)
-        {
-            GameScene.QuitAction();
-            Debug.Log("QuitAction 우우우ㅜ우우우ㅜ");
-
-        }
-        else
-            Debug.Log("QuitAction 없대");*/
     }
 
     private void Reset()
