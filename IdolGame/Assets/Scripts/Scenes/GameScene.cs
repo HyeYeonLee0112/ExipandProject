@@ -253,7 +253,9 @@ public class GameScene : BaseScene
         if (Managers.Instance.리듬게임_테스트 == true)
             yield break;
 
-        Managers.Game.RoutineExcute();
+
+        Managers.UI.ShowSceneUI<UI_RGResult>();
+        //Managers.Game.RoutineExcute();
 
     }
 
@@ -351,8 +353,10 @@ public class GameScene : BaseScene
         //3.1. 리듬 점수 판정
         float diff = Math.Abs(nc.JudgmentTime - time);
 
+        Debug.Log($"시간: {nc.JudgmentTime}, 오차: {diff} ");
+
         int curComboType;
-        if (diff < 0.35f)
+        if (diff < 0.45f)
             curComboType = (int)Define.ComboType.Perfect;
         else
             curComboType = (int)Define.ComboType.Good;
