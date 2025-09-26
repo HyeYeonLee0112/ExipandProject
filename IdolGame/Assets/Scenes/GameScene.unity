@@ -805,7 +805,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7345653528648047830, guid: b1577dabe1af1c04ca1d93ce6e6203b3, type: 3}
       propertyPath: m_Name
-      value: D
+      value: F
       objectReference: {fileID: 0}
     - target: {fileID: 7345653528648047830, guid: b1577dabe1af1c04ca1d93ce6e6203b3, type: 3}
       propertyPath: m_TagString
@@ -950,7 +950,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7345653528648047830, guid: b1577dabe1af1c04ca1d93ce6e6203b3, type: 3}
       propertyPath: m_Name
-      value: S
+      value: D
       objectReference: {fileID: 0}
     - target: {fileID: 7345653528648047830, guid: b1577dabe1af1c04ca1d93ce6e6203b3, type: 3}
       propertyPath: m_TagString

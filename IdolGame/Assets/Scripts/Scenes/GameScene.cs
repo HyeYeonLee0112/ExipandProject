@@ -6,10 +6,6 @@ using UnityEngine;
 public class GameScene : BaseScene
 {
     #region 리듬게임씬 관련 필드
-    public bool didInitalize = false; //리듬게임 시작(로딩)이 완료되었는지
-    bool didFinalize = false; //리듬게임 끝날 때, 종료effect 처리를 했는지
-    bool isEnd = false; //리듬게임 끝났는지
-
     Vector2[] Pos = new Vector2[Define.numsOfComboType]; //라인 별 노트 생성 위치 저장 
     GameObject noteContainer; //노트 모음(하이어라키 상 구조 정리용)
     GameObject judgmentBar; //판정선 게임 오브젝트
@@ -17,15 +13,18 @@ public class GameScene : BaseScene
     List<NoteData> notes; //노트 생성을 위한 리듬 노트 데이터
     public static Queue<NoteController>[] noteQ; //리듬 판정을 위한 노트 관리용 큐
     public static int[] score = new int[4];//점수 데이터 저장 
-    
+
+    public bool didInitalize = false; //리듬게임 시작(로딩)이 완료되었는지
+    bool didFinalize = false; //리듬게임 끝날 때, 종료effect 처리를 했는지
+    bool isEnd = false; //리듬게임 끝났는지
 
     public int preComboType = -1; //이전 콤보 유형
     public int numsOfCombo = 1; // 연속 콤보 누적
 
     enum KeyBoard
     {
-        S,
         D,
+        F,
         J,
         K
     }
@@ -326,10 +325,11 @@ public class GameScene : BaseScene
 
     }
 
+    //키 입력했을 때 처리
     void OnRhythmKeyInput()
     {
-        // SDJK 키 입력 처리
-        if (Input.GetKeyDown(KeyCode.S))
+        // FDJK 키 입력 처리
+        if (Input.GetKeyDown(KeyCode.F))
         {
             HandleNoteHit(0);  // 첫 번째 레인
         }
@@ -358,6 +358,7 @@ public class GameScene : BaseScene
         }
     }
 
+    //노트를 hit했을때, 실행되는 함수 (매개변수 lane )
     void HandleNoteHit(int lane)
     {
         //Debug.Log($"레인 {lane} 노트 히트!");
@@ -396,6 +397,7 @@ public class GameScene : BaseScene
         nc.isRemovedFromQueue = true; // 플래그 설정
         Destroy(nc.gameObject);
 
+        
 
     }
 
