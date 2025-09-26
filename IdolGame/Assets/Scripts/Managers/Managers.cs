@@ -38,7 +38,7 @@ public class Managers : MonoBehaviour
 
     [Header("리듬게임 테스트")]
     public bool 리듬게임_테스트 = false;
-    public Define.Songs 테스트곡 = 0;
+    public Define.Songs 테스트곡 ;
 
     [Header("주인공")]
     public bool 주인공_테스트 = false;
