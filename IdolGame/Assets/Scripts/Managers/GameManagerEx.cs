@@ -301,30 +301,30 @@ public class GameManagerEx
         return value;
     }
     
-    public void CalculateBenefit()
+    public float CalculateBenefit()
     {
-        int benefit = 0;
+        //이 메서드 호출 시기: 리듬게임 끝나자마자(GameScene)
 
-        //1. 리듬게임 점수 더하기
-        benefit += GameScene.Score;
-
-        /*        for (int stat = 0; stat < Stats.Length; stat++)
-                {
-                    if (Stats[stat] == )
-                }*/
+        float benefit = 0; //베네핏(한 경연무대 이후의 얻을 투표수)
 
         //1. 평균 능력치 기댓값
-        int avgStat = 0;
-/*        for (int stat = 0; stat < Stats.Length; stat++)
+        float avgStat = 0;
+        for (int stat = 0; stat < Stats.Length; stat++)
         {
-            if(GameScene.Song.Stat1Enum == )
-        }*/
-            benefit += GameScene.Score; //능력 점수 적용
+            //곡의 시너지 능력치는 가중치 1.5배해서 더해줌
+            if ((int)GameScene.Song.Stat1Enum == stat)
+                avgStat += 1.5f * Stats[stat];
+            else
+                avgStat += Stats[stat];
+        }
+        avgStat /= Stats.Length;
+        Debug.Log($"평균 능력치:{avgStat}");
 
+        //2. 평균 능력치 기댓값 * 리듬게임 점수
+        benefit += (GameScene.Score * avgStat); //능력 점수 적용
+        Debug.Log($"이 경연 무대에서 얻은 베네핏:{benefit}");
 
-
-
-        //return benefit;
+        return benefit;
     }
     
     #region Save&Load

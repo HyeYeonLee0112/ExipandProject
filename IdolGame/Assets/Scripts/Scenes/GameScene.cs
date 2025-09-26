@@ -274,6 +274,9 @@ public class GameScene : BaseScene
 
         yield return new WaitForSeconds(delaytime);
 
+        //이 경연무대로 얻은 베네핏 적립
+        Managers.Game.Benefit += (int) Managers.Game.CalculateBenefit();
+
         Managers.UI.CloseSceneUI();
         Managers.UI.ShowSceneUI<UI_RGResult>();
 

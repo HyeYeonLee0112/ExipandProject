@@ -50,11 +50,13 @@ public class UI_RGResult : UI_Scene
             $"{Managers.Game.Stage}차 경연\n{GameScene.SongName}";
 
         Get<TextMeshProUGUI>((int)Texts.ScoreText).text = 
-            $"현장 투표수\n{GameScene.Score}  표";
+            $"현장 투표수\n{GameScene.Score} 표";
 
         Get<TextMeshProUGUI>((int)Texts.CommentTxt).text =
-            $"이프문에 따른 분기처리 필요";
+            $"이프문에 따른 분기처리 필요 => 함수";
 
+        Debug.Log($"현재 베네핏 {Managers.Game.Benefit}\n" +
+            $"1차 탈락컷:{Managers.Data.Valance.StageCut[Managers.Game.Stage]}");
         return true;
     }
 
