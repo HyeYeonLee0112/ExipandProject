@@ -42,7 +42,7 @@ public class Managers : MonoBehaviour
 
     [Header("주인공")]
     public bool 주인공_테스트 = false;
-    public Define.Characters 캐릭터 = 0;
+    public Define.Characters 캐릭터 = Define.Characters.Jian;
     #endregion
 
     static Action init;

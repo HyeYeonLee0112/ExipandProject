@@ -6,6 +6,8 @@
         "NameKR": "초하",
         "Concept": "Fresh",
         "ConceptKR": "청량 틴크러쉬",
+        "Stat1": "Dance",
+        "Stat2": "Visual",
         "Info": "청량하고 상큼한 매력의 소유자\n밝고 긍정적인 에너지로 주변을 밝게 만드는 캐릭터"
     },
     {
@@ -14,6 +16,8 @@
         "NameKR": "지안",
         "Concept": "Mature",
         "ConceptKR": "성숙 우아",
+        "Stat1": "Vocal",
+        "Stat2": "Personality",
         "Info": "성숙하고 우아한 매력의 소유자\n차분하고 지적인 분위기로 신뢰감을 주는 캐릭터"
     },
     {
@@ -22,6 +26,8 @@
         "NameKR": "연우",
         "Concept": "Cute",
         "ConceptKR": "큐티 발랄",
+        "Stat1": "Rap",
+        "Stat2": "Expression",
         "Info": "귀엽고 발랄한 매력의 소유자\n사랑스럽고 친근한 매력으로 인기를 끄는 캐릭터"
     },
     {
@@ -30,6 +36,8 @@
         "NameKR": "승연",
         "Concept": "Sexy",
         "ConceptKR": "섹시 카리스마",
+        "Stat1": "Dance",
+        "Stat2": "Expression",
         "Info": "섹시하고 카리스마 있는 매력의 소유자\n강렬하고 임팩트 있는 무대를 선보이는 캐릭터"
     },
     {
@@ -38,6 +46,8 @@
         "NameKR": "차현",
         "Concept": "Hiphop",
         "ConceptKR": "힙합 걸크러시",
+        "Stat1": "Rap",
+        "Stat2": "Personality",
         "Info": "힙합과 걸크러시의 매력의 소유자\n자유분방하고 개성 넘치는 스타일의 캐릭터"
     },
     {
@@ -46,6 +56,8 @@
         "NameKR": "희나",
         "Concept": "Pure",
         "ConceptKR": "청순 몽환",
+        "Stat1": "Vocal",
+        "Stat2": "Visual",
         "Info": "청순하고 몽환적인 매력의 소유자\n순수하고 아름다운 분위기로 매료시키는 캐릭터"
     }
   ]
