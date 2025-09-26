@@ -54,7 +54,7 @@ public class Define
     }
 
     public enum Characters { 
-        Choha,
+        Choha = 1,
         Jian,
         Yeonwoo,
         Seungyeon,
@@ -70,6 +70,7 @@ public class Define
         Hiphop,   // 힙합 걸크러쉬
         Pure      // 청순 몽환
     }
+
     public enum StatType
     {
         Vocal,
