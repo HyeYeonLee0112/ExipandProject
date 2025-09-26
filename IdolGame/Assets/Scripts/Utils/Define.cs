@@ -29,7 +29,7 @@ public class Define
         Good,
         Miss,
     }
-    public static float PerfectDiff = 0.085f;
+    public static float PerfectDiff = 0.045f;
 
     //리듬게임 노래
     public enum Songs

@@ -36,11 +36,11 @@ public class GameScene : BaseScene
         get { return time; }
     }
     float noteSpeed = 6f; //노트 이동 속도 (NoteController와 동일)
-    float requiredTiming; //노트가 바에 도착하는데 걸리는 시간 (한 번만 계산)
+    float requiredTiming = 1.44f; //노트가 바에 도착하는데 걸리는 시간 (한 번만 계산)
     public float perfectDiff = 0.2f;
 
-    String songName;
-    public String SongName
+    static String songName;
+    static public String SongName
     {
         get {
 
@@ -200,7 +200,7 @@ public class GameScene : BaseScene
             Pos[i] = go.transform.position;
         }
 
-        // 노트 생성 위치에서 판정선까지의 거리 계산
+/*        // 노트 생성 위치에서 판정선까지의 거리 계산
         if (noteContainer != null && judgmentBar != null)
         {
             float noteSpawnY = noteContainer.transform.position.y;
@@ -217,7 +217,7 @@ public class GameScene : BaseScene
         {
             Debug.LogError("노트 컨테이너 또는 판정선을 찾을 수 없습니다!");
             requiredTiming = 1.5f; // 기본값 설정
-        }
+        }*/
         #endregion
 
         #region 개발 모드 시 개발 모드 적용
@@ -261,9 +261,6 @@ public class GameScene : BaseScene
         Managers.Sound.StopBGM(delaytime);
 
         yield return new WaitForSeconds(delaytime);
-
-        if (Managers.Instance.리듬게임_테스트 == true)
-            yield break;
 
         Managers.UI.CloseSceneUI();
         Managers.UI.ShowSceneUI<UI_RGResult>();
