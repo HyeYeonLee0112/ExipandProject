@@ -7,7 +7,7 @@ using UnityEngine.UI;
 public class SubUI_Stat : UI_Popup
 {
     #region 화면 열거 요소
-    enum SlidersGO
+    enum Sliders
     {
         VocalSlider,
         DanceSlider,
@@ -15,6 +15,28 @@ public class SubUI_Stat : UI_Popup
         ExpressionSlider,
         VisualSlider,
         PersonalitySlider,
+    }
+
+    enum Texts
+    {
+        Name_Text,
+        Stat1_Text,
+        Benefit_Text,
+            
+        Vocal_Text,
+        Dance_Text,
+        Rap_Text,
+        Expression_Text,
+        Visual_Text,
+        Personality_Text,
+
+        Vocal_Value,
+        Dance_Value,
+        Rap_Value,
+        Expression_Value,
+        Visual_Value,
+        Personality_Value,
+
     }
 
     enum Btns
@@ -30,41 +52,49 @@ public class SubUI_Stat : UI_Popup
         Debug.Log("SubUI_Stat 초기화");
 
         Bind<Button>(typeof(Btns));
-        Bind<GameObject>(typeof(SlidersGO));
-        BindNested<Slider>(typeof(SlidersGO), "Slider");
-        BindNested<TextMeshProUGUI>(typeof(SlidersGO), "TypeText");
-        BindNested<TextMeshProUGUI>(typeof(SlidersGO), "ValueText");
-
+        Bind<Slider>(typeof(Sliders));
+        Bind<TextMeshProUGUI>(typeof(Texts));
             
         AddUIEvent(GetButton((int)Btns.ExitButton).gameObject, GoToHome);
 
-        SliderReset();
+        Reset();
 
         return true;
     }
 
-
-    //활성화될때마다 시행됨
-    private void OnEnable()
-    {
-        SliderReset();
-    }
-
+    /*
+        //활성화될때마다 시행됨
+        private void OnEnable()
+        {
+            Reset();
+        }
+    */
     void GoToHome(PointerEventData e)
     {
         UI_Home home = FindObjectOfType<UI_Home>();
         home.togglePanel((int)UI_Home.Panels.BasicPanel);
     }
 
-    void SliderReset()
+    void Reset()
     {
-        int size = _objects[typeof(Slider)].Length;
-        for (int i = 0; i < size ;  ++i)
-        {
-            GetText(i).text = Define.StatText[i];
-            GetText(i + size).text = Managers.Game.Stats[i].ToString();
-            Get<Slider>(i).value  = Managers.Game.Stats[i];
 
+        //1. 슬라이더 관련 요소 리셋
+        int startTextID = (int)Texts.Vocal_Text;
+        int endV = (int)Texts.Personality_Text;
+        int startValueID = (int)Texts.Vocal_Value;
+        
+        for (int i = startTextID; i < endV + 1;  ++i)
+        {
+            int zeroBasedIdx = i - startTextID;
+            GetText(i).text = Define.StatText[zeroBasedIdx]; // 능력치 이름
+            GetText(startValueID + zeroBasedIdx).text = Managers.Game.Stats[zeroBasedIdx].ToString(); // 능력치 값
+            Get<Slider>(zeroBasedIdx).value = Managers.Game.Stats[zeroBasedIdx]; // 슬라이더 값
         }
+
+        //2. 텍스트 정보 리셋
+        GetText((int)Texts.Name_Text).text = Managers.Game.Character.NameKR;
+        GetText((int)Texts.Stat1_Text).text = Managers.Game.Character.Stat1;
+        GetText((int)Texts.Benefit_Text).text = $"이전 누적 투표수\n{Managers.Game.Benefit:N0} 표";
+
     }
 }
