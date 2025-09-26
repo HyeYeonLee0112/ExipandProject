@@ -236,13 +236,6 @@ public class GameScene : BaseScene
 
         yield return new WaitForSeconds(delaytime);
 
-/*        위치 옮김
- *        if (Managers.Instance.리듬게임_테스트 == true)
-            yield break;
-
-        Managers.Game.RoutineExcute();
-        */
-
         // Clear() 완료 후 QuitAction 구독 해제
         QuitAction -= Clear;
 
@@ -253,13 +246,13 @@ public class GameScene : BaseScene
         if (Managers.Instance.리듬게임_테스트 == true)
             yield break;
 
+        Managers.UI.CloseSceneUI();
+        Managers.Game.RoutineExcute();
+        //Managers.UI.ShowSceneUI<UI_RGResult>();
 
-        Managers.UI.ShowSceneUI<UI_RGResult>();
-        //Managers.Game.RoutineExcute();
+}
 
-    }
-
-    void PlayRythmGame()
+void PlayRythmGame()
     {
         #region 플레이 여집합 조건
         //종료 조건 체크

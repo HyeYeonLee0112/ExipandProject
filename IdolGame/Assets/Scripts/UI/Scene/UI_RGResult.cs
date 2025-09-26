@@ -27,7 +27,7 @@ public class UI_RGResult : UI_Scene
         Bind<GameObject>(typeof(Object));
         AddUIEvent(
             GetObject( (int)Object.NextPanel ).gameObject,
-                (PointerEventData e) => { 
+                (PointerEventData e) => {
                     Managers.Game.RoutineExcute(); }
             );
 
