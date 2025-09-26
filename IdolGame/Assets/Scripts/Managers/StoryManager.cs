@@ -12,7 +12,7 @@ public class StoryManager
     public int startID = 1001;
     public int curID;
     private int _lastID;
-    public bool didBranchStart;
+    //public bool didBranchStart;
 
     private int lastID
     {
@@ -118,7 +118,7 @@ public class StoryManager
     // 스토리의 마지막까지 가면 false 반환
     public bool NextLine()
     {
-        didBranchStart = false; // 분기 스토리 시작한건지 체크(지우지 마라 ㄹㅇ...)
+        //didBranchStart = false; // 분기 스토리 시작한건지 체크(지우지 마라 ㄹㅇ...)
 
         // 분기가 안갈리는 경우
         if (hasBranched == false)
@@ -140,47 +140,10 @@ public class StoryManager
                 }
             }
         }
-        // 분기 발생한 경우
-        else
-        {
-            lastID = curID;
-            BranchEffect();
-            ++curID;
-            Debug.LogWarning($"분기 발생 : {lastID}");
-            isBranch = true; // 브랜치 진입
-            didBranchStart = true; // 브랜치 진입했으니까 판정 UI띄우라고 조건 변경해준거임
-        }
 
         return true;
     }
 
-    private void BranchEffect()
-    {
-        Debug.Log($"[StoryManager] 분기 효과 발생 - branchID: {Line.branchID}");
-
-        /*        int statID = Managers.Data.Branches[Line.branchID].standardStat;
-                float statValue = Managers.Game.stats[statID];
-                didSuccess = (statValue >= Managers.Data.Branches[Line.branchID].standard);
-                EffectData effect;
-
-                if (didSuccess == true)
-                {
-                    Debug.Log($"{Managers.Game.stats[statID]} 성공: {statValue} >= {Managers.Data.Branches[Line.branchID].standard}");
-
-                    effect =  Managers.Data.Branches[Line.branchID].trueEffect;
-
-                }
-                else
-                {
-                    Debug.Log($"{Managers.Game.stats[statID]} 실패: {statValue} < {Managers.Data.Branches[Line.branchID].standard}");
-
-                    effect =  Managers.Data.Branches[Line.branchID].falseEffect;
-
-                }
-
-                applyEffect(effect);*/
-
-    }
 
     /*    private void applyEffect(EffectData effect)
         {

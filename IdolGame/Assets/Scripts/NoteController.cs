@@ -26,6 +26,10 @@ public class NoteController : MonoBehaviour
         time += Time.deltaTime;
         rb.velocity = Vector3.down * speed;
         
+        //근사 판정?
+        if( Mathf.Abs(JudgmentTime - time) < 0.005f)
+            ChangeColor(Color.magenta);
+
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

@@ -1,10 +1,6 @@
 ﻿using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Networking;
-using System.IO;
-using System.Threading;
 
 public interface ILoader<Key, Value>
 {
@@ -15,10 +11,10 @@ public interface ILoader<Key, Value>
 
 public class DataManager  
 {
-    static private SOContainer so;
+/*    static private SOContainer so;
 
     private const string googleSheetsBaseUrl =
-        "https://script.google.com/macros/s/AKfycbxEiyQLkjWDytu2-BhtvFv920zSm8Iob9xuks4UEcQurm11md5y07GFGfVaqHxNI1CSxQ/exec";
+        "https://script.google.com/macros/s/AKfycbxEiyQLkjWDytu2-BhtvFv920zSm8Iob9xuks4UEcQurm11md5y07GFGfVaqHxNI1CSxQ/exec";*/
 
     public StartData Start { get; private set; }
 

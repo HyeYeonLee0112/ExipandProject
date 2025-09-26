@@ -30,13 +30,6 @@ public class Define
         Miss,
     }
 
-/*    public static string[] RythmGameSongs =
-    {
-        null,
-        "내꺼야",
-            
-    };*/
-
     //리듬게임 노래
     public enum Songs
     {
