@@ -84,7 +84,7 @@ public class Managers : MonoBehaviour
             {
                 Sound.Init();
                 Game.Init();
-                Story.Init();
+                //Story.Init(); //스토리 시작점은 그냥 변수 초기값으로 설정해서 Init메서드 주석처리함
 
                 scene = GameObject.Find("@Scene");
 

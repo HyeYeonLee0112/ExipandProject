@@ -30,7 +30,7 @@ public class UI_RythmGameScene : UI_Scene
         Bind<Button>(typeof(Btns));
         Bind<TextMeshProUGUI>(typeof(Texts));
 
-        AddUIEvent(GetButton((int)Btns.Button).gameObject, ExecuteButtonFunc);
+        AddUIEvent(GetButton((int)Btns.Button).gameObject, SkipButtonFunc);
 
         Reset();
 
@@ -41,10 +41,9 @@ public class UI_RythmGameScene : UI_Scene
         return true;
     }
 
-    void ExecuteButtonFunc(PointerEventData e)
+    void SkipButtonFunc(PointerEventData e)
     {
-        GameScene.QuitAction.Invoke();
-
+        GameScene.QuitAction();
     }
 
     private void Reset()

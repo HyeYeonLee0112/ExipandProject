@@ -13,6 +13,7 @@ public class DataManager
 {
 
     public StartData Start { get; private set; }
+    public ValanceData Valance { get; private set; }
 
     public Dictionary<int, _CharacterData> Characters { get; private set; } = new Dictionary<int, _CharacterData>();
 
@@ -28,27 +29,32 @@ public class DataManager
     {
         Debug.Log("데이터 이닛 시작");
 
-        TextAsset _textAsset = Managers.Resource.Load<TextAsset>($"{JsonPath}/StartData");
-        Start = JsonUtility.FromJson<StartData>(_textAsset.text);
-
         //데이터 로드
+        Start = LoadData<StartData>("StartData");
+        Valance = LoadData<ValanceData>("ValanceData");
+
         Characters = LoadData<_CharacterDataLoader>("CharacterData").MakeDict();
         Songs = LoadData<SongDataLoader>("SongData").MakeDict();
+        Stories = LoadData<DialogueDataLoader>("StoryData").MakeDict();
+        //스토리 데이터 있기때문에 null확인 없이 바로 위코드로 수정
 
         // 스토리 데이터 로드 (StoryData.json 사용, 기존 DialogueDataLoader 재활용)
-        var storyLoader = LoadData<DialogueDataLoader>("StoryData");
-        Stories = storyLoader != null ? storyLoader.MakeDict() : new Dictionary<int, DialogueData>();
+        /*        var storyLoader = LoadData<DialogueDataLoader>("StoryData");
+                Stories = storyLoader != null ? storyLoader.MakeDict() : new Dictionary<int, DialogueData>();
+         */
     }
 
     public bool Loaded()
     {
         if (Start == null)
             return false;
-        if (Characters == null )
+        if (Characters == null)
             return false;
         if (Songs == null)
             return false;
         if (Stories == null)
+            return false;
+        if (Valance == null)
             return false;
 
         if (Managers.Game.DidInitData == false)
@@ -86,10 +92,10 @@ public class DataManager
     // 모든 주요 데이터 출력
     public void PrintAllData()
     {
-        Debug.Log($"[DataManager] 캐릭터 데이터: {Characters?.Count ?? 0}개");
+        //Debug.Log($"[DataManager] 캐릭터 데이터: {Characters?.Count ?? 0}개");
 
-        Debug.Log($"[DataManager] 곡 데이터: {Songs?.Count ?? 0}개");
-
+        //Debug.Log($"[DataManager] 곡 데이터: {Songs?.Count ?? 0}개");
+        
 
         /* Debug.Log($"[DataManager] 플레이어 스탯 데이터: {PlayerStats?.Count ?? 0}개");
          foreach (var s in PlayerStats)
