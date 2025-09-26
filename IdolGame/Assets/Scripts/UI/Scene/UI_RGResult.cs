@@ -10,6 +10,7 @@ public class UI_RGResult : UI_Scene
     {
         Perfect_Text,
         Good_Text,
+        Bad_Text,
         Miss_Text,
         SongNameTxt,
 

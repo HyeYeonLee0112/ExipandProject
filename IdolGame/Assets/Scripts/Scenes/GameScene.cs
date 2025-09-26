@@ -10,13 +10,14 @@ public class GameScene : BaseScene
     bool didFinalize = false; //리듬게임 끝날 때, 종료effect 처리를 했는지
     bool isEnd = false; //리듬게임 끝났는지
 
-    Vector2[] Pos = new Vector2[4]; //라인 별 노트 생성 위치 저장 
+    Vector2[] Pos = new Vector2[Define.numsOfComboType]; //라인 별 노트 생성 위치 저장 
     GameObject noteContainer; //노트 모음(하이어라키 상 구조 정리용)
     GameObject judgmentBar; //판정선 게임 오브젝트
 
     List<NoteData> notes; //노트 생성을 위한 리듬 노트 데이터
     public static Queue<NoteController>[] noteQ; //리듬 판정을 위한 노트 관리용 큐
-    public static int[] score = new int[3];//점수 데이터 저장 
+    public static int[] score = new int[4];//점수 데이터 저장 
+    
 
     public int preComboType = -1; //이전 콤보 유형
     public int numsOfCombo = 1; // 연속 콤보 누적
@@ -221,17 +222,15 @@ public class GameScene : BaseScene
         #endregion
 
         #region 개발 모드 시 개발 모드 적용
-        //곡선정
-        //1. 개발 모드
         if (Managers.Instance.리듬게임_테스트 == true)
         {
+
+            //1. 리듬게임 모드
             Managers.Game.Routine = (int)Define.Routine.RythmGame;
+            //2. 경연곡 직접 고르기
+            songName = Managers.Instance.테스트곡.ToString();
 
         }
-
-        //2.경연곡 선정 안되어 있는 경우=> 직접 고르기
-        if (Managers.Instance.리듬게임_테스트 == true )
-            songName = Managers.Instance.테스트곡.ToString();
         else
             songName = Managers.Game.SongName;
 
@@ -315,8 +314,7 @@ public class GameScene : BaseScene
             noteQ[note.lane].Enqueue(nc);
 
             //3. 컴포넌트에 접근해, 노트 기본 설정 세팅
-            nc.lane 
-                = note.lane;
+            nc.lane = note.lane;
             nc.JudgmentTime = note.time;
             nc.speed = noteSpeed;
 
@@ -375,14 +373,15 @@ public class GameScene : BaseScene
 
         //3.1. 리듬 점수 판정
         float diff = Math.Abs(nc.JudgmentTime - time);
-
-        Debug.Log($"원래 시간 {nc.JudgmentTime}, 오차: {diff} ");
+        //Debug.Log($"원래 시간 {nc.JudgmentTime}, 오차: {diff} ");
 
         int curComboType;
         if (diff < Define.PerfectDiff)
             curComboType = (int)Define.ComboType.Perfect;
-        else
+        else if (diff < Define.GoodDiff)
             curComboType = (int)Define.ComboType.Good;
+        else
+            curComboType = (int)Define.ComboType.Bad;
 
         ++score[curComboType];
 
