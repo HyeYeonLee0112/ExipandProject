@@ -66,7 +66,8 @@ public class UI_Training : UI_Scene
         #region 디버깅 편의
         if (Managers.Instance.훈련_화면_클릭_스킵 == true)
         {
-            Debug.LogWarning("디버깅 모드 [skipTraning] On: TrainingSet 일괄 보컬로 채웠습니다. \n (Managers인스펙터 창에서 설정 조정 가능)");
+            Debug.LogWarning("디버깅 모드 [skipTraning] On: TrainingSet 일괄 보컬로 채웠습니다. " +
+                "\n (Managers인스펙터 창에서 설정 조정 가능)");
 
             for (int i = 0; i < 5; ++i)
                 GetText(i).gameObject.SetActive(true);

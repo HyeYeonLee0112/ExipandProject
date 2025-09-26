@@ -6,8 +6,8 @@ using UnityEngine;
 public class GameScene : BaseScene
 {
     #region 리듬게임씬 관련 필드
-    bool didReset = false;
-    bool didFinalize = false;
+    bool didFinalize = false; //리듬게임 끝날 때, 종료effect 처리를 했는지
+    bool isEnd = false; //리듬게임 끝났는지
 
     Vector2[] Pos = new Vector2[4]; //라인 별 노트 생성 위치 저장 
     GameObject noteContainer; //노트 모음(하이어라키 상 구조 정리용)
@@ -55,7 +55,8 @@ public class GameScene : BaseScene
 
     public static Action<int> MissNoteAction; //노트 입력 놓친 경우 처리, 매개변수: lane
 
-    public static Action QuitAction; //게임 종료 처리
+    public static Action RythmInitAction; //리듬 게임 시작(초기화) 처리
+    public static Action QuitAction; //리듬 게임 종료 처리
 
     #endregion
 
@@ -66,6 +67,9 @@ public class GameScene : BaseScene
 
         StartCoroutine(CoWaitLoad());
 
+        RythmInitAction -= RythmGameReset;
+        RythmInitAction += RythmGameReset;
+
         return true;
     }
 
@@ -75,12 +79,8 @@ public class GameScene : BaseScene
             && Managers.Instance.리듬게임_테스트 != true)
             return;
 
-        //리듬게임 초기화
-        if(didReset == false)
-        {
-            RythmGameReset();
-            didReset = true;
-        }
+        if (isEnd == true)
+            return;
 
         //리듬게임 플레이
         PlayRythmGame();
@@ -117,9 +117,8 @@ public class GameScene : BaseScene
 
     void RythmGameReset()
     {
-        //Debug.Log("리듬게임RythmGameReset");
+        Debug.Log("리듬게임RythmGameReset--------------------------------------------");
 
-        //이벤트 구독: 키 입력, 게임 종료
         Managers.Input.KeyAction -= OnRhythmKeyInput;
         Managers.Input.KeyAction += OnRhythmKeyInput;
 
@@ -220,6 +219,8 @@ public class GameScene : BaseScene
         numsOfNote = 0;
         time = 0;
         isPlaying = true;
+        didFinalize = false;
+        isEnd = false;
         #endregion
 
         //노래 재생
@@ -237,22 +238,32 @@ public class GameScene : BaseScene
         yield return new WaitForSeconds(delaytime);
 
         // Clear() 완료 후 QuitAction 구독 해제
-        QuitAction -= Clear;
-
-        didReset = false;
-
-        Debug.Log($"리듬 게임 종료");
+        //QuitAction -= Clear;
 
         if (Managers.Instance.리듬게임_테스트 == true)
             yield break;
 
         Managers.UI.CloseSceneUI();
-        Managers.Game.RoutineExcute();
-        //Managers.UI.ShowSceneUI<UI_RGResult>();
+        Managers.UI.ShowSceneUI<UI_RGResult>();
 
 }
 
-void PlayRythmGame()
+    void PlaySong()
+    {
+        string path = $"Song/{songName}";
+        bool success = Managers.Sound.Play(path, Define.Sound.Bgm);
+        if (!success)
+        {
+            Debug.LogWarning($"곡 오디오클립이 없어서 기본곡(내꺼야)로 대체합니다.");
+            Managers.Sound.Play($"Song/내꺼야", Define.Sound.Bgm);
+        }
+
+        Debug.Log($"{songName} 재생: {success}");
+
+
+    }
+
+    void PlayRythmGame()
     {
         #region 플레이 여집합 조건
         //종료 조건 체크
@@ -273,7 +284,6 @@ void PlayRythmGame()
 
         NoteData note = notes[numsOfNote];
 
-        //if (time >= note.time)
         if (time >= note.time - requiredTiming)
         {
             //1. 노트 생성
@@ -370,21 +380,6 @@ void PlayRythmGame()
 
     }
 
-    void PlaySong()
-    {
-        string path = $"Song/{songName}";
-        bool success = Managers.Sound.Play(path, Define.Sound.Bgm);
-        if (!success)
-        {
-            Debug.LogWarning($"곡 오디오클립이 없어서 기본곡(내꺼야)로 대체합니다.");
-            Managers.Sound.Play($"Song/내꺼야", Define.Sound.Bgm);
-        }
-
-        Debug.Log($"{songName} 재생: {success}");
-
-
-    }
-
     void MissNote(int lane)
     {
         NoteController nc = noteQ[lane].Dequeue();
@@ -414,10 +409,16 @@ void PlayRythmGame()
 
     void RhthmGameEnd()
     {
+        Debug.Log("리듬게임 종료 시도");
+
         //중복 실행 방지(코루틴 때문에)
         if (didFinalize == true) 
             return;
         didFinalize = true;
+
+        isEnd = true;
+        Debug.Log("리듬게임 종료");
+
 
         isPlaying = false;
 
@@ -448,6 +449,7 @@ void PlayRythmGame()
 
 
     }
+
 
     #endregion
 
