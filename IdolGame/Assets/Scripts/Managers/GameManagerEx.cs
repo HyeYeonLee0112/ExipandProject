@@ -305,13 +305,21 @@ public class GameManagerEx
     {
         int benefit = 0;
 
-        benefit += GameScene.Score; //리듬게임 점수 적용
+        //1. 리듬게임 점수 더하기
+        benefit += GameScene.Score;
 
+        /*        for (int stat = 0; stat < Stats.Length; stat++)
+                {
+                    if (Stats[stat] == )
+                }*/
+
+        //1. 평균 능력치 기댓값
+        int avgStat = 0;
 /*        for (int stat = 0; stat < Stats.Length; stat++)
         {
-            if (Stats[stat] == )
+            if(GameScene.Song.Stat1Enum == )
         }*/
-        benefit += GameScene.Score; //능력 점수 적용
+            benefit += GameScene.Score; //능력 점수 적용
 
 
 
