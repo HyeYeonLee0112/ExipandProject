@@ -25,10 +25,11 @@ public class Define
 
     public enum ComboType
     {
-        Perfect,
+        Perfect ,
         Good,
         Miss,
     }
+    public static float PerfectDiff = 0.085f;
 
     //리듬게임 노래
     public enum Songs

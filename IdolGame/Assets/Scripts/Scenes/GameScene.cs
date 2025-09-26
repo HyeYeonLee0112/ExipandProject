@@ -6,6 +6,7 @@ using UnityEngine;
 public class GameScene : BaseScene
 {
     #region 리듬게임씬 관련 필드
+    public bool didInitalize = false; //리듬게임 시작(로딩)이 완료되었는지
     bool didFinalize = false; //리듬게임 끝날 때, 종료effect 처리를 했는지
     bool isEnd = false; //리듬게임 끝났는지
 
@@ -29,9 +30,14 @@ public class GameScene : BaseScene
     }
 
     float endTime = 0; //리듬게임 종료시간
-    float time = 0; //리듬게임 판정용 시간 데이터
+    static float time = 0; //리듬게임 판정용 시간 데이터
+    public static float GameTime
+    {
+        get { return time; }
+    }
     float noteSpeed = 6f; //노트 이동 속도 (NoteController와 동일)
     float requiredTiming; //노트가 바에 도착하는데 걸리는 시간 (한 번만 계산)
+    public float perfectDiff = 0.2f;
 
     String songName;
     public String SongName
@@ -70,16 +76,26 @@ public class GameScene : BaseScene
         RythmInitAction -= RythmGameReset;
         RythmInitAction += RythmGameReset;
 
+        if (Managers.Instance.리듬게임_테스트 == true)
+        {
+            isEnd = false;
+            RythmInitAction.Invoke();
+
+            return true;
+        }
+
         return true;
     }
 
     private void Update()
     {
-        if (Managers.Game.Routine != (int)Define.Routine.RythmGame 
-            && Managers.Instance.리듬게임_테스트 != true)
+        if ( Managers.Instance.리듬게임_테스트 != true &&
+            (Managers.Game.Routine != (int)Define.Routine.RythmGame 
+            && isEnd == true) )
             return;
 
-        if (isEnd == true)
+        //로드 끝날때까지 대기
+        while (didInitalize == false)
             return;
 
         //리듬게임 플레이
@@ -95,9 +111,11 @@ public class GameScene : BaseScene
         //UI: 시작 화면
         Managers.UI.CloseAllPopupUI();
 
-        if(Managers.Instance.리듬게임_테스트 == true)
+        if (Managers.Instance.리듬게임_테스트 == true)
         {
             Managers.UI.ShowSceneUI<UI_RythmGameScene>();
+            isEnd = false;
+
             yield break;
         }
 
@@ -189,7 +207,11 @@ public class GameScene : BaseScene
             float judgmentLineY = judgmentBar.transform.position.y;
             float distanceToJudgment = noteSpawnY - judgmentLineY;
             requiredTiming = distanceToJudgment / noteSpeed;
-            Debug.Log($"노트 이동 거리: {distanceToJudgment:F2}, 소요시간: {requiredTiming:F2}초, 판정선 Y: {judgmentLineY:F2}");
+            Debug.Log($"노트 이동 거리: {distanceToJudgment:F2}, 계산된 소요시간: {requiredTiming:F2}초, 판정선 Y: {judgmentLineY:F2}");
+            
+            // 실제 측정값으로 조정 (로그에서 확인된 실제 소요시간)
+            requiredTiming = 1.34f; // 실제 측정된 값으로 설정
+            Debug.Log($"조정된 requiredTiming: {requiredTiming:F2}초");
         }
         else
         {
@@ -215,19 +237,22 @@ public class GameScene : BaseScene
 
         #endregion
 
-        #region 데이터 리셋
+        #region 데이터 초기화
         numsOfNote = 0;
-        time = 0;
-        isPlaying = true;
-        didFinalize = false;
-        isEnd = false;
+        time = 0; //플레이타임
+        isPlaying = true; //정지 여부
+        didFinalize = false; //종료처리 여부
+        isEnd = false; //게임 종료인지 
         #endregion
-
+        
         //노래 재생
         PlaySong();
 
+        didInitalize = true;
+
         yield break;
     }
+
 
     IEnumerator CoRythmGameEnd()
     {
@@ -236,9 +261,6 @@ public class GameScene : BaseScene
         Managers.Sound.StopBGM(delaytime);
 
         yield return new WaitForSeconds(delaytime);
-
-        // Clear() 완료 후 QuitAction 구독 해제
-        //QuitAction -= Clear;
 
         if (Managers.Instance.리듬게임_테스트 == true)
             yield break;
@@ -271,7 +293,7 @@ public class GameScene : BaseScene
             RhthmGameEnd();
 
         // 정지 조건
-        if (isPlaying == false)
+        if(isPlaying == false)
             return;
 
         #endregion
@@ -296,8 +318,9 @@ public class GameScene : BaseScene
             noteQ[note.lane].Enqueue(nc);
 
             //3. 컴포넌트에 접근해, 노트 기본 설정 세팅
-            nc.lane = note.lane;
-            nc.speed = noteSpeed;
+            nc.lane 
+                = note.lane;
+            nc.JudgmentTime = note.time;
             nc.speed = noteSpeed;
 
             //노트 개수 집계 & 다음 노트
@@ -356,10 +379,10 @@ public class GameScene : BaseScene
         //3.1. 리듬 점수 판정
         float diff = Math.Abs(nc.JudgmentTime - time);
 
-        Debug.Log($"시간: {nc.JudgmentTime}, 오차: {diff} ");
+        Debug.Log($"원래 시간 {nc.JudgmentTime}, 오차: {diff} ");
 
         int curComboType;
-        if (diff < 0.45f)
+        if (diff < Define.PerfectDiff)
             curComboType = (int)Define.ComboType.Perfect;
         else
             curComboType = (int)Define.ComboType.Good;
@@ -416,10 +439,9 @@ public class GameScene : BaseScene
             return;
         didFinalize = true;
 
-        isEnd = true;
         Debug.Log("리듬게임 종료");
-
-
+        isEnd = true;
+        didInitalize = false;
         isPlaying = false;
 
         // 모든 노트 즉시 파괴
