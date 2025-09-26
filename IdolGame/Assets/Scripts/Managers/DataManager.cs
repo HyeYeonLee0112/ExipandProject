@@ -36,8 +36,11 @@ public class DataManager
         Songs = LoadData<SongDataLoader>("SongData").MakeDict();
 
         // 스토리 데이터 로드 (StoryData.json 사용, 기존 DialogueDataLoader 재활용)
-        var storyLoader = LoadData<DialogueDataLoader>("StoryData");
+/*        var storyLoader = LoadData<DialogueDataLoader>("StoryData");
         Stories = storyLoader != null ? storyLoader.MakeDict() : new Dictionary<int, DialogueData>();
+        //스토리 데이터 있기때문에 null확인 없이 바로 아래코드로 수정
+ */
+        Stories = LoadData<DialogueDataLoader>("StoryData").MakeDict();
     }
 
     public bool Loaded()
@@ -86,9 +89,9 @@ public class DataManager
     // 모든 주요 데이터 출력
     public void PrintAllData()
     {
-        Debug.Log($"[DataManager] 캐릭터 데이터: {Characters?.Count ?? 0}개");
+        //Debug.Log($"[DataManager] 캐릭터 데이터: {Characters?.Count ?? 0}개");
 
-        Debug.Log($"[DataManager] 곡 데이터: {Songs?.Count ?? 0}개");
+        //Debug.Log($"[DataManager] 곡 데이터: {Songs?.Count ?? 0}개");
 
 
         /* Debug.Log($"[DataManager] 플레이어 스탯 데이터: {PlayerStats?.Count ?? 0}개");
