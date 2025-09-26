@@ -46,6 +46,7 @@ public class GameScene : BaseScene
     float noteSpeed = 6f; //노트 이동 속도 (NoteController와 동일)
     float requiredTiming = 1.425f; //노트가 바에 도착하는데 걸리는 시간 (한 번만 계산)
 
+    static int songID = 0;
     static String songName;
     static public String SongName
     {
@@ -55,12 +56,20 @@ public class GameScene : BaseScene
             if (Managers.Instance.리듬게임_테스트 == true)
                 songName = Enum.GetName(typeof(Define.Songs), Managers.Instance.테스트곡);
 
-            if (String.IsNullOrEmpty(songName))
-                songName = Enum.GetNames(typeof(Define.Songs))[0];
-            //없으면 내꺼야로 set
+            songName = Enum.GetNames(typeof(Define.Songs))[songID];
 
             return songName; }
         set { songName = value; }
+    }
+
+    static SongData song;
+    public static SongData Song
+    {
+        get
+        {
+            Managers.Data.Songs.TryGetValue(songID , out song);
+            return song;
+        }
     }
 
     bool isPlaying = false;
