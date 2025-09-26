@@ -8,7 +8,6 @@ public class SongData
     public string Name;
     public string Concept;
     public float BPM;
-    public float PlayLength;
 
 
     [NonSerialized] public Define.Concept ConceptEnum;

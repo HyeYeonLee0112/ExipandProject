@@ -54,7 +54,7 @@ public class UI_Character : UI_Scene
         Bind<TextMeshProUGUI>(typeof(Texts));
         Bind<GameObject>(typeof(GameObjects));
         Bind<Button>(typeof(Btns));
-
+        
         GetButton((int)Btns.SelectButton).onClick.AddListener(OnSelectButtonClick);
 
         StartCoroutine(WaitForDataAndInitialize());

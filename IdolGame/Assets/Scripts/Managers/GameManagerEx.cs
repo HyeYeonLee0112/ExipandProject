@@ -242,6 +242,7 @@ public class GameManagerEx
                 break;
 
             case (int)Define.Routine.Week3:
+                GameScene.RythmInitAction(); //리듬게임 초기화
                 Routine = (int)Define.Routine.RythmGame; // RythmGame으로 설정
                 break;
 

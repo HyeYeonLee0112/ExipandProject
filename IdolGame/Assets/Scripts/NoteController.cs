@@ -25,7 +25,12 @@ public class NoteController : MonoBehaviour
     {
         time += Time.deltaTime;
         rb.velocity = Vector3.down * speed;
-        
+
+        if (Mathf.Abs(GameScene.GameTime - JudgmentTime) < Define.PerfectDiff)
+        {
+            ChangeColor(Color.magenta);
+        }
+
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -36,7 +41,7 @@ public class NoteController : MonoBehaviour
             return;
 
         cometime = time;
-        //Debug.Log($"{cometime} 소요");
+        Debug.Log($"{cometime} 소요");
         
         //판정 대기
         isInJudgmentZone = true;
