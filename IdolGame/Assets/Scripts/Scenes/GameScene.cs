@@ -82,11 +82,12 @@ public class GameScene : BaseScene
         {
             isEnd = false;
 
-            Managers.Game.SongID = (int)Managers.Instance.테스트곡; // enum은 0부터 시작하므로 +1
+            Managers.Game.SongID = (int)Managers.Instance.테스트곡; 
             Debug.Log($"테스트할 경연곡: {Managers.Game.SongName} (ID: {Managers.Game.SongID})");
-            RythmInitAction.Invoke(); //데이터 로드
-
         }
+
+        // 테스트모드든 정상모드든 CoWaitLoad를 시작해야 함
+        StartCoroutine(CoWaitLoad());
 
         return true;
     }
