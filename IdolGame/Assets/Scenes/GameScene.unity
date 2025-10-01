@@ -157,6 +157,8 @@ MonoBehaviour:
   "\uC120\uD0DD\uD560_\uC218\uC5C5": 0
   "\uB9AC\uB4EC\uAC8C\uC784_\uD14C\uC2A4\uD2B8": 0
   "\uD14C\uC2A4\uD2B8\uACE1": 3
+  "\uC8FC\uC778\uACF5_\uD14C\uC2A4\uD2B8": 1
+  "\uCE90\uB9AD\uD130": 2
 --- !u!4 &24231401
 Transform:
   m_ObjectHideFlags: 0
@@ -805,7 +807,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7345653528648047830, guid: b1577dabe1af1c04ca1d93ce6e6203b3, type: 3}
       propertyPath: m_Name
-      value: D
+      value: F
       objectReference: {fileID: 0}
     - target: {fileID: 7345653528648047830, guid: b1577dabe1af1c04ca1d93ce6e6203b3, type: 3}
       propertyPath: m_TagString
@@ -950,7 +952,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7345653528648047830, guid: b1577dabe1af1c04ca1d93ce6e6203b3, type: 3}
       propertyPath: m_Name
-      value: S
+      value: D
       objectReference: {fileID: 0}
     - target: {fileID: 7345653528648047830, guid: b1577dabe1af1c04ca1d93ce6e6203b3, type: 3}
       propertyPath: m_TagString

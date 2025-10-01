@@ -7,37 +7,27 @@ public class _CharacterData
 {
     public int ID;
     public string Name;
+    public string Concept;//필요할까
+    public string Stat1;
+    public string Stat2;
+
     public string NameKR;
-    public string Concept;
     public string ConceptKR;
+
     public string Info;
 
     [NonSerialized] public Define.Characters NameEnum;
     [NonSerialized] public Define.Concept ConceptEnum;
+    [NonSerialized] public Define.StatType Stat1Enum;  // 시너지 능력치1
+    [NonSerialized] public Define.StatType Stat2Enum;  // 시너지 능력치2
 
     public void ParseEnums()
     {
-        // Name 필드 파싱
-        if (string.IsNullOrEmpty(Name) || !Enum.TryParse<Define.Characters>(Name, out Define.Characters parsedName))
-        {
-            NameEnum = Define.Characters.Choha; // 기본값으로 Choha 설정
-            //Debug.LogWarning($"[CharacterData] Name 파싱 실패: '{Name}' -> 기본값 'Choha'로 설정 (ID: {ID})");
-        }
-        else
-        {
-            NameEnum = parsedName;
-        }
+        
+        Enum.TryParse(Name, out Define.Characters NameEnum);
+        Enum.TryParse(Stat1, out Define.Characters Stat1Enum);
+        Enum.TryParse(Stat2, out Define.Characters Stat2Enum);
 
-        // Concept 필드 파싱
-        if (string.IsNullOrEmpty(Concept) || !Enum.TryParse<Define.Concept>(Concept, out Define.Concept parsedConcept))
-        {
-            ConceptEnum = Define.Concept.Fresh; // 기본값으로 Fresh 설정
-           //Debug.LogWarning($"[CharacterData] Concept 파싱 실패: '{Concept}' -> 기본값 'Fresh'로 설정 (ID: {ID})");
-        }
-        else
-        {
-            ConceptEnum = parsedConcept;
-        }
     }
 }
 #endregion

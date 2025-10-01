@@ -3,15 +3,6 @@ using System.IO;
 using UnityEngine;
 
 [Serializable]
-public enum Record
-{
-    //커스터마이징 필요
-    None,
-    Uncheck,
-    Done
-}
-
-[Serializable]
 public class GameData{
 
     public int stage;
@@ -20,12 +11,14 @@ public class GameData{
     public int month;    // 월 (1-12)
     public int day;      // 일 (1-31)
 
+    public int benefit;
     public float[] Stats;
     public float stress;
     
     public _CharacterData Character;
 
-    public string SongName;
+    public int songID = 1; 
+    
 
 }
 
@@ -100,16 +93,32 @@ public class GameManagerEx
         set { _gameData.stress = value; }
     }
 
+    public int SongID
+    {
+        get { return _gameData.songID; }
+
+        set { _gameData.songID = value; }
+    }
+
     public String SongName
     {
-        get { return _gameData.SongName; }
-        set { _gameData.SongName = value; }
+        get
+        {
+            Debug.Log($"현재 경연곡: {Managers.Data.Songs[_gameData.songID].Name}");
+            return Managers.Data.Songs[_gameData.songID].Name; 
+        }
     }
 
     public _CharacterData Character
     {
         get { return _gameData.Character; }
         set { _gameData.Character = value; }
+    }
+
+    public int Benefit
+    {
+        get { return _gameData.benefit; }
+        set { _gameData.benefit = value; }
     }
     #endregion
 
@@ -193,6 +202,12 @@ public class GameManagerEx
         }
 
 
+        //2. 개발모드
+        if (Managers.Instance.주인공_테스트 == true)
+            Character = Managers.Data.Characters[(int)Managers.Instance.캐릭터];
+
+
+
         didInitData = true;
 
     }
@@ -255,12 +270,11 @@ public class GameManagerEx
                 break;
                 
             default:
-                Debug.LogWarning($"알 수 없는 루틴: {Routine}. Week1으로 리셋합니다.");
                 Routine = (int)Define.Routine.Week1;
                 Managers.UI.ShowSceneUI<UI_Home>();
                 break;
         }
-        Debug.Log($"[GameManager] 현재 루틴: {Week} 주차 루틴: {(Define.Routine)Routine}");
+        //Debug.Log($"[GameManager] 현재 루틴: {Week} 주차 루틴: {(Define.Routine)Routine}");
     }
 
     public float Training(int statType)
@@ -288,6 +302,39 @@ public class GameManagerEx
         return value;
     }
     
+    public float CalculateBenefit()
+    {
+        //이 메서드 호출 시기: 리듬게임 끝나자마자(GameScene)
+
+        float benefit = 0; //베네핏(한 경연무대 이후의 얻을 투표수)
+
+        //1. 평균 능력치 기댓값
+        float avgStat = 0;
+        for (int stat = 0; stat < Stats.Length; stat++)
+        {
+            //곡의 시너지 능력치는 가중치 1.5배해서 더해줌
+            if (GameScene.Song != null && (
+                //능력치 1이거나 능력치 2이거나
+                (GameScene.Song.Stat1Enum != null 
+                && (int)GameScene.Song.Stat1Enum == stat)
+                || ( GameScene.Song.Stat2Enum != null 
+                && (int)GameScene.Song.Stat2Enum == stat)
+                ))
+                avgStat += 1.5f * Stats[stat];
+            else
+                avgStat += Stats[stat];
+        }
+        Debug.Log($"능력치 합:{avgStat}");
+        avgStat /= Stats.Length;
+        Debug.Log($"평균 능력치:{avgStat}");
+
+
+        //2. 평균 능력치 기댓값 * 리듬게임 점수
+        benefit += (GameScene.Score * avgStat); //능력 점수 적용
+        Debug.Log($"이 경연 무대에서 얻은 베네핏:{benefit}");
+
+        return benefit;
+    }
     
     #region Save&Load
     public void SaveGame()
@@ -344,6 +391,7 @@ public class GameManagerEx
         Day = 1;    // 1일부터 시작
         Stats = new float[(int)Define.StatType.Max];
         Array.Copy(startData.Stats, _gameData.Stats, startData.Stats.Length);
+        Benefit = startData.benefit;  // startData에서 benefit 값 가져오기
 
     }
 }

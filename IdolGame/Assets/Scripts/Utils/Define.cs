@@ -31,15 +31,13 @@ public class Define
         Miss,
     }
     public static int numsOfComboType = 4;
-    public static float PerfectDiff = 0.045f;
-    public static float GoodDiff = 0.08f;
 
     //리듬게임 노래
     public enum Songs
     {
-        내꺼야,
-        맘마미아,
+        내꺼야 = 1,
         슈퍼소닉,
+        맘마미아,
         날바라바라봐,
 
 
@@ -56,7 +54,7 @@ public class Define
     }
 
     public enum Characters { 
-        Choha,
+        Choha = 1,
         Jian,
         Yeonwoo,
         Seungyeon,
@@ -72,6 +70,7 @@ public class Define
         Hiphop,   // 힙합 걸크러쉬
         Pure      // 청순 몽환
     }
+
     public enum StatType
     {
         Vocal,

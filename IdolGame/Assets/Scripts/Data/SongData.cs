@@ -6,24 +6,30 @@ public class SongData
 {
     public int ID;
     public string Name;
-    public string Concept;
+    public string Concept; //필요할까?
     public float BPM;
+    public string Stat1;
+    public string Stat2;
 
 
-    [NonSerialized] public Define.Concept ConceptEnum;
+    [NonSerialized] public Define.Concept? ConceptEnum;
+    [NonSerialized] public Define.StatType? Stat1Enum;
+    [NonSerialized] public Define.StatType? Stat2Enum;
 
     public void ParseEnums()
     {
-        // Concept 필드가 비어있거나 잘못된 값인 경우 기본값 사용
-        if (string.IsNullOrEmpty(Concept) || !Enum.TryParse<Define.Concept>(Concept, out Define.Concept parsedConcept))
-        {
-            ConceptEnum = Define.Concept.Fresh; // 기본값으로 Fresh 설정
-            //Debug.LogWarning($"[SongData] Concept 파싱 실패: '{Concept}' -> 기본값 'Fresh'로 설정 (ID: {ID})");
-        }
-        else
-        {
-            ConceptEnum = parsedConcept;
-        }
+        // Concept 필드 파싱
+        if (!string.IsNullOrEmpty(Concept) && Enum.TryParse<Define.Concept>(Concept, out Define.Concept conceptEnum))
+            ConceptEnum = conceptEnum;
+
+        // Stat1 필드 파싱
+        if (!string.IsNullOrEmpty(Stat1) && Enum.TryParse<Define.StatType>(Stat1, out Define.StatType stat1Enum))
+            Stat1Enum = stat1Enum;
+
+        // Stat2 필드 파싱
+        if (!string.IsNullOrEmpty(Stat2) && Enum.TryParse<Define.StatType>(Stat2, out Define.StatType stat2Enum))
+            Stat2Enum = stat2Enum;
+
     }
 }
 

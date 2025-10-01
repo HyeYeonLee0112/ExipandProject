@@ -5,7 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="6cc753a2-3fc7-4bbc-8d48-1ecbc07e7aef" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/IdolGame/Assets/Scripts/Managers/StoryManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/IdolGame/Assets/Scripts/Managers/StoryManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/IdolGame/Assets/Resources/1Prefabs/UI/Scene/UI_Home.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/IdolGame/Assets/Resources/1Prefabs/UI/Scene/UI_Home.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/IdolGame/Assets/Resources/1Prefabs/UI/Scene/UI_TitleScene.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/IdolGame/Assets/Resources/1Prefabs/UI/Scene/UI_TitleScene.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/IdolGame/Assets/Scenes/GameScene.unity" beforeDir="false" afterPath="$PROJECT_DIR$/IdolGame/Assets/Scenes/GameScene.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/IdolGame/Assets/Scripts/Scenes/GameScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/IdolGame/Assets/Scripts/Scenes/GameScene.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -26,16 +29,16 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.cidr.known.project.marker": "true",
-    "cf.first.check.clang-format": "false",
-    "cidr.known.project.marker": "true",
-    "git-widget-placeholder": "Dev"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;cf.first.check.clang-format&quot;: &quot;false&quot;,
+    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;Dev&quot;
   }
-}]]></component>
+}</component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
