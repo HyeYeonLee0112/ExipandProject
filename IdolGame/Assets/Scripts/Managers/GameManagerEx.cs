@@ -131,8 +131,6 @@ public class GameManagerEx
     }
 
     int maxValue = 100; //능력치 최대값
-    int minDelta = 3; //능력치 증분값 최소값
-    int maxDelta = 7; //능력치 증분값 최대값+1, 6이라고 보면 됨
 
     const int routinePeriod = 3; // 루틴동안의 기간(주수)
     const int weekDelta = 1; // 평일
@@ -283,12 +281,28 @@ public class GameManagerEx
         //별명
         ref float stat = ref Stats[statType];
 
-        //도입 체크
+        //도입 체크: 능력치가 이미 100이면 return
         if (stat > maxValue)
             return maxValue;
 
-        //증가율 랜덤
-        float value = UnityEngine.Random.Range(minDelta, maxDelta);
+        //증분 기본 세팅
+        int deltaMax = Managers.Data.Valance.statTrainingDeltaMax;
+        int deltaMin = Managers.Data.Valance.statTrainingDeltaMin;
+
+        //증분 세팅: 캐릭터의 시너지 능력치면 증분의 하방과 상방 다 높임
+        if (statType == (int)Character.Stat1Enum)
+        {
+            deltaMax = Managers.Data.Valance.uniqueAbilityTrainingDeltaMax;
+            deltaMin = Managers.Data.Valance.uniqueAbilityTrainingDeltaMin;
+
+            Debug.Log($"시너지 스탯 훈련: 능력치 증가율 조정" +
+                $"\nManagers.Data.Valance.statTrainingDeltaMin{Managers.Data.Valance.statTrainingDeltaMin} Managers.Data.Valance.statTrainingDeltaMax:{Managers.Data.Valance.statTrainingDeltaMax}");
+
+        }
+
+
+        //증가수치 랜덤
+        float value = UnityEngine.Random.Range(deltaMin, deltaMax);
 
         //Debug.Log($"{(Define.StatType)statType} : {stat} += {value}");
 
