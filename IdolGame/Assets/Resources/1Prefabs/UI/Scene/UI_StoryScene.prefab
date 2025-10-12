@@ -485,7 +485,7 @@ GameObject:
   - component: {fileID: 2034286820548474672}
   - component: {fileID: 8450739563109261443}
   m_Layer: 5
-  m_Name: CharacterImage_R
+  m_Name: CharacterImage_L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -508,7 +508,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 300, y: 0}
-  m_SizeDelta: {x: 350, y: 750}
+  m_SizeDelta: {x: 700, y: 1000}
   m_Pivot: {x: 0, y: 0}
 --- !u!222 &2034286820548474672
 CanvasRenderer:
@@ -1288,7 +1288,7 @@ GameObject:
   - component: {fileID: 850315455195221731}
   - component: {fileID: 3712045093730370257}
   m_Layer: 5
-  m_Name: CharacterImage_L
+  m_Name: CharacterImage_R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1310,8 +1310,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 1270, y: 0}
-  m_SizeDelta: {x: 350, y: 750}
+  m_AnchoredPosition: {x: 1100, y: 0}
+  m_SizeDelta: {x: 700, y: 1000}
   m_Pivot: {x: 0, y: 0}
 --- !u!222 &850315455195221731
 CanvasRenderer:
