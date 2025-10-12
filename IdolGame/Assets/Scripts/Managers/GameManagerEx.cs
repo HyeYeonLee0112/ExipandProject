@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
@@ -11,9 +12,12 @@ public class GameData{
     public int month;    // 월 (1-12)
     public int day;      // 일 (1-31)
 
-    public int benefit;
-    public float[] Stats;
+    public int preBenefit; //이전 스테이지의 베네핏
+    public int curBenefit; //현재까지의 베네핏
+    public float[] Stats; //능력치 배열
     public float stress;
+
+    public List<int> PlayableSong; //플레이 가능한 곡 목록
     
     public _CharacterData Character;
 
@@ -115,10 +119,22 @@ public class GameManagerEx
         set { _gameData.Character = value; }
     }
 
-    public int Benefit
+    public int PreBenefit
     {
-        get { return _gameData.benefit; }
-        set { _gameData.benefit = value; }
+        get { return _gameData.preBenefit; }
+        set { _gameData.preBenefit = value; }
+    }
+
+    public int CurBenefit
+    {
+        get { return _gameData.curBenefit; }
+        set { _gameData.curBenefit = value; }
+    }
+
+    public List<int> PlayableSong
+    {
+        get { return _gameData.PlayableSong; }
+        set { _gameData.PlayableSong = value; }
     }
     #endregion
 
@@ -243,6 +259,11 @@ public class GameManagerEx
                 break;
 
             case (int)Define.Routine.Ranking:
+                Managers.UI.ShowSceneUI<UI_SelectSong>();
+                ++Routine;
+                break;
+
+            case (int)Define.Routine.SelectSong:
             case (int)Define.Routine.Story:
                 Managers.UI.ShowSceneUI<UI_Home>();
                 Week -= weekDelta;
@@ -295,8 +316,7 @@ public class GameManagerEx
             deltaMax = Managers.Data.Valance.uniqueAbilityTrainingDeltaMax;
             deltaMin = Managers.Data.Valance.uniqueAbilityTrainingDeltaMin;
 
-            Debug.Log($"시너지 스탯 훈련: 능력치 증가율 조정" +
-                $"\nManagers.Data.Valance.statTrainingDeltaMin{Managers.Data.Valance.statTrainingDeltaMin} Managers.Data.Valance.statTrainingDeltaMax:{Managers.Data.Valance.statTrainingDeltaMax}");
+            //Debug.Log($"시너지 스탯 훈련: 능력치 증가율 조정" );
 
         }
 
@@ -405,7 +425,16 @@ public class GameManagerEx
         Day = 1;    // 1일부터 시작
         Stats = new float[(int)Define.StatType.Max];
         Array.Copy(startData.Stats, _gameData.Stats, startData.Stats.Length);
-        Benefit = startData.benefit;  // startData에서 benefit 값 가져오기
+        PreBenefit = startData.benefit;  // startData에서 benefit 값 가져오기
+        CurBenefit = startData.benefit;  // startData에서 benefit 값 가져오기
 
+        // 플레이 가능한 곡 목록 초기화 (크기 6, 숫자 2부터)
+        PlayableSong = new List<int>();
+        for (int i = 2; i <= 7; i++)
+        {
+            PlayableSong.Add(i);
+        }
+
+     
     }
 }
