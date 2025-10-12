@@ -1,908 +1,980 @@
 {
-    "songID": 1,
+    "songID": 2,
     "songName": "슈퍼소닉",
     "notes": [
         {
-            "time": 3.246875047683716,
+            "time": 2.0214285850524904,
             "lane": 0,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 3.832812547683716,
+            "time": 2.3428571224212648,
             "lane": 1,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 4.184374809265137,
+            "time": 2.557142972946167,
             "lane": 2,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 4.653124809265137,
+            "time": 3.0928571224212648,
             "lane": 3,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 5.121874809265137,
+            "time": 3.8428571224212648,
             "lane": 2,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 5.590624809265137,
+            "time": 4.164285659790039,
             "lane": 1,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 6.059374809265137,
+            "time": 4.5928568840026859,
             "lane": 0,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 6.762499809265137,
-            "lane": 1,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 7.231249809265137,
-            "lane": 2,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 7.582812309265137,
+            "time": 5.235713958740234,
             "lane": 3,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 8.051562309265137,
+            "time": 5.449999809265137,
+            "lane": 2,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 5.557142734527588,
+            "lane": 1,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 6.0928568840026859,
+            "lane": 2,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 6.52142858505249,
             "lane": 0,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 8.754687309265137,
-            "lane": 3,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 9.574999809265137,
-            "lane": 1,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 10.395312309265137,
+            "time": 7.057142734527588,
             "lane": 2,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 11.215624809265137,
+            "time": 7.378571510314941,
+            "lane": 1,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 7.914285659790039,
+            "lane": 3,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 8.235713958740235,
             "lane": 0,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 11.918749809265137,
-            "lane": 2,
+            "time": 8.664285659790039,
+            "lane": 3,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 12.504687309265137,
+            "time": 9.092857360839844,
             "lane": 0,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 12.973437309265137,
+            "time": 9.521428108215332,
             "lane": 3,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 13.442187309265137,
+            "time": 9.949999809265137,
             "lane": 1,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 13.910937309265137,
+            "time": 10.378571510314942,
+            "lane": 1,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 10.807143211364746,
+            "lane": 2,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 11.235713958740235,
+            "lane": 2,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 11.771428108215332,
             "lane": 0,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 14.379687309265137,
+            "time": 12.199999809265137,
             "lane": 0,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 14.848437309265137,
+            "time": 12.521428108215332,
+            "lane": 3,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 12.949999809265137,
+            "lane": 3,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 13.378571510314942,
             "lane": 1,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 15.199999809265137,
-            "lane": 1,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 15.668749809265137,
+            "time": 13.807143211364746,
             "lane": 2,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 16.020313262939454,
-            "lane": 2,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 16.489063262939454,
-            "lane": 3,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 16.840625762939454,
-            "lane": 3,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 17.426563262939454,
+            "time": 14.235713958740235,
             "lane": 1,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 17.778125762939454,
+            "time": 14.664285659790039,
+            "lane": 1,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 15.092857360839844,
+            "lane": 2,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 15.521428108215332,
+            "lane": 1,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 16.057144165039064,
+            "lane": 2,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 16.592857360839845,
+            "lane": 1,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 17.128572463989259,
             "lane": 3,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 18.129688262939454,
+            "time": 17.342857360839845,
             "lane": 0,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 18.598438262939454,
-            "lane": 2,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 19.067188262939454,
-            "lane": 1,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 19.418750762939454,
-            "lane": 1,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 19.887500762939454,
+            "time": 17.664287567138673,
             "lane": 3,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 20.239063262939454,
+            "time": 18.092857360839845,
+            "lane": 1,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 18.307144165039064,
+            "lane": 1,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 18.842857360839845,
+            "lane": 2,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 19.057144165039064,
+            "lane": 3,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 19.27142906188965,
             "lane": 0,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 20.707813262939454,
+            "time": 19.592857360839845,
             "lane": 2,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 21.059375762939454,
+            "time": 19.914287567138673,
             "lane": 1,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 21.879688262939454,
+            "time": 20.128572463989259,
             "lane": 3,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 22.231250762939454,
-            "lane": 2,
+            "time": 20.77142906188965,
+            "lane": 0,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 21.200000762939454,
+            "lane": 1,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 21.735715866088868,
+            "lane": 1,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 22.592857360839845,
+            "lane": 1,
             "type": "normal",
             "duration": 0.0
         },
         {
             "time": 22.700000762939454,
-            "lane": 1,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 23.168750762939454,
-            "lane": 3,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 23.520313262939454,
-            "lane": 0,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 24.106250762939454,
-            "lane": 1,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 24.575000762939454,
-            "lane": 1,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 24.692188262939454,
             "lane": 2,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 25.160938262939454,
-            "lane": 1,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 25.746875762939454,
-            "lane": 3,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 26.098438262939454,
+            "time": 23.128572463989259,
             "lane": 0,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 26.450000762939454,
+            "time": 23.450000762939454,
+            "lane": 3,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 23.878572463989259,
+            "lane": 1,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 24.628572463989259,
             "lane": 2,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 26.684375762939454,
+            "time": 24.842857360839845,
             "lane": 1,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 27.153125762939454,
-            "lane": 3,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 27.973438262939454,
-            "lane": 0,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 28.207813262939454,
-            "lane": 0,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 28.676563262939454,
-            "lane": 3,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 28.910938262939454,
-            "lane": 3,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 29.731250762939454,
-            "lane": 1,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 29.848438262939454,
+            "time": 25.164287567138673,
             "lane": 2,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 30.317188262939454,
-            "lane": 1,
+            "time": 25.485715866088868,
+            "lane": 3,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 30.785938262939454,
+            "time": 25.592857360839845,
+            "lane": 0,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 26.128572463989259,
             "lane": 2,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 31.137500762939454,
+            "time": 26.342857360839845,
             "lane": 1,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 31.489063262939454,
+            "time": 26.557144165039064,
             "lane": 3,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 31.840625762939454,
+            "time": 26.77142906188965,
             "lane": 0,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 32.30937576293945,
-            "lane": 3,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 32.77812576293945,
-            "lane": 3,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 33.24687576293945,
-            "lane": 0,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 33.59843826293945,
-            "lane": 0,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 34.06718826293945,
-            "lane": 3,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 34.77031326293945,
-            "lane": 1,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 35.00468826293945,
+            "time": 27.307144165039064,
             "lane": 2,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 35.59062576293945,
-            "lane": 0,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 36.05937576293945,
-            "lane": 3,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 36.87968826293945,
+            "time": 27.52142906188965,
             "lane": 1,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 37.11406326293945,
+            "time": 28.057144165039064,
+            "lane": 0,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 28.592857360839845,
+            "lane": 3,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 28.914287567138673,
+            "lane": 3,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 29.235715866088868,
+            "lane": 1,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 29.450000762939454,
             "lane": 2,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 37.46562576293945,
+            "time": 29.77142906188965,
+            "lane": 1,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 30.307144165039064,
+            "lane": 0,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 30.52142906188965,
             "lane": 3,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 31.057144165039064,
+            "lane": 1,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 31.700000762939454,
+            "lane": 0,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 32.021427154541019,
+            "lane": 3,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 32.342857360839847,
+            "lane": 0,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 33.092857360839847,
+            "lane": 0,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 33.52143096923828,
+            "lane": 3,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 33.95000076293945,
+            "lane": 0,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 34.37857437133789,
+            "lane": 3,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 34.80714416503906,
+            "lane": 0,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 35.235713958740237,
+            "lane": 3,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 35.87857437133789,
+            "lane": 1,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 36.092857360839847,
+            "lane": 2,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 36.52143096923828,
+            "lane": 0,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 36.95000076293945,
+            "lane": 3,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 37.37857437133789,
+            "lane": 1,
             "type": "normal",
             "duration": 0.0
         },
         {
             "time": 37.70000076293945,
+            "lane": 2,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 38.342857360839847,
             "lane": 0,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 37.93437576293945,
-            "lane": 2,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 38.16875076293945,
-            "lane": 1,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 38.40312576293945,
-            "lane": 3,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 39.10625076293945,
+            "time": 38.66428756713867,
             "lane": 0,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 39.57500076293945,
-            "lane": 2,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 40.04375076293945,
-            "lane": 1,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 40.86406326293945,
+            "time": 39.092857360839847,
             "lane": 0,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 41.09843826293945,
+            "time": 39.62857437133789,
             "lane": 3,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 41.33281326293945,
+            "time": 40.05714416503906,
+            "lane": 3,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 40.37857437133789,
+            "lane": 3,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 40.91428756713867,
+            "lane": 1,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 41.02143096923828,
+            "lane": 2,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 41.342857360839847,
+            "lane": 1,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 41.66428756713867,
             "lane": 0,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 41.80156326293945,
+            "time": 42.092857360839847,
             "lane": 3,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 42.62187576293945,
+            "time": 42.95000076293945,
+            "lane": 1,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 43.16428756713867,
+            "lane": 2,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 43.70000076293945,
             "lane": 0,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 42.97343826293945,
+            "time": 44.12857437133789,
+            "lane": 3,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 44.55714416503906,
             "lane": 0,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 43.44218826293945,
-            "lane": 3,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 43.79375076293945,
-            "lane": 1,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 44.26250076293945,
-            "lane": 1,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 44.61406326293945,
-            "lane": 3,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 45.08281326293945,
+            "time": 45.20000076293945,
             "lane": 2,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 45.55156326293945,
+            "time": 45.41428756713867,
             "lane": 2,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 46.02031326293945,
+            "time": 45.62857437133789,
+            "lane": 1,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 45.842857360839847,
+            "lane": 3,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 46.37857437133789,
             "lane": 0,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 46.48906326293945,
-            "lane": 2,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 46.95781326293945,
-            "lane": 1,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 47.30937576293945,
-            "lane": 3,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 47.77812576293945,
+            "time": 46.592857360839847,
             "lane": 0,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 48.12968826293945,
-            "lane": 1,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 48.48125076293945,
+            "time": 46.80714416503906,
             "lane": 2,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 48.95000076293945,
+            "time": 47.02143096923828,
+            "lane": 1,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 47.235713958740237,
             "lane": 3,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 49.41875076293945,
-            "lane": 2,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 49.77031326293945,
-            "lane": 1,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 50.23906326293945,
+            "time": 47.66428756713867,
             "lane": 0,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 50.82500076293945,
-            "lane": 3,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 51.17656326293945,
-            "lane": 1,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 51.52812576293945,
+            "time": 48.20000076293945,
             "lane": 2,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 51.87968826293945,
+            "time": 48.52143096923828,
+            "lane": 1,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 49.80714416503906,
+            "lane": 3,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 50.02143096923828,
             "lane": 0,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 52.23125076293945,
-            "lane": 3,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 52.46562576293945,
-            "lane": 1,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 52.81718826293945,
-            "lane": 2,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 53.28593826293945,
+            "time": 50.55714416503906,
             "lane": 0,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 53.63750076293945,
-            "lane": 3,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 53.98906326293945,
-            "lane": 1,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 54.45781326293945,
-            "lane": 2,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 54.57500076293945,
-            "lane": 2,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 55.04375076293945,
+            "time": 51.092857360839847,
             "lane": 0,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 55.86406326293945,
+            "time": 51.842857360839847,
             "lane": 1,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 56.09843826293945,
-            "lane": 3,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 56.80156326293945,
-            "lane": 1,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 56.91875076293945,
+            "time": 52.16428756713867,
             "lane": 2,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 57.15312576293945,
+            "time": 52.485713958740237,
             "lane": 0,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 57.50468826293945,
-            "lane": 2,
+            "time": 52.91428756713867,
+            "lane": 3,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 57.85625076293945,
+            "time": 53.342857360839847,
             "lane": 1,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 58.09062576293945,
+            "time": 53.55714416503906,
             "lane": 2,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 58.44218826293945,
-            "lane": 2,
+            "time": 53.87857437133789,
+            "lane": 3,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 58.91093826293945,
-            "lane": 1,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 59.37968826293945,
+            "time": 54.20000076293945,
             "lane": 0,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 60.08281326293945,
-            "lane": 3,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 60.55156326293945,
-            "lane": 1,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 61.02031326293945,
+            "time": 54.62857437133789,
             "lane": 2,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 61.37187576293945,
+            "time": 55.05714416503906,
+            "lane": 1,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 55.485713958740237,
+            "lane": 3,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 55.91428756713867,
             "lane": 0,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 61.60625076293945,
+            "time": 56.66428756713867,
             "lane": 3,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 61.84062576293945,
-            "lane": 3,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 62.30937576293945,
-            "lane": 1,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 62.66093826293945,
-            "lane": 2,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 63.48125076293945,
+            "time": 57.092857360839847,
             "lane": 0,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 63.71562576293945,
-            "lane": 3,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 64.18437194824219,
-            "lane": 1,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 64.77030944824219,
-            "lane": 2,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 65.47343444824219,
+            "time": 57.52143096923828,
             "lane": 0,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 66.05937194824219,
-            "lane": 2,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 66.52812194824219,
-            "lane": 1,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 66.99687194824219,
+            "time": 57.95000076293945,
             "lane": 3,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 67.58280944824219,
-            "lane": 3,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 67.93437194824219,
-            "lane": 2,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 68.40312194824219,
+            "time": 58.37857437133789,
             "lane": 0,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 68.87187194824219,
-            "lane": 1,
-            "type": "normal",
-            "duration": 0.0
-        },
-        {
-            "time": 69.69218444824219,
+            "time": 58.91428756713867,
             "lane": 3,
             "type": "normal",
             "duration": 0.0
         },
         {
-            "time": 70.16093444824219,
+            "time": 59.12857437133789,
+            "lane": 0,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 59.45000076293945,
+            "lane": 3,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 60.20000076293945,
+            "lane": 0,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 60.52143096923828,
+            "lane": 3,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 60.95000076293945,
+            "lane": 0,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 61.37857437133789,
+            "lane": 3,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 61.80714416503906,
+            "lane": 1,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 62.235713958740237,
+            "lane": 2,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 63.30714416503906,
+            "lane": 0,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 63.41428756713867,
+            "lane": 3,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 63.735713958740237,
+            "lane": 1,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 64.37857055664063,
+            "lane": 2,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 64.9142837524414,
+            "lane": 0,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 65.6642837524414,
+            "lane": 3,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 66.19999694824219,
+            "lane": 1,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 66.62857055664063,
+            "lane": 3,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 66.94999694824219,
+            "lane": 0,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 67.27142333984375,
+            "lane": 2,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 67.59285736083985,
+            "lane": 1,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 68.23571014404297,
+            "lane": 2,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 68.6642837524414,
+            "lane": 0,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 69.09285736083985,
+            "lane": 3,
+            "type": "normal",
+            "duration": 0.0
+        },
+        {
+            "time": 69.73571014404297,
             "lane": 0,
             "type": "normal",
             "duration": 0.0
         }
     ],
-    "bpm": 128.0,
+    "bpm": 140.0,
     "noteTravelTime": 2.0
 }
