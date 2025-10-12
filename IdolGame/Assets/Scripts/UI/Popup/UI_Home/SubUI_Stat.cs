@@ -72,7 +72,7 @@ public class SubUI_Stat : UI_Popup
     void GoToHome(PointerEventData e)
     {
         UI_Home home = FindObjectOfType<UI_Home>();
-        home.togglePanel((int)UI_Home.Panels.BasicPanel);
+        home.togglePanel((int)UI_Home.Objects.BasicPanel);
     }
 
     void Reset()
