@@ -66,4 +66,23 @@ public class StoryManager
         return true;
 
     }
+
+	// 이전 대사로 이동, 이동 성공 시 true
+	public bool PrevLine()
+	{
+		if (curID <= startID)
+		{
+			Debug.Log("첫 대사입니다. 더 뒤로 갈 수 없습니다.");
+			return false;
+		}
+
+		--curID;
+		if (Managers.Data.Stories.ContainsKey(curID) == false)
+		{
+			// 비정상 ID라면 다시 앞으로 복원
+			++curID;
+			return false;
+		}
+		return true;
+	}
 }
