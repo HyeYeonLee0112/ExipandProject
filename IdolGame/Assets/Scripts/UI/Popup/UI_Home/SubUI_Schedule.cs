@@ -105,6 +105,9 @@ public class SubUI_Schedule : UI_Popup
     {
         UI_Home home = FindObjectOfType<UI_Home>();
         home.togglePanel((int)UI_Home.Panels.BasicPanel);
+
+
+        //클리어
     }
 
 

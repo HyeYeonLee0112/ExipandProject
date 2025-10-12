@@ -70,7 +70,7 @@ public class NoteController : MonoBehaviour
         #region 디버깅
         outtime = time;
         staytime = outtime - cometime;
-        Debug.Log($"{staytime} 체류, 중간 초 {(staytime+ outtime)}");
+        //Debug.Log($"{staytime} 체류, 중간 초 {(staytime+ outtime)}");
 
         //디버깅 용
         if (Managers.Instance.리듬게임_테스트 == true)
