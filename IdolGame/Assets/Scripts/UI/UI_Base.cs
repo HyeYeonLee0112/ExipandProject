@@ -150,17 +150,16 @@ public abstract class UI_Base : MonoBehaviour
 
     protected GameObject GetObject(int idx) { return Get<GameObject>(idx);  }
 
-    protected Sprite GetCharacter(string name)
+    protected Sprite GetCharacter(string path)
     {
         try
         {
-            return Managers.Resource.LoadSprite($"Characters/{name}");
+            return Managers.Resource.LoadSprite($"Characters/{path}");
         }
         catch (NullReferenceException e)
         {
-            Debug.LogWarning($"{name}의 이미지가 없습니다.  기본 이미지로 교체함:{e}, " +
-                $"근데 여기서 또 오류 나면 기본 이미지도 없는거임 ");
-            return Managers.Resource.LoadSprite($"Characters/Basic");
+            Debug.LogWarning($"{name}의 이미지가 없습니다.  기본 이미지 Jian으로 교체함:{e}");
+            return Managers.Resource.LoadSprite($"Characters/School/Jian");
 
         }
     }

@@ -200,11 +200,8 @@ public class UI_Character : UI_Scene
     {
         if (_characters[_selectedCharacterIndex] != null)
         {
-            Sprite characterSprite = GetCharacter(_characters[_selectedCharacterIndex].Name);
-            if (characterSprite != null)
-            {
-                GetImage((int)Images.CharacterImage).sprite = characterSprite;
-            }
+            Sprite characterSprite = GetCharacter($"School/{_characters[_selectedCharacterIndex].Name}");
+            GetImage((int)Images.CharacterImage).sprite = characterSprite;
         }
     }
 
