@@ -131,7 +131,16 @@ public class UI_StoryScene : UI_Scene
 
 			TryAddPortrait("Seungyeon", $"{StandingResourceRoot}/Seungyeon_School");
 			TryAddPortrait("승연", $"{StandingResourceRoot}/Seungyeon_School");
-		}
+
+			TryAddPortrait("Yeonwoo", $"{StandingResourceRoot}/Yeonwoo_School");
+			TryAddPortrait("연우", $"{StandingResourceRoot}/Yeonwoo_School");
+
+			TryAddPortrait("Heena", $"{StandingResourceRoot}/Heena_School");
+			TryAddPortrait("희나", $"{StandingResourceRoot}/Heena_School");
+
+			TryAddPortrait("Choha", $"{StandingResourceRoot}/Choha_School");
+			TryAddPortrait("초하", $"{StandingResourceRoot}/Choha_School");
+    }
 
 		void TryAddPortrait(string key, string resourcePath)
 		{
@@ -259,12 +268,6 @@ public class UI_StoryScene : UI_Scene
         else
         {
             Debug.Log("대화 끝!");
-            // 1회차 공통 스토리 종료 시 캐릭터 선택창 오픈 (처음 한 번만)
-            if (Managers.Game != null && Managers.Game.Stage == 1 && Managers.Game.Character == null)
-            {
-                Managers.UI.ShowSceneUI<UI_Character>();
-                return;
-            }
             Managers.Game.RoutineExcute();
         }
     }
