@@ -7,6 +7,23 @@ using System;
 
 public class CustomWindow : EditorWindow
 {
+    //매우 중요!!!! 다운 로드해야 하는 데이터 시트 이름 넣기
+    enum data
+    {
+        StoryData,
+        SongData,
+        SNSData,
+
+        //개인 스토리 데이터
+        ChohaData,
+        JianData,
+        YeonWooData,
+        SeungYeonData,
+        ChaHyunData,
+        HeeNaData
+
+    }
+
     [MenuItem("Custom/DownloadJson")] //해당 버튼을 누르면 Init 함수가 실행
     private static void DownloadWindow()
     {
@@ -15,9 +32,6 @@ public class CustomWindow : EditorWindow
         {
             SaveSheetToJson($"{dataName}");
         }
-
-/*        CustomWindow eidtorWindow = GetWindow<CustomWindow>(); //윈도우 생성
-        eidtorWindow.Show(); //윈도우 열기*/
         
 
     }
@@ -36,12 +50,7 @@ public class CustomWindow : EditorWindow
         SaveSheetToJson(testSheetName);
     }
 
-    //매우 중요!!!! 다운 로드해야 하는 데이터 시트 이름 넣기
-    enum data { 
-        StoryData,
-        SongData,
-        SNSData,
-    }
+
     bool[] isSelected = new bool[Enum.GetNames(typeof(data)).Length];
 
     private void OnGUI()
@@ -54,9 +63,7 @@ public class CustomWindow : EditorWindow
     private const string googleSheetsBaseUrl =
         "https://script.google.com/macros/s/AKfycbwm61DxwuMUZZckzDj8Z3k1XVg52vuwYCqj36ccsLSk-RacSm9UddI-jW8-v0OHtms_/exec";
         
-    //이전 게임 데이터
-    //"https://script.google.com/macros/s/AKfycbxEiyQLkjWDytu2-BhtvFv920zSm8Iob9xuks4UEcQurm11md5y07GFGfVaqHxNI1CSxQ/exec";
-
+    
     public static void SaveSheetToJson(string sheetName)
     {
         string url = googleSheetsBaseUrl + "?sheet=" + sheetName;

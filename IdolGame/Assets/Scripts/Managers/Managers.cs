@@ -38,9 +38,11 @@ public class Managers : MonoBehaviour
 
     [Header("리듬게임 테스트")]
     public bool 리듬게임_테스트 = false;
-    public Define.Songs 테스트곡 = 0; 
+    public Define.Songs 테스트곡 ;
 
-
+    [Header("주인공")]
+    public bool 주인공_테스트 = false;
+    public Define.Characters 캐릭터 = Define.Characters.Jian;
     #endregion
 
     static Action init;
@@ -102,7 +104,6 @@ public class Managers : MonoBehaviour
 
 
         }
-        
 
     }
 /*
@@ -118,9 +119,7 @@ public class Managers : MonoBehaviour
     {
         if (IsPreloaded == true)
             return;
-            //yield break;
 
-        Debug.Log("데이터 이닛");
         Data.Init(); // 데이터 매니저 초기화 (비동기 로딩)
 
         IsPreloaded = true; // 프리로딩 완료 플래그 설정

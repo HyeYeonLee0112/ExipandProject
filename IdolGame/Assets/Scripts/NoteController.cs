@@ -13,6 +13,7 @@ public class NoteController : MonoBehaviour
 
     float time = 0; //시간 재기
     float cometime = 0; //도착 시간
+    float outtime = 0; //도착 시간
     float staytime = 0;//체류 시간
 
     void Start()
@@ -26,10 +27,14 @@ public class NoteController : MonoBehaviour
         time += Time.deltaTime;
         rb.velocity = Vector3.down * speed;
 
-        if (Mathf.Abs(GameScene.GameTime - JudgmentTime) < Define.PerfectDiff)
+        if (Managers.Instance.리듬게임_테스트 == true)
         {
-            ChangeColor(Color.magenta);
+            if (Mathf.Abs(GameScene.GameTime - JudgmentTime) < Managers.Data.Valance.PerfectDiff)
+                ChangeColor(Color.magenta);
+/*            else if (Mathf.Abs(GameScene.GameTime - JudgmentTime) < Managers.Data.Valance.GoodDiff)
+                ChangeColor(Color.yellow);*/
         }
+
 
     }
 
@@ -63,8 +68,9 @@ public class NoteController : MonoBehaviour
             return;
 
         #region 디버깅
-        staytime = time - cometime;
-        //Debug.Log($"{staytime} 체류");
+        outtime = time;
+        staytime = outtime - cometime;
+        //Debug.Log($"{staytime} 체류, 중간 초 {(staytime+ outtime)}");
 
         //디버깅 용
         if (Managers.Instance.리듬게임_테스트 == true)

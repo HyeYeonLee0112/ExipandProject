@@ -2,6 +2,7 @@
 using UnityEngine.EventSystems;
 using System;
 using TMPro;
+using UnityEngine;
 
 public class UI_RythmGameScene : UI_Scene
 {
@@ -10,7 +11,7 @@ public class UI_RythmGameScene : UI_Scene
     {
         JudgeText,
         ComboText,
-
+        ScoreText
     }
 
     enum Btns
@@ -18,6 +19,8 @@ public class UI_RythmGameScene : UI_Scene
         Button,
         
     }
+
+    Slider scoreSlider;
 #endregion
 
     //1변수: 콤보타입(퍼펙, 미스)
@@ -29,6 +32,7 @@ public class UI_RythmGameScene : UI_Scene
         //매핑
         Bind<Button>(typeof(Btns));
         Bind<TextMeshProUGUI>(typeof(Texts));
+        scoreSlider = Util.FindChild<Slider>(this.gameObject, "Slider", true);
 
         AddUIEvent(GetButton((int)Btns.Button).gameObject, SkipButtonFunc);
 
@@ -48,18 +52,26 @@ public class UI_RythmGameScene : UI_Scene
 
     private void Reset()
     {
-        GetText((int)Texts.JudgeText).gameObject.SetActive(false);
+        GetText((int)Texts.ScoreText).gameObject.SetActive(false);
         GetText((int)Texts.ComboText).gameObject.SetActive(false);
+        GetText((int)Texts.JudgeText).gameObject.SetActive(false);
+
+        scoreSlider.value = 0;
     }
 
     void UpdateScore(int comboType, int stack)
     {
 
+        GetText((int)Texts.ScoreText).gameObject.SetActive(true);
         GetText((int)Texts.JudgeText).gameObject.SetActive(true);
         GetText((int)Texts.ComboText).gameObject.SetActive(true);
 
+        GetText((int)Texts.ScoreText).text = $"{GameScene.Score:N0} 점";
         GetText((int)Texts.ComboText).text = $"{stack}";
         GetText((int)Texts.JudgeText).text = $"{(Define.ComboType) comboType}";
+
+        scoreSlider.value = GameScene.Score / (Managers.Data.Valance.StageCut[Managers.Game.Stage]);
+
     }
 
     private void OnDestroy()

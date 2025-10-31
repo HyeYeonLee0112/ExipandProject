@@ -13,15 +13,8 @@ public class ResourceManager
 
     public Sprite LoadSprite (string path)
     {
-/*        Sprite sprite = Resources.Load<Sprite>($"3Sprites/{path}");
 
-        if (sprite == null)
-            Debug.Log($"3Sprites/{path}�� ���̴�");
-
-        return sprite;
-*/
-
-        return Resources.Load<Sprite>($"3Sprites/{path}");
+        return Resources.Load<Sprite>($"4Art/{path}");
     }
 
 

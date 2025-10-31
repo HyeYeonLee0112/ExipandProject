@@ -1,13 +1,7 @@
 {
     "songID": 1,
-    "songName": "맘마미아",
+    "songName": "내꺼야",
     "notes": [
-        {
-            "time": 1.0203125476837159,
-            "lane": 3,
-            "type": "normal",
-            "duration": 0.0
-        },
         {
             "time": 2.895312547683716,
             "lane": 0,

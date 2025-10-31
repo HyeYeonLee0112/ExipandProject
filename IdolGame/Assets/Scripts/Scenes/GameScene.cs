@@ -6,26 +6,33 @@ using UnityEngine;
 public class GameScene : BaseScene
 {
     #region 리듬게임씬 관련 필드
-    public bool didInitalize = false; //리듬게임 시작(로딩)이 완료되었는지
-    bool didFinalize = false; //리듬게임 끝날 때, 종료effect 처리를 했는지
-    bool isEnd = false; //리듬게임 끝났는지
-
     Vector2[] Pos = new Vector2[Define.numsOfComboType]; //라인 별 노트 생성 위치 저장 
     GameObject noteContainer; //노트 모음(하이어라키 상 구조 정리용)
     GameObject judgmentBar; //판정선 게임 오브젝트
 
     List<NoteData> notes; //노트 생성을 위한 리듬 노트 데이터
     public static Queue<NoteController>[] noteQ; //리듬 판정을 위한 노트 관리용 큐
-    public static int[] score = new int[4];//점수 데이터 저장 
-    
+
+    public bool didInitalize = false; //리듬게임 시작(로딩)이 완료되었는지
+    bool didFinalize = false; //리듬게임 끝날 때, 종료effect 처리를 했는지
+    bool isEnd = false; //리듬게임 끝났는지
 
     public int preComboType = -1; //이전 콤보 유형
     public int numsOfCombo = 1; // 연속 콤보 누적
 
+    public static int[] comboArr = new int[Define.numsOfComboType];//점수 데이터 저장 
+    static int score;
+    static public int Score
+    {
+        get { return score; }
+        set { score = value; }
+    }
+
+
     enum KeyBoard
     {
-        S,
         D,
+        F,
         J,
         K
     }
@@ -37,24 +44,20 @@ public class GameScene : BaseScene
         get { return time; }
     }
     float noteSpeed = 6f; //노트 이동 속도 (NoteController와 동일)
-    float requiredTiming = 1.44f; //노트가 바에 도착하는데 걸리는 시간 (한 번만 계산)
-    public float perfectDiff = 0.2f;
-
-    static String songName;
-    static public String SongName
+    float requiredTiming = 1.425f; //노트가 바에 도착하는데 걸리는 시간 (한 번만 계산)
+    static public string SongName
     {
-        get {
+        get { return Managers.Game.SongName; }
+    }
 
-            //테스트 모드
-            if (Managers.Instance.리듬게임_테스트 == true)
-                songName = Enum.GetName(typeof(Define.Songs), Managers.Instance.테스트곡);
-
-            if (String.IsNullOrEmpty(songName))
-                songName = Enum.GetNames(typeof(Define.Songs))[0];
-            //없으면 내꺼야로 set
-
-            return songName; }
-        set { songName = value; }
+    static SongData song;
+    public static SongData Song
+    {
+        get
+        {
+            Managers.Data.Songs.TryGetValue(Managers.Game.SongID , out song);
+            return song;
+        }
     }
 
     bool isPlaying = false;
@@ -72,62 +75,69 @@ public class GameScene : BaseScene
         if(!base.Init())
             return false;
 
-        StartCoroutine(CoWaitLoad());
-
         RythmInitAction -= RythmGameReset;
         RythmInitAction += RythmGameReset;
 
         if (Managers.Instance.리듬게임_테스트 == true)
         {
+            Managers.Game.Routine = (int)Define.Routine.RythmGame;
             isEnd = false;
-            RythmInitAction.Invoke();
 
-            return true;
+            Managers.Game.SongID = (int)Managers.Instance.테스트곡; 
+            Debug.Log($"테스트할 경연곡: {Managers.Game.SongName} (ID: {Managers.Game.SongID})");
+
+
         }
+
+        // 테스트모드든 정상모드든 CoWaitLoad를 시작해야 함
+        StartCoroutine(CoWaitLoad());
 
         return true;
     }
 
     private void Update()
     {
-        if ( Managers.Instance.리듬게임_테스트 != true &&
-            (Managers.Game.Routine != (int)Define.Routine.RythmGame 
-            && isEnd == true) )
+        if (Managers.Game.Routine != (int)Define.Routine.RythmGame
+            && isEnd == true)
             return;
 
         //로드 끝날때까지 대기
         while (didInitalize == false)
             return;
 
+
         //리듬게임 플레이
         PlayRythmGame();
     }
 
+    //본게임 로드
     IEnumerator CoWaitLoad()
     {
         //데이터 로드true 될때까지 대기
         while (Managers.Data.Loaded() == false)
             yield return null;
 
-        //UI: 시작 화면
+        //시작 UI set
         Managers.UI.CloseAllPopupUI();
 
-        if (Managers.Instance.리듬게임_테스트 == true)
+        //1. 리듬게임 테스트인 경우
+        if(Managers.Instance.리듬게임_테스트 == true)
         {
             Managers.UI.ShowSceneUI<UI_RythmGameScene>();
-            isEnd = false;
+            RythmGameReset();
 
-            yield break;
         }
-
-        if ( Managers.Game.didStart == false 
-            && Managers.Instance.인트로_스킵 == false  )
-        {
-            Managers.UI.ShowSceneUI<UI_TitleScene>();
-            Managers.Game.didStart = true;
-        }
+        //2. 일반 플레이인 경우
         else
-            Managers.UI.ShowSceneUI<UI_Home>();
+        {
+            Managers.Game.didStart = true;
+
+            if (Managers.Instance.인트로_스킵 == true)
+                Managers.UI.ShowSceneUI<UI_Home>();
+            else
+                Managers.UI.ShowSceneUI<UI_TitleScene>();
+        }
+
 
         yield return new WaitForSeconds(0.5f);
     }
@@ -136,7 +146,15 @@ public class GameScene : BaseScene
 
     void RythmGameReset()
     {
+        StartCoroutine(CoRythmGameLoad());
+
+    }
+
+    IEnumerator CoRythmGameLoad()
+    {
         Debug.Log("리듬게임RythmGameReset--------------------------------------------");
+
+        Managers.UI.ShowSceneUI<UI_Loading>();
 
         Managers.Input.KeyAction -= OnRhythmKeyInput;
         Managers.Input.KeyAction += OnRhythmKeyInput;
@@ -147,18 +165,15 @@ public class GameScene : BaseScene
         MissNoteAction -= MissNote;
         MissNoteAction += MissNote;
 
-        StartCoroutine(CoRythmGameLoad());
-
-    }
-
-    IEnumerator CoRythmGameLoad()
-    {
-
-        Managers.UI.ShowSceneUI<UI_Loading>();
-
         //데이터 로드true 될때까지 대기
         while (Managers.Data.Loaded() == false)
             yield return null;
+
+        if (Managers.Instance.리듬게임_테스트 == true)
+        {
+            isEnd = false;
+            //yield break;
+        }
 
         Managers.UI.CloseSceneUI();
         Managers.UI.ShowSceneUI<UI_RythmGameScene>();
@@ -178,7 +193,7 @@ public class GameScene : BaseScene
         }
         else
         {
-            Debug.LogWarning($"노트 데이터 로드 실패: {songName}");
+            Debug.LogWarning($"노트 데이터 로드 실패: {SongName}");
             notes = new List<NoteData>();
         }
         #endregion
@@ -193,7 +208,7 @@ public class GameScene : BaseScene
             yield return null;
         }
 
-        //sdjk위치
+        //fdjk위치
         string[] names = Enum.GetNames(typeof(KeyBoard));
         for (int i = 0; i < Pos.Length; i++)
         {
@@ -201,40 +216,8 @@ public class GameScene : BaseScene
             Pos[i] = go.transform.position;
         }
 
-/*        // 노트 생성 위치에서 판정선까지의 거리 계산
-        if (noteContainer != null && judgmentBar != null)
-        {
-            float noteSpawnY = noteContainer.transform.position.y;
-            float judgmentLineY = judgmentBar.transform.position.y;
-            float distanceToJudgment = noteSpawnY - judgmentLineY;
-            requiredTiming = distanceToJudgment / noteSpeed;
-            Debug.Log($"노트 이동 거리: {distanceToJudgment:F2}, 계산된 소요시간: {requiredTiming:F2}초, 판정선 Y: {judgmentLineY:F2}");
-            
-            // 실제 측정값으로 조정 (로그에서 확인된 실제 소요시간)
-            requiredTiming = 1.34f; // 실제 측정된 값으로 설정
-            Debug.Log($"조정된 requiredTiming: {requiredTiming:F2}초");
-        }
-        else
-        {
-            Debug.LogError("노트 컨테이너 또는 판정선을 찾을 수 없습니다!");
-            requiredTiming = 1.5f; // 기본값 설정
-        }*/
         #endregion
 
-        #region 개발 모드 시 개발 모드 적용
-        if (Managers.Instance.리듬게임_테스트 == true)
-        {
-
-            //1. 리듬게임 모드
-            Managers.Game.Routine = (int)Define.Routine.RythmGame;
-            //2. 경연곡 직접 고르기
-            songName = Managers.Instance.테스트곡.ToString();
-
-        }
-        else
-            songName = Managers.Game.SongName;
-
-        #endregion
 
         #region 데이터 초기화
         numsOfNote = 0;
@@ -261,6 +244,9 @@ public class GameScene : BaseScene
 
         yield return new WaitForSeconds(delaytime);
 
+        //이 경연무대로 얻은 베네핏 적립
+        Managers.Game.CurBenefit += (int) Managers.Game.CalculateBenefit();
+
         Managers.UI.CloseSceneUI();
         Managers.UI.ShowSceneUI<UI_RGResult>();
 
@@ -268,7 +254,7 @@ public class GameScene : BaseScene
 
     void PlaySong()
     {
-        string path = $"Song/{songName}";
+        string path = $"Song/{SongName}";
         bool success = Managers.Sound.Play(path, Define.Sound.Bgm);
         if (!success)
         {
@@ -276,7 +262,7 @@ public class GameScene : BaseScene
             Managers.Sound.Play($"Song/내꺼야", Define.Sound.Bgm);
         }
 
-        Debug.Log($"{songName} 재생: {success}");
+        Debug.Log($"{SongName} 재생: {success}");
 
 
     }
@@ -326,14 +312,15 @@ public class GameScene : BaseScene
 
     }
 
+    //키 입력했을 때 처리
     void OnRhythmKeyInput()
     {
-        // SDJK 키 입력 처리
-        if (Input.GetKeyDown(KeyCode.S))
+        // FDJK 키 입력 처리
+        if (Input.GetKeyDown(KeyCode.D))
         {
             HandleNoteHit(0);  // 첫 번째 레인
         }
-        else if (Input.GetKeyDown(KeyCode.D))
+        else if (Input.GetKeyDown(KeyCode.F))
         {
             HandleNoteHit(1);  // 두 번째 레인
         }
@@ -358,6 +345,7 @@ public class GameScene : BaseScene
         }
     }
 
+    //노트를 hit했을때, 실행되는 함수 (매개변수 lane )
     void HandleNoteHit(int lane)
     {
         //Debug.Log($"레인 {lane} 노트 히트!");
@@ -376,14 +364,15 @@ public class GameScene : BaseScene
         //Debug.Log($"원래 시간 {nc.JudgmentTime}, 오차: {diff} ");
 
         int curComboType;
-        if (diff < Define.PerfectDiff)
+        if (diff < Managers.Data.Valance.PerfectDiff)
             curComboType = (int)Define.ComboType.Perfect;
-        else if (diff < Define.GoodDiff)
+        else if (diff < Managers.Data.Valance.GoodDiff)
             curComboType = (int)Define.ComboType.Good;
         else
             curComboType = (int)Define.ComboType.Bad;
 
-        ++score[curComboType];
+        ++comboArr[curComboType];
+        Score += Managers.Data.Valance.ComboScore[curComboType];
 
         //3.2. 연속 콤보
         JudgeCombo(curComboType);
@@ -396,6 +385,7 @@ public class GameScene : BaseScene
         nc.isRemovedFromQueue = true; // 플래그 설정
         Destroy(nc.gameObject);
 
+        
 
     }
 
@@ -406,7 +396,7 @@ public class GameScene : BaseScene
         nc.isRemovedFromQueue = true; // 플래그 설정
 
         //Miss판정 집계
-        ++score[(int)Define.ComboType.Miss];
+        ++comboArr[(int)Define.ComboType.Miss];
 
         JudgeCombo((int)Define.ComboType.Miss);
 

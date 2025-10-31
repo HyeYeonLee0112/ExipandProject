@@ -12,7 +12,10 @@ public class UI_RGResult : UI_Scene
         Good_Text,
         Bad_Text,
         Miss_Text,
+
         SongNameTxt,
+        ScoreText,
+        CommentTxt
 
     }
 
@@ -41,13 +44,25 @@ public class UI_RGResult : UI_Scene
 
         //UI 결과
         for (int i = (int)Texts.Perfect_Text; i < (int)Texts.Miss_Text; i++)
-            Get<TextMeshProUGUI>(i).text = GameScene.score[i].ToString();
+            Get<TextMeshProUGUI>(i).text = $"{GameScene.comboArr[i]:N0}";
 
-        Get<TextMeshProUGUI>((int)Texts.SongNameTxt).text = GameScene.SongName;
+        Get<TextMeshProUGUI>((int)Texts.SongNameTxt).text = 
+            $"{Managers.Game.Stage}차 경연\n{Managers.Game.SongName}";
 
+        Get<TextMeshProUGUI>((int)Texts.ScoreText).text = 
+            $"현장 인기: \n{GameScene.Score:N0}";
+
+        Get<TextMeshProUGUI>((int)Texts.CommentTxt).text = getReactionText();
+
+        Debug.Log($"현재 베네핏 {Managers.Game.CurBenefit}\n" +
+            $"1차 탈락컷:{Managers.Data.Valance.StageCut[Managers.Game.Stage]}");
         return true;
     }
 
+    string getReactionText()
+    {
 
+        return "현장 반응이 매우 뜨거웠다.";
+    }
 
 }
