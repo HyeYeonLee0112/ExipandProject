@@ -230,7 +230,8 @@ public class UI_StoryScene : UI_Scene
 
     void End()
 	{
-        if (Managers.Game.HasCompletedOnboarding == true)
+        if (Managers.Game.HasCompletedOnboarding == true 
+			|| Managers.Instance.주인공_테스트 == true)
             Managers.Game.RoutineExcute();
 		else
 		{
