@@ -74,9 +74,7 @@ public class SubUI_Schedule : UI_Popup
             else if (i <= (int)Txts.Fri_Text)
                 GetText(i).text = Define.WeekText[i - (int)Txts.Personality_Text - 1];
             else if(i == (int)Txts.GoalText)
-            {
-                GetText(i).text = $"경연곡: {Managers.Game.SongName}";
-            }
+                GetText(i).text = $"이번 경연곡: {Managers.Game.SongName}";
             else
                 GetText(i).text = "";
         }
