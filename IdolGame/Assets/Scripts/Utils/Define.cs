@@ -39,6 +39,10 @@ public class Define
         슈퍼소닉,
         맘마미아,
         날바라바라봐,
+        위아래,
+        핑크베놈,
+        필마이리듬,
+        Max,
 
 
     }
@@ -47,6 +51,7 @@ public class Define
     {
         Week1,
         Ranking,
+        SelectSong,
         Week2,
         Story,
         Week3,

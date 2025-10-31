@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
@@ -11,9 +12,12 @@ public class GameData{
     public int month;    // 월 (1-12)
     public int day;      // 일 (1-31)
 
-    public int benefit;
-    public float[] Stats;
+    public int preBenefit; //이전 스테이지의 베네핏
+    public int curBenefit; //현재까지의 베네핏
+    public float[] Stats; //능력치 배열
     public float stress;
+
+    public List<int> PlayableSong; //플레이 가능한 곡 목록
     
     public _CharacterData Character;
 
@@ -115,10 +119,22 @@ public class GameManagerEx
         set { _gameData.Character = value; }
     }
 
-    public int Benefit
+    public int PreBenefit
     {
-        get { return _gameData.benefit; }
-        set { _gameData.benefit = value; }
+        get { return _gameData.preBenefit; }
+        set { _gameData.preBenefit = value; }
+    }
+
+    public int CurBenefit
+    {
+        get { return _gameData.curBenefit; }
+        set { _gameData.curBenefit = value; }
+    }
+
+    public List<int> PlayableSong
+    {
+        get { return _gameData.PlayableSong; }
+        set { _gameData.PlayableSong = value; }
     }
     #endregion
 
@@ -131,8 +147,6 @@ public class GameManagerEx
     }
 
     int maxValue = 100; //능력치 최대값
-    int minDelta = 3; //능력치 증분값 최소값
-    int maxDelta = 7; //능력치 증분값 최대값+1, 6이라고 보면 됨
 
     const int routinePeriod = 3; // 루틴동안의 기간(주수)
     const int weekDelta = 1; // 평일
@@ -245,6 +259,11 @@ public class GameManagerEx
                 break;
 
             case (int)Define.Routine.Ranking:
+                Managers.UI.ShowSceneUI<UI_SelectSong>();
+                ++Routine;
+                break;
+
+            case (int)Define.Routine.SelectSong:
             case (int)Define.Routine.Story:
                 Managers.UI.ShowSceneUI<UI_Home>();
                 Week -= weekDelta;
@@ -282,12 +301,27 @@ public class GameManagerEx
         //별명
         ref float stat = ref Stats[statType];
 
-        //도입 체크
+        //도입 체크: 능력치가 이미 100이면 return
         if (stat > maxValue)
             return maxValue;
 
-        //증가율 랜덤
-        float value = UnityEngine.Random.Range(minDelta, maxDelta);
+        //증분 기본 세팅
+        int deltaMax = Managers.Data.Valance.statTrainingDeltaMax;
+        int deltaMin = Managers.Data.Valance.statTrainingDeltaMin;
+
+        //증분 세팅: 캐릭터의 시너지 능력치면 증분의 하방과 상방 다 높임
+        if (statType == (int)Character.Stat1Enum)
+        {
+            deltaMax = Managers.Data.Valance.uniqueAbilityTrainingDeltaMax;
+            deltaMin = Managers.Data.Valance.uniqueAbilityTrainingDeltaMin;
+
+            //Debug.Log($"시너지 스탯 훈련: 능력치 증가율 조정" );
+
+        }
+
+
+        //증가수치 랜덤
+        float value = UnityEngine.Random.Range(deltaMin, deltaMax);
 
         //Debug.Log($"{(Define.StatType)statType} : {stat} += {value}");
 
@@ -390,7 +424,16 @@ public class GameManagerEx
         Day = 1;    // 1일부터 시작
         Stats = new float[(int)Define.StatType.Max];
         Array.Copy(startData.Stats, _gameData.Stats, startData.Stats.Length);
-        Benefit = startData.benefit;  // startData에서 benefit 값 가져오기
+        PreBenefit = startData.benefit;  // startData에서 benefit 값 가져오기
+        CurBenefit = startData.benefit;  // startData에서 benefit 값 가져오기
 
+        // 플레이 가능한 곡 목록 초기화 (크기 6, 숫자 2부터)
+        PlayableSong = new List<int>();
+        for (int i = 2; i <= 7; i++)
+        {
+            PlayableSong.Add(i);
+        }
+
+     
     }
 }

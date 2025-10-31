@@ -3,7 +3,7 @@
   "GoodDiff": 0.085,
 
   "StageCut": [
-    30000,
+    50000,
     60000,
     80000,
     110000,
@@ -14,9 +14,10 @@
     100,
     70,
     30
-  ]
+  ],
 
-
-
-
+  "statTrainingDeltaMax": 5,
+  "statTrainingDeltaMin": 3,
+  "uniqueAbilityTrainingDeltaMax": 7,
+  "uniqueAbilityTrainingDeltaMin": 4
 }

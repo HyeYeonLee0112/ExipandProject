@@ -8,9 +8,9 @@ public class ValanceData
     public int[] StageCut;
     public int[] ComboScore;
     
-
-
-    
-
+    public int statTrainingDeltaMax;
+    public int statTrainingDeltaMin;
+    public int uniqueAbilityTrainingDeltaMax;
+    public int uniqueAbilityTrainingDeltaMin;
 }
 

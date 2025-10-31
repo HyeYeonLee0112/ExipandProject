@@ -69,6 +69,9 @@ public class UI_RythmGameScene : UI_Scene
         GetText((int)Texts.ScoreText).text = $"{GameScene.Score:N0} 점";
         GetText((int)Texts.ComboText).text = $"{stack}";
         GetText((int)Texts.JudgeText).text = $"{(Define.ComboType) comboType}";
+
+        scoreSlider.value = GameScene.Score / (Managers.Data.Valance.StageCut[Managers.Game.Stage]);
+
     }
 
     private void OnDestroy()

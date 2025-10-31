@@ -80,10 +80,13 @@ public class GameScene : BaseScene
 
         if (Managers.Instance.리듬게임_테스트 == true)
         {
+            Managers.Game.Routine = (int)Define.Routine.RythmGame;
             isEnd = false;
 
             Managers.Game.SongID = (int)Managers.Instance.테스트곡; 
             Debug.Log($"테스트할 경연곡: {Managers.Game.SongName} (ID: {Managers.Game.SongID})");
+
+
         }
 
         // 테스트모드든 정상모드든 CoWaitLoad를 시작해야 함
@@ -94,42 +97,47 @@ public class GameScene : BaseScene
 
     private void Update()
     {
-        if ( Managers.Instance.리듬게임_테스트 != true &&
-            (Managers.Game.Routine != (int)Define.Routine.RythmGame 
-            && isEnd == true) )
+        if (Managers.Game.Routine != (int)Define.Routine.RythmGame
+            && isEnd == true)
             return;
 
         //로드 끝날때까지 대기
         while (didInitalize == false)
             return;
 
+
         //리듬게임 플레이
         PlayRythmGame();
     }
 
+    //본게임 로드
     IEnumerator CoWaitLoad()
     {
         //데이터 로드true 될때까지 대기
         while (Managers.Data.Loaded() == false)
             yield return null;
 
-        //UI: 시작 화면
+        //시작 UI set
         Managers.UI.CloseAllPopupUI();
 
-        if (Managers.Instance.리듬게임_테스트 == true)
+        //1. 리듬게임 테스트인 경우
+        if(Managers.Instance.리듬게임_테스트 == true)
         {
-            isEnd = false;
-            yield break;
+            Managers.UI.ShowSceneUI<UI_RythmGameScene>();
+            RythmGameReset();
+
+        }
+        //2. 일반 플레이인 경우
+        else
+        {
+            Managers.Game.didStart = true;
+
+            if (Managers.Instance.인트로_스킵 == true)
+                Managers.UI.ShowSceneUI<UI_Home>();
+            else
+                Managers.UI.ShowSceneUI<UI_TitleScene>();
         }
 
-        if ( Managers.Game.didStart == false 
-            && Managers.Instance.인트로_스킵 == false  )
-        {
-            //Managers.UI.ShowSceneUI<UI_TitleScene>();
-            Managers.Game.didStart = true;
-        }
-        else
-            Managers.UI.ShowSceneUI<UI_Home>();
 
         yield return new WaitForSeconds(0.5f);
     }
@@ -160,6 +168,12 @@ public class GameScene : BaseScene
         //데이터 로드true 될때까지 대기
         while (Managers.Data.Loaded() == false)
             yield return null;
+
+        if (Managers.Instance.리듬게임_테스트 == true)
+        {
+            isEnd = false;
+            //yield break;
+        }
 
         Managers.UI.CloseSceneUI();
         Managers.UI.ShowSceneUI<UI_RythmGameScene>();
@@ -194,7 +208,7 @@ public class GameScene : BaseScene
             yield return null;
         }
 
-        //sdjk위치
+        //fdjk위치
         string[] names = Enum.GetNames(typeof(KeyBoard));
         for (int i = 0; i < Pos.Length; i++)
         {
@@ -202,24 +216,6 @@ public class GameScene : BaseScene
             Pos[i] = go.transform.position;
         }
 
-/*        // 노트 생성 위치에서 판정선까지의 거리 계산
-        if (noteContainer != null && judgmentBar != null)
-        {
-            float noteSpawnY = noteContainer.transform.position.y;
-            float judgmentLineY = judgmentBar.transform.position.y;
-            float distanceToJudgment = noteSpawnY - judgmentLineY;
-            requiredTiming = distanceToJudgment / noteSpeed;
-            Debug.Log($"노트 이동 거리: {distanceToJudgment:F2}, 계산된 소요시간: {requiredTiming:F2}초, 판정선 Y: {judgmentLineY:F2}");
-            
-            // 실제 측정값으로 조정 (로그에서 확인된 실제 소요시간)
-            requiredTiming = 1.34f; // 실제 측정된 값으로 설정
-            Debug.Log($"조정된 requiredTiming: {requiredTiming:F2}초");
-        }
-        else
-        {
-            Debug.LogError("노트 컨테이너 또는 판정선을 찾을 수 없습니다!");
-            requiredTiming = 1.5f; // 기본값 설정
-        }*/
         #endregion
 
 
@@ -249,7 +245,7 @@ public class GameScene : BaseScene
         yield return new WaitForSeconds(delaytime);
 
         //이 경연무대로 얻은 베네핏 적립
-        Managers.Game.Benefit += (int) Managers.Game.CalculateBenefit();
+        Managers.Game.CurBenefit += (int) Managers.Game.CalculateBenefit();
 
         Managers.UI.CloseSceneUI();
         Managers.UI.ShowSceneUI<UI_RGResult>();

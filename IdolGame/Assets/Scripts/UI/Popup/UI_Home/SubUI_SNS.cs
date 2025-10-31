@@ -51,7 +51,7 @@ public class SubUI_SNS : UI_Base
         if (exitBtn != null)
         {
             AddUIEvent(exitBtn.gameObject, e =>
-                GetComponentInParent<UI_Home>()?.togglePanel((int)UI_Home.Panels.BasicPanel));
+                GetComponentInParent<UI_Home>()?.togglePanel((int)UI_Home.Objects.BasicPanel));
         }
         else
         {
@@ -299,7 +299,7 @@ public class SubUI_SNS : UI_Base
             iconRect.anchoredPosition = new Vector2(10, -20); // 상단에서 20px 아래로
             iconRect.sizeDelta = new Vector2(200, 200);
             
-            Debug.Log($"[SubUI_SNS] feedItem_{index} SNSIcon 복제 및 위치 조정 완료");
+            //Debug.Log($"[SubUI_SNS] feedItem_{index} SNSIcon 복제 및 위치 조정 완료");
         }
         
         // WidthGroup 복제 (프리팹 설정 그대로 사용)
@@ -310,7 +310,7 @@ public class SubUI_SNS : UI_Base
         var newHeightGroup = GameObject.Instantiate(originalHeightGroup.gameObject, feedItem.transform, false);
         newHeightGroup.name = "HeightGroup";
         
-        Debug.Log($"[SubUI_SNS] feedItem_{index} 구조 생성 완료");
+        //Debug.Log($"[SubUI_SNS] feedItem_{index} 구조 생성 완료");
         
         // JSON 데이터 설정 (프리팹에서 설정한 위치 그대로 사용)
         var nameText = newWidthGroup.transform.Find("NameText")?.GetComponent<TMP_Text>();
