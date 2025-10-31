@@ -10,12 +10,14 @@ public class UI_TitleScene : UI_Scene
     {
         StartButton,
         SettingButton,
+        LoadButton,
         ExitButton,
     }
 
     enum Panels
     {
-        Panel,
+        SettingPanel,
+        LoadPanel,
     }
 
     enum Sliders
@@ -49,7 +51,8 @@ public class UI_TitleScene : UI_Scene
 
 
         //설정 패널 비성활성
-        GetObject((int)Panels.Panel).SetActive(false);
+        GetObject((int)Panels.LoadPanel).SetActive(false);
+        GetObject((int)Panels.SettingPanel).SetActive(false);
 
 
 
@@ -86,17 +89,24 @@ public class UI_TitleScene : UI_Scene
         Debug.Log("시작 버튼");
 
         Managers.UI.CloseSceneUI();
-        Managers.UI.ShowPopupUI<UI_TutorialPopup>();
+        Managers.UI.ShowSceneUI<UI_StoryScene>();
 
     }
     
     void SettingButton(PointerEventData e)
     {
-        GetObject((int)Panels.Panel).SetActive(true);
+        GetObject((int)Panels.SettingPanel).SetActive(true);
     }
+    void LoadButton(PointerEventData e)
+    {
+        GetObject((int)Panels.LoadPanel).SetActive(true);
+
+    }
+
+
     void ExitButton(PointerEventData e)
     {
-        GetObject((int)Panels.Panel).SetActive(false);
+        GetObject((int)Panels.SettingPanel).SetActive(false);
     }
     #endregion
 }

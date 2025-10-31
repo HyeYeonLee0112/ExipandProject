@@ -157,8 +157,9 @@ public class UI_Character : UI_Scene
     private void OnSelectButtonClick()
     {
         ConfirmSelection();
-        // 루틴 진행
-        Managers.Game.RoutineExcute();
+        //튜토리얼
+        Managers.UI.CloseSceneUI();
+        Managers.UI.ShowPopupUI<UI_TutorialPopup>();
     }
 
     private void UpdateSelectionFrame()

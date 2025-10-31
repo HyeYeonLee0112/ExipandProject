@@ -1,6 +1,6 @@
 {
-  "PerfectDiff": 0.05,
-  "GoodDiff": 0.085,
+  "PerfectDiff": 0.07,
+  "GoodDiff": 0.095,
 
   "StageCut": [
     50000,

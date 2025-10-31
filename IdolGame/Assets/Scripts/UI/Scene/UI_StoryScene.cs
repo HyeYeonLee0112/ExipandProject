@@ -218,12 +218,26 @@ public class UI_StoryScene : UI_Scene
         else
         {
             Debug.Log("대화 끝!");
-            Managers.Game.RoutineExcute();
+			End();
         }
     }
 
-    public void OnClickSkip(PointerEventData e)
-    {
-        Managers.Game.RoutineExcute();
+	public void OnClickSkip(PointerEventData e)
+	{
+		End();
+	}
+
+
+    void End()
+	{
+        if (Managers.Game.HasCompletedOnboarding == true)
+            Managers.Game.RoutineExcute();
+		else
+		{
+            Managers.UI.CloseSceneUI();
+            Managers.UI.ClosePopupUI();
+            Managers.UI.ShowSceneUI<UI_Character>();
+
+        }
     }
 }
