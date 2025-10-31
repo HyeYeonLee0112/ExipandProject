@@ -1265,7 +1265,7 @@ GameObject:
   - component: {fileID: 681694479264207665}
   - component: {fileID: 6656599401129519941}
   m_Layer: 5
-  m_Name: ObjectText
+  m_Name: GoalText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
