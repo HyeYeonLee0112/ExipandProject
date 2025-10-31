@@ -22,6 +22,7 @@ public class UI_StoryScene : UI_Scene
         SaveButton,
         SkipButton,
         SettingButton,
+        ExitButton,
         AutoButton,
     }
 
@@ -29,13 +30,31 @@ public class UI_StoryScene : UI_Scene
     {
         DialogueText,
         NameText,
+        VolumeText,
+        BGMText,
+        SEText,
     }
+    enum Panels
+    {
+        Panel,
+    }
+
+    enum Sliders
+    {
+        VolumeSlider,
+        BGMSlider,
+        SESlider,
+    }
+
     #endregion
 
-		// 이름-스프라이트 매핑 캐시
-		Dictionary<string, Sprite> _portraitByName;
+    // 이름-스프라이트 매핑 캐시
+    Dictionary<string, Sprite> _portraitByName;
 		Image _imageLeft;
 		Image _imageRight;
+
+		// 설정 패널 (SubUI_Setting)
+		GameObject _settingPanel;
 
 		// Standing 이미지가 들어있는 리소스 경로 (Resources/ 하위)
 		const string StandingResourceRoot = "4Art/Standing";
@@ -48,10 +67,20 @@ public class UI_StoryScene : UI_Scene
 
         Bind<TextMeshProUGUI>(typeof(Texts));
         Bind<GameObject>(typeof(GameObjects));
-        Bind<Button>(typeof(Btns));
+        Bind<Button>(typeof(Btns), true);
 
         AddUIEvent(GetObject((int)GameObjects.BlockPanel), OnClickBlockPanel);
         AddUIEvent(GetButton((int)Btns.SkipButton).gameObject, OnClickSkip);
+        AddUIEvent(GetButton((int)Btns.SettingButton).gameObject, OnClickSetting);
+        AddUIEvent(GetButton((int)Btns.ExitButton).gameObject, OnClickExitSetting);
+
+			// 설정 패널 캐시 및 기본 비활성화 보장
+			var settingTf = transform.Find("BlockPanel/SubUI_Setting");
+			if (settingTf != null)
+			{
+				_settingPanel = settingTf.gameObject;
+				_settingPanel.SetActive(false);
+			}
 
 			// 이미지 캐시 준비
 			_imageLeft = GetObject((int)GameObjects.CharacterImage_L).GetComponent<Image>();
@@ -244,4 +273,30 @@ public class UI_StoryScene : UI_Scene
     {
         Managers.Game.RoutineExcute();
     }
+
+		void OnClickSetting(PointerEventData e)
+		{
+			if (_settingPanel == null)
+			{
+				var settingTf = transform.Find("BlockPanel/SubUI_Setting");
+				if (settingTf != null)
+					_settingPanel = settingTf.gameObject;
+			}
+
+			if (_settingPanel != null)
+				_settingPanel.SetActive(true);
+		}
+
+		void OnClickExitSetting(PointerEventData e)
+		{
+			if (_settingPanel == null)
+			{
+				var settingTf = transform.Find("BlockPanel/SubUI_Setting");
+				if (settingTf != null)
+					_settingPanel = settingTf.gameObject;
+			}
+
+			if (_settingPanel != null)
+				_settingPanel.SetActive(false);
+		}
 }
