@@ -230,14 +230,15 @@ public class UI_StoryScene : UI_Scene
 
     void End()
 	{
-        if (Managers.Game.HasCompletedOnboarding == true 
-			|| Managers.Instance.주인공_테스트 == true)
-            Managers.Game.RoutineExcute();
-		else
+        if (Managers.Game.HasCompletedOnboarding == false)
 		{
             Managers.UI.CloseSceneUI();
             Managers.UI.ClosePopupUI();
             Managers.UI.ShowSceneUI<UI_Character>();
+        }
+		else
+		{
+			Managers.Game.RoutineExcute();
 
         }
     }
