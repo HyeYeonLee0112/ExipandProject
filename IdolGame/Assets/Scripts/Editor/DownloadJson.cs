@@ -25,17 +25,13 @@ public class CustomWindow : EditorWindow
 
     }
 
-    [MenuItem("Custom/DownloadJson")] //해당 버튼을 누르면 Init 함수가 실행
-    private static void DownloadWindow()
-    {
-        string[] names = Enum.GetNames(typeof(data));
-        foreach(string dataName in names)
-        {
-            SaveSheetToJson($"{dataName}");
-        }
-        
-
-    }
+	[MenuItem("Custom/DownloadJson")] // 체크박스 창 열기
+	private static void ShowWindow()
+	{
+		CustomWindow window = GetWindow<CustomWindow>("Download Json");
+		window.minSize = new Vector2(420, 480);
+		window.Show();
+	}
 
     [MenuItem("Custom/Test Google Sheets URL")] // URL 테스트용 메뉴
     private static void TestGoogleSheetsUrl()
@@ -52,13 +48,74 @@ public class CustomWindow : EditorWindow
     }
 
 
-    bool[] isSelected = new bool[Enum.GetNames(typeof(data)).Length];
+	bool[] isSelected = new bool[Enum.GetNames(typeof(data)).Length];
+	Vector2 _scroll;
 
-    private void OnGUI()
-    {
-        EditorGUILayout.LabelField("다운로드할 Google 시트를 체크하세요");
-        //EditorGUILayout.Toggle(isSelected, bool);
-    }
+	private void OnEnable()
+	{
+		// enum 변경 시 길이 동기화
+		var names = Enum.GetNames(typeof(data));
+		if (isSelected == null || isSelected.Length != names.Length)
+			isSelected = new bool[names.Length];
+	}
+
+	private void OnGUI()
+	{
+		EditorGUILayout.Space();
+		EditorGUILayout.LabelField("다운로드할 Google 시트를 선택하세요", EditorStyles.boldLabel);
+		EditorGUILayout.Space();
+
+		// Select/Clear All
+		EditorGUILayout.BeginHorizontal();
+		if (GUILayout.Button("전체 선택"))
+		{
+			for (int i = 0; i < isSelected.Length; i++) isSelected[i] = true;
+		}
+		if (GUILayout.Button("전체 해제"))
+		{
+			for (int i = 0; i < isSelected.Length; i++) isSelected[i] = false;
+		}
+		EditorGUILayout.EndHorizontal();
+
+		EditorGUILayout.Space();
+
+		// Enum 목록 토글 렌더
+		string[] names = Enum.GetNames(typeof(data));
+		_scroll = EditorGUILayout.BeginScrollView(_scroll);
+		for (int i = 0; i < names.Length; i++)
+		{
+			EditorGUILayout.BeginHorizontal();
+			isSelected[i] = EditorGUILayout.ToggleLeft(names[i], isSelected[i]);
+			EditorGUILayout.EndHorizontal();
+		}
+		EditorGUILayout.EndScrollView();
+
+		EditorGUILayout.Space();
+		if (GUILayout.Button("선택 항목 다운로드", GUILayout.Height(32)))
+		{
+			DownloadSelected(names);
+		}
+	}
+
+	private void DownloadSelected(string[] names)
+	{
+		if (names == null || names.Length == 0) return;
+
+		try
+		{
+			for (int i = 0; i < names.Length; i++)
+			{
+				if (!isSelected[i]) continue;
+				SaveSheetToJson(names[i]);
+			}
+			EditorUtility.DisplayDialog("Download Json", "선택된 시트 다운로드가 완료되었습니다.", "OK");
+		}
+		catch (Exception e)
+		{
+			Debug.LogError($"[DownloadJson] 다운로드 중 오류: {e.Message}\n{e.StackTrace}");
+			EditorUtility.DisplayDialog("Download Json", "다운로드 중 오류가 발생했습니다. 콘솔을 확인하세요.", "OK");
+		}
+	}
 
     private static string JsonPath = "2Data/Json";
     private const string googleSheetsBaseUrl =
