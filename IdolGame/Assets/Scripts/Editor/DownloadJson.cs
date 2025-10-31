@@ -13,6 +13,7 @@ public class CustomWindow : EditorWindow
         StoryData,
         SongData,
         SNSData,
+        TutorialData,
 
         //개인 스토리 데이터
         ChohaData,
