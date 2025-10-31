@@ -266,7 +266,6 @@ public class GameManagerEx
                 Routine = (int)Define.Routine.Week1;
                 ++Stage;
                 Week = routinePeriod; // 루틴동안의 기간(주수)로 초기화
-
                 break;
                 
             default:

@@ -51,6 +51,7 @@ public class Define
         Story,
         Week3,
         RythmGame,
+        CharacterSelect,
     }
 
     public enum Characters { 

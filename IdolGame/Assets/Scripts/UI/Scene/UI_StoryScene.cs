@@ -130,10 +130,22 @@ public class UI_StoryScene : UI_Scene
                Managers.Data.Stories == null ||
                Managers.Data.Stories.Count == 0 ||
                Managers.Story == null ||
-               Managers.Data.Stories.ContainsKey(Managers.Story.startID) == false)
+               Managers.Game == null)
         {
             yield return null;
         }
+        
+        // 스테이지 기반 스토리 ID 설정 (2회차 이상은 공통 2001, 3001...부터)
+        Managers.Story.UpdateStageBasedID();
+        
+        // 캐릭터 스토리는 공통 종료 시점에 StoryManager가 로드/전환함
+        
+        // 시작 ID가 존재하지 않으면 경고만 출력하고 진행(StoryManager.Line에서 재시도/체크)
+        if (Managers.Data.Stories.ContainsKey(Managers.Story.startID) == false)
+        {
+            Debug.LogWarning($"[UI_StoryScene] 시작 ID {Managers.Story.startID}가 데이터에 없음. 데이터 확인 필요");
+        }
+        
         ShowCurrentStory();
     }
 
@@ -218,6 +230,12 @@ public class UI_StoryScene : UI_Scene
         else
         {
             Debug.Log("대화 끝!");
+            // 1회차 공통 스토리 종료 시 캐릭터 선택창 오픈 (처음 한 번만)
+            if (Managers.Game != null && Managers.Game.Stage == 1 && Managers.Game.Character == null)
+            {
+                Managers.UI.ShowSceneUI<UI_Character>();
+                return;
+            }
             Managers.Game.RoutineExcute();
         }
     }
