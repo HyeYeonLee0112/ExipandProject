@@ -16,14 +16,15 @@ public class UI_Home : UI_Scene
         SettingButton
     }
 
-    public enum Panels
+    public enum Objects
     {
+        //팝업 종류
         SubUI_Schedule,
         SubUI_Stat,
         SubUI_SNS,
 
         BasicPanel,
-
+        PlayerImage
     }
 
     enum Txts
@@ -36,9 +37,11 @@ public class UI_Home : UI_Scene
         StageText,
         DDayText,
     }
+
     #endregion
 
     int curPanel; //현재 켜진 패널
+    //Image curPanel; //현재 켜진 패널
 
     public override bool Init()
     {
@@ -48,7 +51,7 @@ public class UI_Home : UI_Scene
         if (base.Init() == false)
             return false;
 
-        Bind<GameObject>(typeof(Panels), true);
+        Bind<GameObject>(typeof(Objects), true);
         Bind<Button>(typeof(Btns), true);
         Bind<TextMeshProUGUI>(typeof(Txts), true);
 
@@ -60,6 +63,10 @@ public class UI_Home : UI_Scene
         GetText((int)Txts.DateText).text = $"{Managers.Game.Month}월 {Managers.Game.Day}일";
         GetText((int)Txts.StageText).text = $"Stage {Managers.Game.Stage}";
         GetText((int)Txts.DDayText).text = $"D-{Managers.Game.Week * 7}";
+
+        //Get<Image>((int)Objects.PlayerImage).sprite 
+        GetObject((int)Objects.PlayerImage).gameObject.GetComponent<Image>().sprite
+            = Managers.Resource.LoadSprite($"Standing/{Managers.Game.Character.Name}_School");
 
         for (int i = 0; i < Util.GetEnumSize<Btns>(); ++i)
         {
@@ -74,16 +81,18 @@ public class UI_Home : UI_Scene
 
     private void Reset()
     {
-        curPanel = (int)Panels.BasicPanel;
+        curPanel = (int)Objects.BasicPanel;
 
-        for (int i = 0; i < Util.GetEnumSize<Panels>(); ++i)
+        for (int i = 0; i < 4; ++i)
         {
-            if (i == (int)Panels.BasicPanel)
+            if (i == curPanel)
                 GetObject(i).SetActive(true);
             else
                 GetObject(i).SetActive(false);
 
         }
+
+
 
         //Debug.Log($"브금 재생");
 
