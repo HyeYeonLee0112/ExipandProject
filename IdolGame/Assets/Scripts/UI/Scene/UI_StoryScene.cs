@@ -2,7 +2,6 @@ using TMPro;
 using UnityEngine.EventSystems;
 using UnityEngine;
 using UnityEngine.UI;
-using System.Collections.Generic;
 
 public class UI_StoryScene : UI_Scene
 {
@@ -48,16 +47,11 @@ public class UI_StoryScene : UI_Scene
 
     #endregion
 
-    // 이름-스프라이트 매핑 캐시
-    Dictionary<string, Sprite> _portraitByName;
-		Image _imageLeft;
+    Image _imageLeft;
 		Image _imageRight;
 
 		// 설정 패널 (SubUI_Setting)
 		GameObject _settingPanel;
-
-		// Standing 이미지가 들어있는 리소스 경로 (Resources/ 하위)
-		const string StandingResourceRoot = "4Art/Characters/School";
 
 		bool _didBindUpdate;
 
@@ -85,7 +79,6 @@ public class UI_StoryScene : UI_Scene
 			// 이미지 캐시 준비
 			_imageLeft = GetObject((int)GameObjects.CharacterImage_L).GetComponent<Image>();
 			_imageRight = GetObject((int)GameObjects.CharacterImage_R).GetComponent<Image>();
-			BuildPortraitMap();
 			ClearPortraits();
 
         // 데이터 로딩 완료 후 스토리 표시
@@ -117,41 +110,6 @@ public class UI_StoryScene : UI_Scene
 			}
 		}
 
-		void BuildPortraitMap()
-		{
-			// 필요 캐릭터들의 스탠딩 이미지를 미리 로드
-			_portraitByName = new Dictionary<string, Sprite>();
-
-			// 리소스 파일명 주의: 확장자 제외, 정확히 파일명과 일치해야 함
-			TryAddPortrait("Chahyun", $"{StandingResourceRoot}/Chahyun");
-			TryAddPortrait("차현", $"{StandingResourceRoot}/Chahyun");
-
-			TryAddPortrait("Jian", $"{StandingResourceRoot}/Jian");
-			TryAddPortrait("지안", $"{StandingResourceRoot}/Jian");
-
-			TryAddPortrait("Seungyeon", $"{StandingResourceRoot}/Seungyeon");
-			TryAddPortrait("승연", $"{StandingResourceRoot}/Seungyeon");
-		}
-
-		void TryAddPortrait(string key, string resourcePath)
-		{
-			if (string.IsNullOrEmpty(key) || string.IsNullOrEmpty(resourcePath))
-				return;
-
-			// 프로젝트의 리소스 매니저를 우선 사용
-			Sprite sprite = Managers.Resource != null
-				? Managers.Resource.Load<Sprite>(resourcePath)
-				: Resources.Load<Sprite>(resourcePath);
-
-			if (sprite != null)
-			{
-				_portraitByName[key] = sprite;
-			}
-			else
-			{
-				Debug.LogWarning($"[UI_StoryScene] 스탠딩 이미지 로드 실패: {key} -> {resourcePath}");
-			}
-		}
 
     System.Collections.IEnumerator WaitForDataAndShowStory()
     {
@@ -211,16 +169,16 @@ public class UI_StoryScene : UI_Scene
 
 		void SetSpeakerPortrait(string speakerName)
 		{
-			if (_portraitByName == null)
-				BuildPortraitMap();
-
 			// 좌우 정책: 현재 화자를 오른쪽에, 왼쪽은 비워두기 (간단 정책)
 			ClearPortraits();
 
 			if (string.IsNullOrEmpty(speakerName))
 				return;
 
-			if (_portraitByName.TryGetValue(speakerName, out var sprite))
+			// GetCharacter 메서드를 사용하여 동적으로 이미지 로드
+			Sprite sprite = GetCharacter($"School/{speakerName}");
+			
+			if (sprite != null)
 			{
 				_imageRight.sprite = sprite;
 				_imageRight.color = Color.white;
@@ -228,7 +186,6 @@ public class UI_StoryScene : UI_Scene
 			}
 			else
 			{
-				// 매핑이 없으면 로그만 남기고 이미지는 비움
 				Debug.LogWarning($"[UI_StoryScene] 화자에 대한 스탠딩 이미지 없음: {speakerName}");
 			}
 		}
