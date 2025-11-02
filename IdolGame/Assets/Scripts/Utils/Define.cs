@@ -116,9 +116,6 @@ public class Define
 
     public static readonly string[] StartSceneText = {
         "Idol Debut Diary",
-        "100%",
-        "100%",
-        "100%",
         "시작",
         "종료",
         "설정"
