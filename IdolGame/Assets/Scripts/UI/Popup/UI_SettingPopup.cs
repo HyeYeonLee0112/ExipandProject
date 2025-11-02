@@ -14,7 +14,6 @@ public class UI_SettingPopup : UI_Popup
 
     enum Texts
     {
-        TitleText,
         VolumeText,
         BGMText,
         SEText,

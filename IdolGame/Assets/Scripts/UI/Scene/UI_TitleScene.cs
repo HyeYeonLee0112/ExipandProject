@@ -20,6 +20,12 @@ public class UI_TitleScene : UI_Scene
         LoadPanel,
     }
 
+    enum Texts
+    {
+        TitleText,
+
+
+    }
 
     #endregion
 
@@ -29,7 +35,9 @@ public class UI_TitleScene : UI_Scene
 
         Bind<Button>(typeof(Btns), true);
         Bind<GameObject>(typeof(Panels), true);
+        Bind<TextMeshProUGUI>(typeof(Texts), true);
         BindNested<TextMeshProUGUI>(typeof(Btns), "Text (TMP)", true);
+
 
         for (int i = 0; i < Define.StartSceneText.Length ; ++i)
             GetText(i).text = Define.StartSceneText[i];
