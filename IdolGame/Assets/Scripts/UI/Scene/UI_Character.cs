@@ -157,8 +157,9 @@ public class UI_Character : UI_Scene
     private void OnSelectButtonClick()
     {
         ConfirmSelection();
-        // 루틴 진행
-        Managers.Game.RoutineExcute();
+        //튜토리얼
+        Managers.UI.CloseSceneUI();
+        Managers.UI.ShowPopupUI<UI_TutorialPopup>();
     }
 
     private void UpdateSelectionFrame()
@@ -199,11 +200,8 @@ public class UI_Character : UI_Scene
     {
         if (_characters[_selectedCharacterIndex] != null)
         {
-            Sprite characterSprite = GetCharacter(_characters[_selectedCharacterIndex].Name);
-            if (characterSprite != null)
-            {
-                GetImage((int)Images.CharacterImage).sprite = characterSprite;
-            }
+            Sprite characterSprite = GetCharacter($"School/{_characters[_selectedCharacterIndex].Name}");
+            GetImage((int)Images.CharacterImage).sprite = characterSprite;
         }
     }
 

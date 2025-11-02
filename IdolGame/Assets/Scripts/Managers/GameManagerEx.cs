@@ -22,6 +22,8 @@ public class GameData{
     public _CharacterData Character;
 
     public int songID = 1; 
+
+    public bool hasCompletedOnboarding = false; // 캐릭터 설정 및 튜토리얼 완료 여부 (초기값 false)
     
 
 }
@@ -102,7 +104,7 @@ public class GameManagerEx
         get { return _gameData.songID; }
 
         set { _gameData.songID = value; }
-    }
+    } 
 
     public String SongName
     {
@@ -130,6 +132,12 @@ public class GameManagerEx
         get { return _gameData.curBenefit; }
         set { _gameData.curBenefit = value; }
     }
+
+	public bool HasCompletedOnboarding
+	{
+		get { return _gameData.hasCompletedOnboarding; }
+		set { _gameData.hasCompletedOnboarding = value; }
+	}
 
     public List<int> PlayableSong
     {
@@ -267,6 +275,8 @@ public class GameManagerEx
             case (int)Define.Routine.Story:
                 Managers.UI.ShowSceneUI<UI_Home>();
                 Week -= weekDelta;
+                // 주차가 줄어들 때 날짜를 7일 진행
+                AddDays(7);
                 ++Routine;
                 break;
 
@@ -433,6 +443,9 @@ public class GameManagerEx
         {
             PlayableSong.Add(i);
         }
+
+        // 온보딩(캐릭터 설정 & 튜토리얼) 완료 여부 초기화
+        HasCompletedOnboarding = false;
 
      
     }

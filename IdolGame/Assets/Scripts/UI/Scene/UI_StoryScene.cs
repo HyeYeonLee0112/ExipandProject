@@ -57,7 +57,7 @@ public class UI_StoryScene : UI_Scene
 		GameObject _settingPanel;
 
 		// Standing 이미지가 들어있는 리소스 경로 (Resources/ 하위)
-		const string StandingResourceRoot = "4Art/Standing";
+		const string StandingResourceRoot = "4Art/Characters/School";
 
 		bool _didBindUpdate;
 
@@ -123,24 +123,15 @@ public class UI_StoryScene : UI_Scene
 			_portraitByName = new Dictionary<string, Sprite>();
 
 			// 리소스 파일명 주의: 확장자 제외, 정확히 파일명과 일치해야 함
-			TryAddPortrait("Chahyun", $"{StandingResourceRoot}/Chahyun_School");
-			TryAddPortrait("차현", $"{StandingResourceRoot}/Chahyun_School");
+			TryAddPortrait("Chahyun", $"{StandingResourceRoot}/Chahyun");
+			TryAddPortrait("차현", $"{StandingResourceRoot}/Chahyun");
 
-			TryAddPortrait("Jian", $"{StandingResourceRoot}/Jian_School");
-			TryAddPortrait("지안", $"{StandingResourceRoot}/Jian_School");
+			TryAddPortrait("Jian", $"{StandingResourceRoot}/Jian");
+			TryAddPortrait("지안", $"{StandingResourceRoot}/Jian");
 
-			TryAddPortrait("Seungyeon", $"{StandingResourceRoot}/Seungyeon_School");
-			TryAddPortrait("승연", $"{StandingResourceRoot}/Seungyeon_School");
-
-			TryAddPortrait("Yeonwoo", $"{StandingResourceRoot}/Yeonwoo_School");
-			TryAddPortrait("연우", $"{StandingResourceRoot}/Yeonwoo_School");
-
-			TryAddPortrait("Heena", $"{StandingResourceRoot}/Heena_School");
-			TryAddPortrait("희나", $"{StandingResourceRoot}/Heena_School");
-
-			TryAddPortrait("Choha", $"{StandingResourceRoot}/Choha_School");
-			TryAddPortrait("초하", $"{StandingResourceRoot}/Choha_School");
-    }
+			TryAddPortrait("Seungyeon", $"{StandingResourceRoot}/Seungyeon");
+			TryAddPortrait("승연", $"{StandingResourceRoot}/Seungyeon");
+		}
 
 		void TryAddPortrait(string key, string resourcePath)
 		{
@@ -268,13 +259,29 @@ public class UI_StoryScene : UI_Scene
         else
         {
             Debug.Log("대화 끝!");
-            Managers.Game.RoutineExcute();
+			End();
         }
     }
 
-    public void OnClickSkip(PointerEventData e)
-    {
-        Managers.Game.RoutineExcute();
+	public void OnClickSkip(PointerEventData e)
+	{
+		End();
+	}
+
+
+    void End()
+	{
+        if (Managers.Game.HasCompletedOnboarding == false)
+		{
+            Managers.UI.CloseSceneUI();
+            Managers.UI.ClosePopupUI();
+            Managers.UI.ShowSceneUI<UI_Character>();
+        }
+		else
+		{
+			Managers.Game.RoutineExcute();
+
+        }
     }
 
 		void OnClickSetting(PointerEventData e)

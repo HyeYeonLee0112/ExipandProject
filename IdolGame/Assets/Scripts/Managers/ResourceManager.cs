@@ -13,15 +13,16 @@ public class ResourceManager
 
     public Sprite LoadSprite (string path)
     {
+        Sprite sprite = Resources.Load<Sprite>($"4Art/{path}");
+        if(sprite == null)
+        {
+            Debug.LogWarning($"[Load] 이미지 로드 실패 \n {path} 경로에 없습니다.");
+        }
 
-        return Resources.Load<Sprite>($"4Art/{path}");
+        return sprite;
     }
 
 
-    public ScriptableObject LoadAsset(string path)
-    {
-        return Resources.Load<ScriptableObject>($"2Data/{path}");
-    }
 
     public GameObject Instantiate(string path, Transform parent = null)
     {

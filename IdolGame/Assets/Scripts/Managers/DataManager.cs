@@ -23,6 +23,8 @@ public class DataManager
 
     public Dictionary<int, DialogueData> Stories { get; private set; } = new Dictionary<int, DialogueData>();
 
+    public Dictionary<int, TutorialData> Tutorials { get; private set; } = new Dictionary<int, TutorialData>();
+
     private string JsonPath = "2Data/Json";
 
     public void Init()
@@ -36,6 +38,7 @@ public class DataManager
         Characters = LoadData<_CharacterDataLoader>("CharacterData").MakeDict();
         Songs = LoadData<SongDataLoader>("SongData").MakeDict();
         Stories = LoadData<DialogueDataLoader>("StoryData").MakeDict();
+        Tutorials = LoadData<TutorialDataLoader>("TutorialData").MakeDict();
         //스토리 데이터 있기때문에 null확인 없이 바로 위코드로 수정
 
         // 스토리 데이터 로드 (StoryData.json 사용, 기존 DialogueDataLoader 재활용)
@@ -55,6 +58,8 @@ public class DataManager
         if (Stories == null)
             return false;
         if (Valance == null)
+            return false;
+        if (Tutorials == null)
             return false;
 
         if (Managers.Game.DidInitData == false)
