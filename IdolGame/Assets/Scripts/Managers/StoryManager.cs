@@ -118,6 +118,41 @@ public class StoryManager
             Debug.Log($"[StoryManager] 초기화 완료 - 시작 ID: {startID}");
         }*/
 
+    // 현재 회차의 공통 스토리만 다시 로드 (캐릭터 스토리 데이터와의 충돌 방지)
+    public void ReloadCommonStoryForCurrentStage()
+    {
+        if (Managers.Game == null || Managers.Data == null)
+            return;
+
+        int stage = Managers.Game.Stage;
+        var storyLoader = Managers.Data.LoadData<DialogueDataLoader>("StoryData");
+        
+        if (storyLoader != null && storyLoader.data != null)
+        {
+            int startID = stage <= 1 ? 1001 : stage * 1000 + 1;
+            int endID = (stage + 1) * 1000; // 다음 회차 시작 전까지
+            
+            Debug.Log($"[StoryManager] 공통 스토리 재로드: 스테이지 {stage}, ID 범위 {startID}~{endID}");
+            
+            foreach (var dialogue in storyLoader.data)
+            {
+                // 현재 회차 범위의 공통 스토리만 다시 로드
+                if (dialogue.DialogueID >= startID && dialogue.DialogueID < endID)
+                {
+                    if (Managers.Data.Stories.ContainsKey(dialogue.DialogueID))
+                    {
+                        Managers.Data.Stories[dialogue.DialogueID] = dialogue;
+                    }
+                    else
+                    {
+                        Managers.Data.Stories.Add(dialogue.DialogueID, dialogue);
+                    }
+                }
+            }
+            
+            Debug.Log($"[StoryManager] 공통 스토리 재로드 완료");
+        }
+    }
 
     // 현재 대화 라인 프로퍼티
     public DialogueData Line

@@ -15,6 +15,7 @@ public class Managers : MonoBehaviour
     GameManagerEx _game = new GameManagerEx();
     SoundManager _sound = new SoundManager();
     StoryManager _story = new StoryManager();
+    RankManager _rank = new RankManager();
 
     public static ResourceManager Resource { get { return Instance._resource; } }
     public static InputManager Input { get { return Instance._input; } }
@@ -24,6 +25,7 @@ public class Managers : MonoBehaviour
     public static GameManagerEx Game { get { return Instance._game; } }
     public static SoundManager Sound { get { return Instance._sound; } }
     public static StoryManager Story { get { return Instance._story; } }
+    public static RankManager Rank { get { return Instance._rank; } }
 
     #endregion
 
@@ -86,6 +88,7 @@ public class Managers : MonoBehaviour
             {
                 Sound.Init();
                 Game.Init();
+                Rank.Init();
                 //Story.Init(); //스토리 시작점은 그냥 변수 초기값으로 설정해서 Init메서드 주석처리함
 
                 scene = GameObject.Find("@Scene");

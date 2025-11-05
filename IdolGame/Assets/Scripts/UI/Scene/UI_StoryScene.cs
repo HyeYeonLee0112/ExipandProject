@@ -2,6 +2,8 @@ using TMPro;
 using UnityEngine.EventSystems;
 using UnityEngine;
 using UnityEngine.UI;
+using Unity.VisualScripting;
+using UnityEditor.SceneManagement;
 
 public class UI_StoryScene : UI_Scene
 {
@@ -46,7 +48,6 @@ public class UI_StoryScene : UI_Scene
     }
 
     #endregion
-
     Image _imageLeft;
 		Image _imageRight;
 
@@ -124,6 +125,9 @@ public class UI_StoryScene : UI_Scene
         
         // 스테이지 기반 스토리 ID 설정 (2회차 이상은 공통 2001, 3001...부터)
         Managers.Story.UpdateStageBasedID();
+        
+        // 현재 회차의 공통 스토리를 다시 로드 (캐릭터 스토리와의 충돌 방지)
+        Managers.Story.ReloadCommonStoryForCurrentStage();
         
         // 캐릭터 스토리는 공통 종료 시점에 StoryManager가 로드/전환함
         
@@ -219,11 +223,23 @@ public class UI_StoryScene : UI_Scene
 			End();
         }
     }
-
-	public void OnClickSkip(PointerEventData e)
-	{
+    public void OnClickSkip(PointerEventData e)
+    {
+		// 스테이지 증가 (다음 회차로)
+		if (Managers.Game != null)
+		{
+			Managers.Game.Stage++;
+			Debug.Log($"[UI_StoryScene] 스킵 버튼 클릭 - 스테이지 {Managers.Game.Stage}로 증가");
+		}
+		
+		// StoryManager의 다음 회차 ID로 업데이트
+		if (Managers.Story != null)
+		{
+			Managers.Story.UpdateStageBasedID();
+		}
+		
 		End();
-	}
+    }
 
 
     void End()
