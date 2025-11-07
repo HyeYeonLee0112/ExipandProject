@@ -25,6 +25,8 @@ public class DataManager
 
     public Dictionary<int, TutorialData> Tutorials { get; private set; } = new Dictionary<int, TutorialData>();
 
+    public RankingData RankingData { get; private set; }
+
     private string JsonPath = "2Data/Json";
 
     public void Init()
@@ -39,6 +41,7 @@ public class DataManager
         Songs = LoadData<SongDataLoader>("SongData").MakeDict();
         Stories = LoadData<DialogueDataLoader>("StoryData").MakeDict();
         Tutorials = LoadData<TutorialDataLoader>("TutorialData").MakeDict();
+        RankingData = LoadData<RankingData>("RankingData");
         //스토리 데이터 있기때문에 null확인 없이 바로 위코드로 수정
 
         // 스토리 데이터 로드 (StoryData.json 사용, 기존 DialogueDataLoader 재활용)
