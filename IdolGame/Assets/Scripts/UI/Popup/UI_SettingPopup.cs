@@ -5,6 +5,11 @@ using TMPro;
 
 public class UI_SettingPopup : UI_Popup
 {
+    enum Btns
+    {
+        ExitButton,
+    }
+
     enum Sliders
     {
         VolumeSlider,
@@ -21,6 +26,7 @@ public class UI_SettingPopup : UI_Popup
 
     public override bool Init()
     {
+        Bind<Button>(typeof(Btns), true);
         Bind<Slider>(typeof(Sliders), true);
         Bind<TextMeshProUGUI>(typeof(Texts), true);
 

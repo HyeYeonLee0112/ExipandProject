@@ -146,6 +146,7 @@ GameObject:
   - component: {fileID: 5322026016590924164}
   - component: {fileID: 8314088325374883943}
   - component: {fileID: 3013977715140702229}
+  - component: {fileID: 2308324403403390554}
   m_Layer: 5
   m_Name: ExitButton
   m_TagString: Untagged
@@ -255,3 +256,16 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2308324403403390554
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7960640453991490700}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 194cfc8b9521e1f45b72ae80d0aa91c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Panel: {fileID: 0}

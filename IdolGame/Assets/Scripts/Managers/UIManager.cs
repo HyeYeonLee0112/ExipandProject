@@ -76,6 +76,7 @@ public class UIManager
         _popupStack.Push(popup);
 
         go.transform.SetParent(Root.transform);
+        go.GetComponent<Canvas>().sortingOrder = _order++;
 
         Root.transform.SetParent(Util.FindFirstCanvasInHierarchy().transform, false);
 

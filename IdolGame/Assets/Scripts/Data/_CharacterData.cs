@@ -43,7 +43,6 @@ public class _CharacterData
     {
         if(isBasic == true)
         {
-            Debug.Log("");
             return Managers.Resource.LoadSprite($"Characters/{StandingImagePath}");
         }
         else

@@ -33,8 +33,8 @@ public class GameManagerEx
     GameData _gameData = new GameData();
     
     #region Settings
-    private float _bgmVolume = 1f;
-    private float _effectVolume = 1f;
+    private float _bgmVolume = 0.5f;
+    private float _effectVolume = 0.5f;
 
     public float BgmVolume
     {
@@ -61,7 +61,7 @@ public class GameManagerEx
     {
         get { return _gameData.stage; }
         set {
-            Debug.Log($"스테이지 {value}로 설정");
+            //Debug.Log($"스테이지 {value}로 설정");
             _gameData.stage = value; }
     }
 
