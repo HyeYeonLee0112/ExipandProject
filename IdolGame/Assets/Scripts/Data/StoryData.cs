@@ -10,7 +10,8 @@ public class DialogueData
     public string Dialogue;
     public string Reaction;
     public string Effect;
-    public string IsEnding;   
+    public string IsEnding;
+    public string Background;
 
     // 기존 코드 호환용 별칭
     public int ID { get { return DialogueID; } }

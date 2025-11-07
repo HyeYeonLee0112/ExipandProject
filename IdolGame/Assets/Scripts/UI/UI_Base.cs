@@ -164,6 +164,22 @@ public abstract class UI_Base : MonoBehaviour
         }
     }
 
+    protected Sprite GetBackground(string key)
+    {
+        if (string.IsNullOrEmpty(key))
+            return null;
+
+        string normalized = key.Trim();
+        if (normalized.EndsWith(".png", StringComparison.OrdinalIgnoreCase) ||
+            normalized.EndsWith(".jpg", StringComparison.OrdinalIgnoreCase))
+        {
+            normalized = System.IO.Path.GetFileNameWithoutExtension(normalized);
+        }
+        normalized = normalized.Replace('\\', '/');
+
+        return Managers.Resource.LoadSprite($"Backgrounds/{normalized}");
+    }
+
     #endregion
 
 

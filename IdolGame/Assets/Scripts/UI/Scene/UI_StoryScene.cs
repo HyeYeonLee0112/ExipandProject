@@ -10,7 +10,7 @@ public class UI_StoryScene : UI_Scene
     #region Enum
     enum GameObjects
     {
-        BlockPanel,
+        Background,
         CharacterImage_R,
         CharacterImage_L,
         DialoguePanel,
@@ -47,9 +47,15 @@ public class UI_StoryScene : UI_Scene
         SESlider,
     }
 
+		enum Images
+		{
+			Background,
+		}
+
     #endregion
     Image _imageLeft;
 		Image _imageRight;
+		Image _backgroundImage;
 
 		// 설정 패널 (SubUI_Setting)
 		GameObject _settingPanel;
@@ -62,9 +68,10 @@ public class UI_StoryScene : UI_Scene
 
         Bind<TextMeshProUGUI>(typeof(Texts));
         Bind<GameObject>(typeof(GameObjects));
+        Bind<Image>(typeof(Images));
         Bind<Button>(typeof(Btns), true);
 
-        AddUIEvent(GetObject((int)GameObjects.BlockPanel), OnClickBlockPanel);
+        AddUIEvent(GetObject((int)GameObjects.Background), OnClickBlockPanel);
         AddUIEvent(GetButton((int)Btns.SkipButton).gameObject, OnClickSkip);
         AddUIEvent(GetButton((int)Btns.SettingButton).gameObject, OnClickSetting);
         AddUIEvent(GetButton((int)Btns.ExitButton).gameObject, OnClickExitSetting);
@@ -80,7 +87,19 @@ public class UI_StoryScene : UI_Scene
 			// 이미지 캐시 준비
 			_imageLeft = GetObject((int)GameObjects.CharacterImage_L).GetComponent<Image>();
 			_imageRight = GetObject((int)GameObjects.CharacterImage_R).GetComponent<Image>();
+			_backgroundImage = GetImage((int)Images.Background);
+			if (_backgroundImage == null)
+			{
+				var bgTf = transform.Find("Background");
+				if (bgTf != null)
+					_backgroundImage = bgTf.GetComponent<Image>();
+			}
 			ClearPortraits();
+
+			// 네임패널 기본 비활성화(나레이션이 많은 것 같아서..)
+			var namePanel = GetObject((int)GameObjects.NamePanel);
+			if (namePanel != null)
+				namePanel.SetActive(false);
 
         // 데이터 로딩 완료 후 스토리 표시
         StartCoroutine(WaitForDataAndShowStory());
@@ -157,6 +176,28 @@ public class UI_StoryScene : UI_Scene
             GetText((int)Texts.NameText).text = currentDialogue.Char;
             GetText((int)Texts.DialogueText).text = currentDialogue.Dialogue;
 
+				// 네임패널 이름이 있을 때만 표시
+				var hasName = string.IsNullOrEmpty(currentDialogue.Char) == false;
+				var namePanelGo = GetObject((int)GameObjects.NamePanel);
+				if (namePanelGo != null)
+					namePanelGo.SetActive(hasName);
+
+				// 배경 이미지 변경 (이미지 방식)
+				if (_backgroundImage != null && string.IsNullOrEmpty(currentDialogue.Background) == false)
+				{
+					var bg = GetBackground(currentDialogue.Background);
+					if (bg != null)
+					{
+						_backgroundImage.sprite = bg;
+						_backgroundImage.color = Color.white;
+						_backgroundImage.enabled = true;
+					}
+					else
+					{
+						Debug.LogWarning($"[UI_StoryScene] 배경 스프라이트 로드 실패: '{currentDialogue.Background}'");
+					}
+				}
+
 				// 화자 스탠딩 이미지 갱신
 				SetSpeakerPortrait(currentDialogue.Char);
             //Debug.Log($"[UI_StoryScene] 대화 표시: {currentDialogue.Dialogue}");
@@ -173,7 +214,7 @@ public class UI_StoryScene : UI_Scene
 
 		void SetSpeakerPortrait(string speakerName)
 		{
-			// 좌우 정책: 현재 화자를 오른쪽에, 왼쪽은 비워두기 (간단 정책)
+			// 현재 화자를 오른쪽에
 			ClearPortraits();
 
 			if (string.IsNullOrEmpty(speakerName))
@@ -225,13 +266,6 @@ public class UI_StoryScene : UI_Scene
     }
     public void OnClickSkip(PointerEventData e)
     {
-		// 스테이지 증가 (다음 회차로)
-		if (Managers.Game != null)
-		{
-			Managers.Game.Stage++;
-			Debug.Log($"[UI_StoryScene] 스킵 버튼 클릭 - 스테이지 {Managers.Game.Stage}로 증가");
-		}
-		
 		// StoryManager의 다음 회차 ID로 업데이트
 		if (Managers.Story != null)
 		{
