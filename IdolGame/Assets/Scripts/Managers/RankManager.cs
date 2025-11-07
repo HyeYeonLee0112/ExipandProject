@@ -24,7 +24,7 @@ public class RankManager
         }
         
         // 플레이어 캐릭터 정보 가져오기
-        int playerCharacterID = Managers.Game.Character != null ? Managers.Game.Character.ID : 1;
+        int playerCharacterID = Managers.Game.MainCharacter != null ? Managers.Game.MainCharacter.ID : 1;
         int playerBenefit = Managers.Game.CurBenefit;
         
         // 베네핏 범위 설정 (플레이어 베네핏 기준으로 랜덤 생성)
@@ -113,7 +113,7 @@ public class RankManager
     /// </summary>
     public RankingEntry CreatePlayerOnlyRankingEntry()
     {
-        if (Managers.Game.Character == null)
+        if (Managers.Game.MainCharacter == null)
         {
             Debug.LogWarning("플레이어 캐릭터가 없습니다.");
             return null;
@@ -121,8 +121,8 @@ public class RankManager
 
         return new RankingEntry(
             rank: 1,
-            characterID: Managers.Game.Character.ID,
-            characterName: Managers.Game.Character.NameKR,
+            characterID: Managers.Game.MainCharacter.ID,
+            characterName: Managers.Game.MainCharacter.NameKR,
             benefit: Managers.Game.CurBenefit,
             isPlayer: true
         );

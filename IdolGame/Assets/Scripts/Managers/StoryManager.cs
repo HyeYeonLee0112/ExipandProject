@@ -190,10 +190,10 @@ public class StoryManager
         {
             int stage = Managers.Game != null ? Managers.Game.Stage : 1;
             // 2회차 이상, 아직 캐릭터 파트로 전환하지 않았고 캐릭터가 선택되어 있다면
-            if (stage >= 2 && _didSwitchToCharacter == false && Managers.Game?.Character != null)
+            if (stage >= 2 && _didSwitchToCharacter == false && Managers.Game?.MainCharacter != null)
             {
                 // 캐릭터 스토리를 이 시점에 로드(공통과 ID 충돌 방지: 캐릭터가 덮어쓰게 됨)
-                LoadCharacterStory(Managers.Game.Character.Name);
+                LoadCharacterStory(Managers.Game.MainCharacter.Name);
                 // 동일 회차 시작 ID로 점프 (예: 2회차 = 2001)
                 curID = stage * 1000 + 1;
                 _didSwitchToCharacter = true;
