@@ -65,7 +65,17 @@ public class Define
         Yeonwoo,
         Seungyeon,
         Chahyun,
-        Heena
+        Heena,
+
+        MC,
+        RapM,
+        VocalM,
+        DanceM,
+
+        YeSeul,
+        GyeongHyeon,
+        EunSeo,
+
     }
 
     public enum Concept {

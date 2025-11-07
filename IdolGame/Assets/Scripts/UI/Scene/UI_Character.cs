@@ -111,7 +111,7 @@ public class UI_Character : UI_Scene
                     Image iconImage = iconTransform.GetComponent<Image>();
                     if (iconImage != null)
                     {
-                        Sprite characterIcon = GetCharacter(_characters[i].Name);
+                        Sprite characterIcon = GetCharacter(_characters[i].NameEnum);
                         if (characterIcon != null)
                         {
                             iconImage.sprite = characterIcon;
@@ -200,7 +200,9 @@ public class UI_Character : UI_Scene
     {
         if (_characters[_selectedCharacterIndex] != null)
         {
-            Sprite characterSprite = GetCharacter($"School/{_characters[_selectedCharacterIndex].Name}");
+            //Sprite characterSprite = GetCharacter($"School/{_characters[_selectedCharacterIndex].Name}");
+            Sprite characterSprite = GetCharacter(_characters[_selectedCharacterIndex].NameEnum);
+
             GetImage((int)Images.CharacterImage).sprite = characterSprite;
         }
     }

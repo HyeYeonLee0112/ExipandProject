@@ -2,6 +2,7 @@ using TMPro;
 using UnityEngine.EventSystems;
 using UnityEngine;
 using UnityEngine.UI;
+using System;
 
 public class UI_StoryScene : UI_Scene
 {
@@ -177,10 +178,13 @@ public class UI_StoryScene : UI_Scene
 			if (string.IsNullOrEmpty(speakerName))
 				return;
 
-			// GetCharacter 메서드를 사용하여 동적으로 이미지 로드
-			Sprite sprite = GetCharacter($"School/{speakerName}");
-			
-			if (sprite != null)
+        // GetCharacter 메서드를 사용하여 동적으로 이미지 로드
+        Enum.TryParse(speakerName, out Define.Characters character);
+        Sprite sprite = GetCharacter(character);
+        //= GetCharacter($"School/{speakerName}");
+
+
+        if (sprite != null)
 			{
 				_imageRight.sprite = sprite;
 				_imageRight.color = Color.white;
