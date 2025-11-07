@@ -96,6 +96,7 @@ public class Define
         Visual,
         Personality,
         Max,
+        None,
     }
 
     #region 텍스트

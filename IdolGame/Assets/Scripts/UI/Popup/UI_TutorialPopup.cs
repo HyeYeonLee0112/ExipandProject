@@ -36,7 +36,7 @@ public class UI_TutorialPopup : UI_Popup
         
 		Bind<GameObject>(typeof(Objects), true);
         GetObject((int)Objects.PlayerImage).GetComponent<Image>().sprite
-        = GetCharacter(Managers.Game.Character.NameEnum);
+        = GetCharacter(Managers.Game.MainCharacter.NameEnum);
 
 
         // 바인딩된 객체로 필드 초기화

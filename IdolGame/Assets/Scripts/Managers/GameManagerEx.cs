@@ -117,7 +117,7 @@ public class GameManagerEx
         }
     }
 
-    public _CharacterData Character
+    public _CharacterData MainCharacter
     {
         get { return _gameData.Character; }
         set { _gameData.Character = value; }
@@ -222,7 +222,7 @@ public class GameManagerEx
 
         //2. 개발모드
         if (Managers.Instance.주인공_테스트 == true)
-            Character = Managers.Data.Characters[(int)Managers.Instance.캐릭터];
+            MainCharacter = Managers.Data.Characters[(int)Managers.Instance.캐릭터];
 
 
 
@@ -316,7 +316,7 @@ public class GameManagerEx
         int deltaMin = Managers.Data.Valance.statTrainingDeltaMin;
 
         //증분 세팅: 캐릭터의 시너지 능력치면 증분의 하방과 상방 다 높임
-        if (statType == (int)Character.Stat1Enum)
+        if (statType == (int)MainCharacter.Stat1Enum)
         {
             deltaMax = Managers.Data.Valance.uniqueAbilityTrainingDeltaMax;
             deltaMin = Managers.Data.Valance.uniqueAbilityTrainingDeltaMin;

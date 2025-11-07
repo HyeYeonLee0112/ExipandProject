@@ -63,7 +63,7 @@ public class UI_Home : UI_Scene
         GetText((int)Txts.DDayText).text = $"D-{Managers.Game.Week * 7}";
         
         GetObject((int)Objects.PlayerImage).GetComponent<Image>().sprite 
-        = GetCharacter(Managers.Game.Character.NameEnum);
+        = GetCharacter(Managers.Game.MainCharacter.NameEnum);
 
         //버튼 기능 달기
         for (int i = 0; i < (int)Btns.SNSButton; ++i)

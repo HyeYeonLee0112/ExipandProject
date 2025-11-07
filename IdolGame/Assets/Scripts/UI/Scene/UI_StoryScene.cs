@@ -181,7 +181,6 @@ public class UI_StoryScene : UI_Scene
         // GetCharacter 메서드를 사용하여 동적으로 이미지 로드
         Enum.TryParse(speakerName, out Define.Characters character);
         Sprite sprite = GetCharacter(character);
-        //= GetCharacter($"School/{speakerName}");
 
 
         if (sprite != null)

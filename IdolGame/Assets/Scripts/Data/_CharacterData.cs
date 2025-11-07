@@ -28,10 +28,14 @@ public class _CharacterData
 
     public void Parse()
     {
-        
-        Enum.TryParse(Name, out Define.Characters NameEnum);
-        Enum.TryParse(Stat1, out Define.Characters Stat1Enum);
-        Enum.TryParse(Stat2, out Define.Characters Stat2Enum);
+        if (!Enum.TryParse(Name, true, out NameEnum))
+            Debug.LogWarning($"캐릭터 이름 파싱 실패: {Name}");
+
+        if (!Enum.TryParse(Stat1, true, out Stat1Enum))
+            Stat1Enum = Define.StatType.None;
+
+        if (!Enum.TryParse(Stat2, true, out Stat2Enum))
+            Stat2Enum = Define.StatType.None;
 
     }
 
