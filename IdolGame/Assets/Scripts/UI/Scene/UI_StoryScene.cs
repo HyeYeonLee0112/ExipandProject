@@ -2,7 +2,8 @@ using TMPro;
 using UnityEngine.EventSystems;
 using UnityEngine;
 using UnityEngine.UI;
-using System.Collections.Generic;
+using Unity.VisualScripting;
+using UnityEditor.SceneManagement;
 
 public class UI_StoryScene : UI_Scene
 {
@@ -22,6 +23,7 @@ public class UI_StoryScene : UI_Scene
         SaveButton,
         SkipButton,
         SettingButton,
+        ExitButton,
         AutoButton,
     }
 
@@ -29,16 +31,28 @@ public class UI_StoryScene : UI_Scene
     {
         DialogueText,
         NameText,
+        VolumeText,
+        BGMText,
+        SEText,
     }
-    #endregion
+    enum Panels
+    {
+        Panel,
+    }
 
-		// 이름-스프라이트 매핑 캐시
-		Dictionary<string, Sprite> _portraitByName;
-		Image _imageLeft;
+    enum Sliders
+    {
+        VolumeSlider,
+        BGMSlider,
+        SESlider,
+    }
+
+    #endregion
+    Image _imageLeft;
 		Image _imageRight;
 
-		// Standing 이미지가 들어있는 리소스 경로 (Resources/ 하위)
-		const string StandingResourceRoot = "4Art/Characters/School";
+		// 설정 패널 (SubUI_Setting)
+		GameObject _settingPanel;
 
 		bool _didBindUpdate;
 
@@ -48,15 +62,24 @@ public class UI_StoryScene : UI_Scene
 
         Bind<TextMeshProUGUI>(typeof(Texts));
         Bind<GameObject>(typeof(GameObjects));
-        Bind<Button>(typeof(Btns));
+        Bind<Button>(typeof(Btns), true);
 
         AddUIEvent(GetObject((int)GameObjects.BlockPanel), OnClickBlockPanel);
         AddUIEvent(GetButton((int)Btns.SkipButton).gameObject, OnClickSkip);
+        AddUIEvent(GetButton((int)Btns.SettingButton).gameObject, OnClickSetting);
+        AddUIEvent(GetButton((int)Btns.ExitButton).gameObject, OnClickExitSetting);
+
+			// 설정 패널 캐시 및 기본 비활성화 보장
+			var settingTf = transform.Find("BlockPanel/SubUI_Setting");
+			if (settingTf != null)
+			{
+				_settingPanel = settingTf.gameObject;
+				_settingPanel.SetActive(false);
+			}
 
 			// 이미지 캐시 준비
 			_imageLeft = GetObject((int)GameObjects.CharacterImage_L).GetComponent<Image>();
 			_imageRight = GetObject((int)GameObjects.CharacterImage_R).GetComponent<Image>();
-			BuildPortraitMap();
 			ClearPortraits();
 
         // 데이터 로딩 완료 후 스토리 표시
@@ -88,41 +111,6 @@ public class UI_StoryScene : UI_Scene
 			}
 		}
 
-		void BuildPortraitMap()
-		{
-			// 필요 캐릭터들의 스탠딩 이미지를 미리 로드
-			_portraitByName = new Dictionary<string, Sprite>();
-
-			// 리소스 파일명 주의: 확장자 제외, 정확히 파일명과 일치해야 함
-			TryAddPortrait("Chahyun", $"{StandingResourceRoot}/Chahyun");
-			TryAddPortrait("차현", $"{StandingResourceRoot}/Chahyun");
-
-			TryAddPortrait("Jian", $"{StandingResourceRoot}/Jian");
-			TryAddPortrait("지안", $"{StandingResourceRoot}/Jian");
-
-			TryAddPortrait("Seungyeon", $"{StandingResourceRoot}/Seungyeon");
-			TryAddPortrait("승연", $"{StandingResourceRoot}/Seungyeon");
-		}
-
-		void TryAddPortrait(string key, string resourcePath)
-		{
-			if (string.IsNullOrEmpty(key) || string.IsNullOrEmpty(resourcePath))
-				return;
-
-			// 프로젝트의 리소스 매니저를 우선 사용
-			Sprite sprite = Managers.Resource != null
-				? Managers.Resource.Load<Sprite>(resourcePath)
-				: Resources.Load<Sprite>(resourcePath);
-
-			if (sprite != null)
-			{
-				_portraitByName[key] = sprite;
-			}
-			else
-			{
-				Debug.LogWarning($"[UI_StoryScene] 스탠딩 이미지 로드 실패: {key} -> {resourcePath}");
-			}
-		}
 
     System.Collections.IEnumerator WaitForDataAndShowStory()
     {
@@ -130,10 +118,25 @@ public class UI_StoryScene : UI_Scene
                Managers.Data.Stories == null ||
                Managers.Data.Stories.Count == 0 ||
                Managers.Story == null ||
-               Managers.Data.Stories.ContainsKey(Managers.Story.startID) == false)
+               Managers.Game == null)
         {
             yield return null;
         }
+        
+        // 스테이지 기반 스토리 ID 설정 (2회차 이상은 공통 2001, 3001...부터)
+        Managers.Story.UpdateStageBasedID();
+        
+        // 현재 회차의 공통 스토리를 다시 로드 (캐릭터 스토리와의 충돌 방지)
+        Managers.Story.ReloadCommonStoryForCurrentStage();
+        
+        // 캐릭터 스토리는 공통 종료 시점에 StoryManager가 로드/전환함
+        
+        // 시작 ID가 존재하지 않으면 경고만 출력하고 진행(StoryManager.Line에서 재시도/체크)
+        if (Managers.Data.Stories.ContainsKey(Managers.Story.startID) == false)
+        {
+            Debug.LogWarning($"[UI_StoryScene] 시작 ID {Managers.Story.startID}가 데이터에 없음. 데이터 확인 필요");
+        }
+        
         ShowCurrentStory();
     }
 
@@ -170,16 +173,16 @@ public class UI_StoryScene : UI_Scene
 
 		void SetSpeakerPortrait(string speakerName)
 		{
-			if (_portraitByName == null)
-				BuildPortraitMap();
-
 			// 좌우 정책: 현재 화자를 오른쪽에, 왼쪽은 비워두기 (간단 정책)
 			ClearPortraits();
 
 			if (string.IsNullOrEmpty(speakerName))
 				return;
 
-			if (_portraitByName.TryGetValue(speakerName, out var sprite))
+			// GetCharacter 메서드를 사용하여 동적으로 이미지 로드
+			Sprite sprite = GetCharacter($"School/{speakerName}");
+			
+			if (sprite != null)
 			{
 				_imageRight.sprite = sprite;
 				_imageRight.color = Color.white;
@@ -187,7 +190,6 @@ public class UI_StoryScene : UI_Scene
 			}
 			else
 			{
-				// 매핑이 없으면 로그만 남기고 이미지는 비움
 				Debug.LogWarning($"[UI_StoryScene] 화자에 대한 스탠딩 이미지 없음: {speakerName}");
 			}
 		}
@@ -221,11 +223,23 @@ public class UI_StoryScene : UI_Scene
 			End();
         }
     }
-
-	public void OnClickSkip(PointerEventData e)
-	{
+    public void OnClickSkip(PointerEventData e)
+    {
+		// 스테이지 증가 (다음 회차로)
+		if (Managers.Game != null)
+		{
+			Managers.Game.Stage++;
+			Debug.Log($"[UI_StoryScene] 스킵 버튼 클릭 - 스테이지 {Managers.Game.Stage}로 증가");
+		}
+		
+		// StoryManager의 다음 회차 ID로 업데이트
+		if (Managers.Story != null)
+		{
+			Managers.Story.UpdateStageBasedID();
+		}
+		
 		End();
-	}
+    }
 
 
     void End()
@@ -242,4 +256,30 @@ public class UI_StoryScene : UI_Scene
 
         }
     }
+
+		void OnClickSetting(PointerEventData e)
+		{
+			if (_settingPanel == null)
+			{
+				var settingTf = transform.Find("BlockPanel/SubUI_Setting");
+				if (settingTf != null)
+					_settingPanel = settingTf.gameObject;
+			}
+
+			if (_settingPanel != null)
+				_settingPanel.SetActive(true);
+		}
+
+		void OnClickExitSetting(PointerEventData e)
+		{
+			if (_settingPanel == null)
+			{
+				var settingTf = transform.Find("BlockPanel/SubUI_Setting");
+				if (settingTf != null)
+					_settingPanel = settingTf.gameObject;
+			}
+
+			if (_settingPanel != null)
+				_settingPanel.SetActive(false);
+		}
 }
