@@ -116,10 +116,10 @@ public class Define
     };
 
     public static readonly string[] StartSceneText = {
-        "Idol Debut Diary",
         "시작",
+        "로드",
+        "설정",
         "종료",
-        "설정"
     };
 
     #endregion
