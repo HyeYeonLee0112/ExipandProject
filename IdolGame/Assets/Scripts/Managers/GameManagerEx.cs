@@ -416,6 +416,10 @@ public class GameManagerEx
         }
 
         Debug.Log($"Save Game Loaded : {Managers.savePath}");
+
+        Managers.UI.CloseSceneUI();
+        Managers.UI.ShowSceneUI<UI_Home>();
+
         return true;
     }
     #endregion

@@ -159,6 +159,7 @@ public class UI_Character : UI_Scene
         ConfirmSelection();
         //튜토리얼
         Managers.UI.CloseSceneUI();
+        Managers.UI.ShowSceneUI<UI_Home>();
         Managers.UI.ShowPopupUI<UI_TutorialPopup>();
     }
 
