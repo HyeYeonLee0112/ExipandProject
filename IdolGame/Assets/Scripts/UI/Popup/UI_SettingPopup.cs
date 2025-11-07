@@ -1,13 +1,14 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using TMPro;
-
 
 public class UI_SettingPopup : UI_Popup
 {
     enum Btns
     {
-        ExitButton,
+        TutorialButton,
+        SaveButton,
     }
 
     enum Sliders
@@ -48,6 +49,14 @@ public class UI_SettingPopup : UI_Popup
             GetText((int)Texts.VolumeText).text = $"{Mathf.RoundToInt(value)}%";
             // 여기에 효과음 볼륨 조절 코드 추가
         });
+
+        //버튼 기능 달기
+        AddUIEvent(GetButton((int)Btns.SaveButton).gameObject,
+            (PointerEventData e) => { Managers.Game.SaveGame(); });
+
+        AddUIEvent(GetButton((int)Btns.TutorialButton).gameObject,
+            (PointerEventData e) => { Managers.UI.ShowPopupUI<UI_TutorialPopup>(); });
+
         return true;
     }
 
