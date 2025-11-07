@@ -2,8 +2,6 @@ using TMPro;
 using UnityEngine.EventSystems;
 using UnityEngine;
 using UnityEngine.UI;
-using Unity.VisualScripting;
-using UnityEditor.SceneManagement;
 
 public class UI_StoryScene : UI_Scene
 {
@@ -225,12 +223,6 @@ public class UI_StoryScene : UI_Scene
     }
     public void OnClickSkip(PointerEventData e)
     {
-		// 스테이지 증가 (다음 회차로)
-		if (Managers.Game != null)
-		{
-			Managers.Game.Stage++;
-			Debug.Log($"[UI_StoryScene] 스킵 버튼 클릭 - 스테이지 {Managers.Game.Stage}로 증가");
-		}
 		
 		// StoryManager의 다음 회차 ID로 업데이트
 		if (Managers.Story != null)
