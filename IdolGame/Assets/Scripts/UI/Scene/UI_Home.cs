@@ -64,9 +64,8 @@ public class UI_Home : UI_Scene
         GetText((int)Txts.StageText).text = $"Stage {Managers.Game.Stage}";
         GetText((int)Txts.DDayText).text = $"D-{Managers.Game.Week * 7}";
 
-        //Get<Image>((int)Objects.PlayerImage).sprite 
         GetObject((int)Objects.PlayerImage).gameObject.GetComponent<Image>().sprite
-            = Managers.Resource.LoadSprite($"Standing/{Managers.Game.Character.Name}_School");
+            = GetCharacter($"School/{Managers.Game.Character.Name}");
 
         for (int i = 0; i < Util.GetEnumSize<Btns>(); ++i)
         {
@@ -91,8 +90,6 @@ public class UI_Home : UI_Scene
                 GetObject(i).SetActive(false);
 
         }
-
-
 
         //Debug.Log($"브금 재생");
 

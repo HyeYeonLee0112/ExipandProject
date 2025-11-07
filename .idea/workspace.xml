@@ -7,7 +7,8 @@
     <list default="true" id="6cc753a2-3fc7-4bbc-8d48-1ecbc07e7aef" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/IdolGame/Assets/Resources/1Prefabs/UI/Scene/UI_Home.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/IdolGame/Assets/Resources/1Prefabs/UI/Scene/UI_Home.prefab" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/IdolGame/Assets/Resources/1Prefabs/UI/Scene/UI_TitleScene.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/IdolGame/Assets/Resources/1Prefabs/UI/Scene/UI_TitleScene.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/IdolGame/Assets/Scenes/GameScene.unity" beforeDir="false" afterPath="$PROJECT_DIR$/IdolGame/Assets/Scenes/GameScene.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/IdolGame/Assets/Resources/2Data/Json/BranchData.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/IdolGame/Assets/Resources/2Data/Json/BranchData.json.meta" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/IdolGame/Assets/Scripts/Scenes/GameScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/IdolGame/Assets/Scripts/Scenes/GameScene.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />

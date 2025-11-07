@@ -40,7 +40,17 @@ public class SubUI_Schedule : UI_Popup
         Thurs_FieldText,
         Fri_FieldText,
 
+        GoalText,
 
+
+    }
+
+    enum Objects{
+        Mon_Box,
+        Tue_Box,
+        Wed_Box,
+        Thurs_Box,
+        Fri_Box,
     }
     #endregion
 
@@ -54,6 +64,7 @@ public class SubUI_Schedule : UI_Popup
         //매핑
         Bind<Button>(typeof(Btns), true);
         Bind<TextMeshProUGUI>(typeof(Txts), true);
+        Bind<GameObject>(typeof(Objects), true);
 
         //텍스트 초기화
         for(int i = 0; i < Util.GetEnumSize<Txts>(); i++)
@@ -62,10 +73,11 @@ public class SubUI_Schedule : UI_Popup
                 GetText(i).text = Define.StatText[i];
             else if (i <= (int)Txts.Fri_Text)
                 GetText(i).text = Define.WeekText[i - (int)Txts.Personality_Text - 1];
+            else if(i == (int)Txts.GoalText)
+                GetText(i).text = $"이번 경연곡: {Managers.Game.SongName}";
             else
                 GetText(i).text = "";
         }
-
 
 
         //버튼 초기화
@@ -78,13 +90,20 @@ public class SubUI_Schedule : UI_Popup
             );
         }
 
+        // 요일 박스 클릭 시 해당 요일 수업 취소 (버튼 바인딩과 함께 모아둠)
+        for (int i = 0; i < maxSubject; i++)
+        {
+            int dayIndex = i;
+            var dayBox = GetObject((int)Objects.Mon_Box + dayIndex);
+            if (dayBox != null)
+                AddUIEvent(dayBox, (PointerEventData e) => { OnClickCancelDay(dayIndex); });
+        }
+
         AddUIEvent(GetButton((int)Btns.ExitButton).gameObject,
             GoToHome );
 
 
         AddUIEvent(GetButton((int)Btns.ExecuteButton).gameObject, ExecuteButtonFunc) ;
-
-
         numsOfSelect = 0;
         subjects = new int[maxSubject];
 
@@ -106,10 +125,49 @@ public class SubUI_Schedule : UI_Popup
         UI_Home home = FindObjectOfType<UI_Home>();
         home.togglePanel((int)UI_Home.Objects.BasicPanel);
 
-
         //클리어
+        numsOfSelect = 0;
+        if (subjects == null || subjects.Length != maxSubject)
+            subjects = new int[maxSubject];
+        else
+            Array.Clear(subjects, 0, subjects.Length);
+
+        RefreshFieldTexts();
     }
 
+	void OnClickCancelDay(int dayIndex)
+	{
+		// dayIndex 위치에 선택이 없으면 무시
+		if (dayIndex < 0 || dayIndex >= numsOfSelect)
+			return;
+
+		// 선택 항목을 앞으로 당겨 정렬
+		for (int i = dayIndex; i < numsOfSelect - 1; i++)
+			subjects[i] = subjects[i + 1];
+
+		// 꼬리 정리 및 카운트 감소
+		subjects[numsOfSelect - 1] = 0;
+		numsOfSelect--;
+
+		RefreshFieldTexts();
+	}
+
+	void RefreshFieldTexts()
+	{
+		// 현재 선택 개수만큼 텍스트 채우고 나머지는 비우기
+		for (int i = 0; i < maxSubject; i++)
+		{
+			if (i < numsOfSelect)
+			{
+				int subjectId = subjects[i];
+				GetText((int)Txts.Mon_FieldText + i).text = $"{Define.StatText[subjectId]}";
+			}
+			else
+			{
+				GetText((int)Txts.Mon_FieldText + i).text = "";
+			}
+		}
+	}
 
     void ExecuteButtonFunc(PointerEventData e)
     {
