@@ -45,8 +45,6 @@ public class UI_Home : UI_Scene
 
     public override bool Init()
     {
-        Debug.Log($"UI_Home Init------------------- ");
-
 
         if (base.Init() == false)
             return false;
@@ -63,15 +61,18 @@ public class UI_Home : UI_Scene
         GetText((int)Txts.DateText).text = $"{Managers.Game.Month}월 {Managers.Game.Day}일";
         GetText((int)Txts.StageText).text = $"Stage {Managers.Game.Stage}";
         GetText((int)Txts.DDayText).text = $"D-{Managers.Game.Week * 7}";
+        
+        GetObject((int)Objects.PlayerImage).GetComponent<Image>().sprite 
+        = GetCharacter(Managers.Game.MainCharacter.NameEnum);
 
-        GetObject((int)Objects.PlayerImage).gameObject.GetComponent<Image>().sprite
-            = GetCharacter($"School/{Managers.Game.Character.Name}");
-
-        for (int i = 0; i < Util.GetEnumSize<Btns>(); ++i)
+        //버튼 기능 달기
+        for (int i = 0; i < (int)Btns.SNSButton; ++i)
         {
             int idx = i;
             AddUIEvent(GetButton(idx).gameObject, (PointerEventData e) => { togglePanel(idx); });
         }
+        AddUIEvent(GetButton((int)Btns.SNSButton).gameObject, SettingButton);
+        
 
         Reset();
 
@@ -91,8 +92,10 @@ public class UI_Home : UI_Scene
 
         }
 
-        //Debug.Log($"브금 재생");
+        //SNS 버튼 비활성화
+        GetButton((int)Btns.SNSButton).gameObject.SetActive(false);
 
+        //브금 틀기
         Managers.Sound.Play("BGM/공주의 하루", Define.Sound.Bgm);
 
     }
@@ -100,17 +103,17 @@ public class UI_Home : UI_Scene
     #region 버튼 함수
     public void togglePanel(int panel)
     {
-        //Debug.Log($"전 { (Panels)curPanel} ");
-
 
         GetObject(curPanel).SetActive(false);
         curPanel = panel;
         GetObject(curPanel).SetActive(true);
 
-        //Debug.Log($"후: {(Panels)curPanel} ");
-
     }
 
+    void SettingButton(PointerEventData e)
+    {
+        Managers.UI.ShowPopupUI<UI_SettingPopup>();
+    }
 
     #endregion
 }

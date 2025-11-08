@@ -8,7 +8,9 @@
         "ConceptKR": "청량 틴크러쉬",
         "Stat1": "Dance",
         "Stat2": "Visual",
-        "Info": "청량하고 상큼한 매력의 소유자\n밝고 긍정적인 에너지로 주변을 밝게 만드는 캐릭터"
+        "Info": "청량하고 상큼한 매력의 소유자\n밝고 긍정적인 에너지로 주변을 밝게 만드는 캐릭터",
+        "StandingImagePath": "School/Choha",
+        "TraingImagePath": "Trainging/Choha"
     },
     {
         "ID": 2,
@@ -18,7 +20,9 @@
         "ConceptKR": "성숙 우아",
         "Stat1": "Vocal",
         "Stat2": "Personality",
-        "Info": "성숙하고 우아한 매력의 소유자\n차분하고 지적인 분위기로 신뢰감을 주는 캐릭터"
+        "Info": "성숙하고 우아한 매력의 소유자\n차분하고 지적인 분위기로 신뢰감을 주는 캐릭터",
+        "StandingImagePath": "School/Jian",
+        "TraingImagePath": "Trainging/Jian"
     },
     {
         "ID": 3,
@@ -28,7 +32,9 @@
         "ConceptKR": "큐티 발랄",
         "Stat1": "Rap",
         "Stat2": "Expression",
-        "Info": "귀엽고 발랄한 매력의 소유자\n사랑스럽고 친근한 매력으로 인기를 끄는 캐릭터"
+        "Info": "귀엽고 발랄한 매력의 소유자\n사랑스럽고 친근한 매력으로 인기를 끄는 캐릭터",
+        "StandingImagePath": "School/Yeonwoo",
+        "TraingImagePath": "Trainging/Yeonwoo"
     },
     {
         "ID": 4,
@@ -38,7 +44,9 @@
         "ConceptKR": "섹시 카리스마",
         "Stat1": "Dance",
         "Stat2": "Expression",
-        "Info": "섹시하고 카리스마 있는 매력의 소유자\n강렬하고 임팩트 있는 무대를 선보이는 캐릭터"
+        "Info": "섹시하고 카리스마 있는 매력의 소유자\n강렬하고 임팩트 있는 무대를 선보이는 캐릭터",
+        "StandingImagePath": "School/Seungyeon",
+        "TraingImagePath": "Trainging/Seungyeon"
     },
     {
         "ID": 5,
@@ -48,7 +56,9 @@
         "ConceptKR": "힙합 걸크러시",
         "Stat1": "Rap",
         "Stat2": "Personality",
-        "Info": "힙합과 걸크러시의 매력의 소유자\n자유분방하고 개성 넘치는 스타일의 캐릭터"
+        "Info": "힙합과 걸크러시의 매력의 소유자\n자유분방하고 개성 넘치는 스타일의 캐릭터",
+        "StandingImagePath": "School/Chahyun",
+        "TraingImagePath": "Trainging/Chahyun"
     },
     {
         "ID": 6,
@@ -58,7 +68,87 @@
         "ConceptKR": "청순 몽환",
         "Stat1": "Vocal",
         "Stat2": "Visual",
-        "Info": "청순하고 몽환적인 매력의 소유자\n순수하고 아름다운 분위기로 매료시키는 캐릭터"
+        "Info": "청순하고 몽환적인 매력의 소유자\n순수하고 아름다운 분위기로 매료시키는 캐릭터",
+        "StandingImagePath": "School/Heena",
+        "TraingImagePath": "Trainging/Heena"
+    },
+    {
+        "ID": 7,
+        "Name": "MC",
+        "NameKR": "MC",
+        "Concept": "",
+        "ConceptKR": "",
+        "Stat1": "",
+        "Stat2": "",
+        "Info": "",
+        "StandingImagePath": "MC"
+       
+    },
+    {
+        "ID": 8,
+        "Name": "RapM",
+        "NameKR": "랩 마스터",
+        "Concept": "",
+        "ConceptKR": "",
+        "Stat1": "",
+        "Stat2": "",
+        "Info": "",
+        "StandingImagePath": "RapM"
+    },
+    {
+        "ID": 9,
+        "Name": "VocalM",
+        "NameKR": "보컬 마스터",
+        "Concept": "",
+        "ConceptKR": "",
+        "Stat1": "",
+        "Stat2": "",
+        "Info": "",
+        "StandingImagePath": "VocalM"
+    },
+    {
+        "ID": 10,
+        "Name": "DanceM",
+        "NameKR": "댄스 마스터",
+        "Concept": "",
+        "ConceptKR": "",
+        "Stat1": "",
+        "Stat2": "",
+        "Info": "",
+        "StandingImagePath": "DanceM"
+    },
+    {
+        "ID": 11,
+        "Name": "YeSeul",
+        "NameKR": "예슬",
+        "Concept": "",
+        "ConceptKR": "",
+        "Stat1": "",
+        "Stat2": "",
+        "Info": "",
+        "StandingImagePath": "YeSeul"
+    },
+    {
+        "ID": 12,
+        "Name": "GyeongHyeon",
+        "NameKR": "경현",
+        "Concept": "",
+        "ConceptKR": "",
+        "Stat1": "",
+        "Stat2": "",
+        "Info": "",
+        "StandingImagePath": "GyeongHyeon"
+    },
+    {
+        "ID": 13,
+        "Name": "EunSeo",
+        "NameKR": "은서",
+        "Concept": "",
+        "ConceptKR": "",
+        "Stat1": "",
+        "Stat2": "",
+        "Info": "",
+        "StandingImagePath": "EunSeo"
     }
   ]
 }

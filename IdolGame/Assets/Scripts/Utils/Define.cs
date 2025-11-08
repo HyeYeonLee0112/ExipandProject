@@ -65,7 +65,17 @@ public class Define
         Yeonwoo,
         Seungyeon,
         Chahyun,
-        Heena
+        Heena,
+
+        MC,
+        RapM,
+        VocalM,
+        DanceM,
+
+        YeSeul,
+        GyeongHyeon,
+        EunSeo,
+
     }
 
     public enum Concept {
@@ -86,6 +96,7 @@ public class Define
         Visual,
         Personality,
         Max,
+        None,
     }
 
     #region 텍스트
@@ -116,13 +127,10 @@ public class Define
     };
 
     public static readonly string[] StartSceneText = {
-        "Idol Debut Diary",
-        "100%",
-        "100%",
-        "100%",
         "시작",
+        "로드",
+        "설정",
         "종료",
-        "설정"
     };
 
     #endregion

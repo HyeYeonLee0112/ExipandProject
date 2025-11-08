@@ -131,11 +131,8 @@ public class GameScene : BaseScene
         else
         {
             Managers.Game.didStart = true;
+            Managers.UI.ShowSceneUI<UI_TitleScene>();
 
-            if (Managers.Instance.인트로_스킵 == true)
-                Managers.UI.ShowSceneUI<UI_Home>();
-            else
-                Managers.UI.ShowSceneUI<UI_TitleScene>();
         }
 
 
@@ -147,6 +144,7 @@ public class GameScene : BaseScene
     void RythmGameReset()
     {
         StartCoroutine(CoRythmGameLoad());
+
 
     }
 

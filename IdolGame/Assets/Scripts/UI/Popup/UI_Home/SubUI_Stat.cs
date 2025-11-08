@@ -92,8 +92,8 @@ public class SubUI_Stat : UI_Popup
         }
 
         //2. 텍스트 정보 리셋
-        GetText((int)Texts.Name_Text).text = Managers.Game.Character.NameKR;
-        GetText((int)Texts.Stat1_Text).text = Managers.Game.Character.Stat1;
+        GetText((int)Texts.Name_Text).text = Managers.Game.MainCharacter.NameKR;
+        GetText((int)Texts.Stat1_Text).text = Managers.Game.MainCharacter.Stat1;
         GetText((int)Texts.Benefit_Text).text = $"이전 누적 투표수\n{Managers.Game.PreBenefit:N0} 표";
 
     }
