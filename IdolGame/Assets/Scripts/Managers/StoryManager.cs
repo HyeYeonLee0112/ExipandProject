@@ -18,8 +18,54 @@ public class StoryManager
     // 현재 스테이지에서 공통→캐릭터 전환 여부
     private bool _didSwitchToCharacter;
 
+    // 이번 라운드의 모든 스토리(공통+캐릭터)가 끝났는지 확인
+    public bool IsRoundComplete
+    {
+        get
+        {
+            int round = Managers.Game != null ? Managers.Game.StoryStage : 1;
+            if (round == 1)
+            {
+                // 1회차는 공통만 있으므로 스토리 끝나면 완료
+                return didStoryEnd;
+            }
+            else
+            {
+                // 2회차 이상은 캐릭터 전환 후 스토리 끝나면 완료
+                return _didSwitchToCharacter && didStoryEnd;
+            }
+        }
+    }
+
     // 스테이지에 따른 시작 ID 계산 (1회차=1001, 2회차 이상=스테이지*1000+1)
-    public void UpdateStageBasedID()
+    //public void UpdateStageBasedID()
+    //{
+    //    if (Managers.Game == null)
+    //    {
+    //        Debug.LogWarning("[StoryManager] GameManager가 아직 초기화되지 않았습니다.");
+    //        startID = first;
+    //        curID = first;
+    //        _didSwitchToCharacter = false;
+    //        return;
+    //    }
+
+    //    int stage = Managers.Game.Stage;
+    //    if (stage <= 1)
+    //    {
+    //        startID = first; // 1001
+    //        curID = first;
+    //    }
+    //    else
+    //    {
+    //        startID = stage * 1000 + 1; // 예: 2회차=2001
+    //        curID = startID;
+    //    }
+    //    _didSwitchToCharacter = false;
+    //    Debug.Log($"[StoryManager] 스테이지 {stage} 시작 ID: {startID} (공통 먼저)");
+    //}
+
+    // 스토리 라운드(StoryStage)에 따른 시작 ID 계산 (1회차=1001, 2회차=2001 ...)
+    public void UpdateRoundBasedID()
     {
         if (Managers.Game == null)
         {
@@ -30,19 +76,19 @@ public class StoryManager
             return;
         }
 
-        int stage = Managers.Game.Stage;
-        if (stage <= 1)
+        int round = Managers.Game.StoryStage;
+        if (round <= 1)
         {
             startID = first; // 1001
             curID = first;
         }
         else
         {
-            startID = stage * 1000 + 1; // 예: 2회차=2001
+            startID = round * 1000 + 1; // 예: 2회차=2001
             curID = startID;
         }
         _didSwitchToCharacter = false;
-        Debug.Log($"[StoryManager] 스테이지 {stage} 시작 ID: {startID} (공통 먼저)");
+        Debug.Log($"[StoryManager] 스토리 라운드 {round} 시작 ID: {startID} (공통 먼저)");
     }
 
     // 캐릭터 이름 → JSON 파일 베이스명 매핑
@@ -124,7 +170,7 @@ public class StoryManager
         if (Managers.Game == null || Managers.Data == null)
             return;
 
-        int stage = Managers.Game.Stage;
+        int stage = Managers.Game.StoryStage;
         var storyLoader = Managers.Data.LoadData<DialogueDataLoader>("StoryData");
         
         if (storyLoader != null && storyLoader.data != null)
@@ -132,7 +178,7 @@ public class StoryManager
             int startID = stage <= 1 ? 1001 : stage * 1000 + 1;
             int endID = (stage + 1) * 1000; // 다음 회차 시작 전까지
             
-            Debug.Log($"[StoryManager] 공통 스토리 재로드: 스테이지 {stage}, ID 범위 {startID}~{endID}");
+            Debug.Log($"[StoryManager] 공통 스토리 재로드: 스토리 라운드 {stage}, ID 범위 {startID}~{endID}");
             
             foreach (var dialogue in storyLoader.data)
             {
@@ -154,6 +200,37 @@ public class StoryManager
         }
     }
 
+    // 스토리 라운드 기준 공통 스토리만 다시 로드
+    public void ReloadCommonStoryForCurrentRound()
+    {
+        if (Managers.Game == null || Managers.Data == null)
+            return;
+
+        int round = Managers.Game.StoryStage;
+        var storyLoader = Managers.Data.LoadData<DialogueDataLoader>("StoryData");
+
+        if (storyLoader != null && storyLoader.data != null)
+        {
+            int startID = round <= 1 ? 1001 : round * 1000 + 1;
+            int endID = (round + 1) * 1000; // 다음 회차 시작 전까지
+
+            Debug.Log($"[StoryManager] 공통 스토리 재로드: 라운드 {round}, ID 범위 {startID}~{endID}");
+
+            foreach (var dialogue in storyLoader.data)
+            {
+                if (dialogue.DialogueID >= startID && dialogue.DialogueID < endID)
+                {
+                    if (Managers.Data.Stories.ContainsKey(dialogue.DialogueID))
+                        Managers.Data.Stories[dialogue.DialogueID] = dialogue;
+                    else
+                        Managers.Data.Stories.Add(dialogue.DialogueID, dialogue);
+                }
+            }
+
+            Debug.Log("[StoryManager] 공통 스토리 재로드 완료 (라운드)");
+        }
+    }
+
     // 현재 대화 라인 프로퍼티
     public DialogueData Line
     {
@@ -163,14 +240,14 @@ public class StoryManager
                 Managers.Data.Stories.TryGetValue(curID, out var dlg))
                 return dlg;
 
-            Debug.LogWarning($"대화 데이터[{curID}] 없음 → 스테이지 기반 시작 ID 시도");
-            UpdateStageBasedID();
+            Debug.LogWarning($"대화 데이터[{curID}] 없음 → 라운드 기반 시작 ID 시도");
+            UpdateRoundBasedID();
 
             if (Managers.Data.Stories != null &&
                 Managers.Data.Stories.TryGetValue(curID, out var fallback))
                 return fallback;
 
-            Debug.LogWarning($"[StoryManager] 스테이지 {Managers.Game?.Stage} 기반 시작 ID도 없음. 스토리 데이터/키 확인 필요");
+            Debug.LogWarning($"[StoryManager] 스토리 라운드 {Managers.Game?.StoryStage} 기반 시작 ID도 없음. 스토리 데이터/키 확인 필요");
             return null;
         }
     }
@@ -188,14 +265,14 @@ public class StoryManager
         ++curID;
         if (didStoryEnd == true)
         {
-            int stage = Managers.Game != null ? Managers.Game.Stage : 1;
+            int round = Managers.Game != null ? Managers.Game.StoryStage : 1;
             // 2회차 이상, 아직 캐릭터 파트로 전환하지 않았고 캐릭터가 선택되어 있다면
-            if (stage >= 2 && _didSwitchToCharacter == false && Managers.Game?.Character != null)
+            if (round >= 2 && _didSwitchToCharacter == false && Managers.Game?.Character != null)
             {
                 // 캐릭터 스토리를 이 시점에 로드(공통과 ID 충돌 방지: 캐릭터가 덮어쓰게 됨)
                 LoadCharacterStory(Managers.Game.Character.Name);
                 // 동일 회차 시작 ID로 점프 (예: 2회차 = 2001)
-                curID = stage * 1000 + 1;
+                curID = round * 1000 + 1;
                 _didSwitchToCharacter = true;
                 if (Managers.Data.Stories.ContainsKey(curID))
                     return true;
