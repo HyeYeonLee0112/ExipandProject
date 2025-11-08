@@ -267,7 +267,7 @@ public class StoryManager
         {
             int round = Managers.Game != null ? Managers.Game.StoryStage : 1;
             // 2회차 이상, 아직 캐릭터 파트로 전환하지 않았고 캐릭터가 선택되어 있다면
-            if (stage >= 2 && _didSwitchToCharacter == false && Managers.Game?.MainCharacter != null)
+            if (round >= 2 && _didSwitchToCharacter == false && Managers.Game?.MainCharacter != null)
             {
                 // 캐릭터 스토리를 이 시점에 로드(공통과 ID 충돌 방지: 캐릭터가 덮어쓰게 됨)
                 LoadCharacterStory(Managers.Game.MainCharacter.Name);
