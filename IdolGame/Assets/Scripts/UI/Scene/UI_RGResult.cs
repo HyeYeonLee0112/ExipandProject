@@ -50,7 +50,7 @@ public class UI_RGResult : UI_Scene
             $"{Managers.Game.Stage}차 경연\n{Managers.Game.SongName}";
 
         Get<TextMeshProUGUI>((int)Texts.ScoreText).text = 
-            $"리듬 게임 점수\n{GameScene.Score:N0}";
+            $"점수\n{GameScene.Score:N0}";
 
         Get<TextMeshProUGUI>((int)Texts.CommentTxt).text = getReactionText();
 

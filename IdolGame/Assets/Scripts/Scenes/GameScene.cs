@@ -220,6 +220,7 @@ public class GameScene : BaseScene
 
 
         #region 데이터 초기화
+        score = 0;
         numsOfNote = 0;
         time = 0; //플레이타임
         isPlaying = true; //정지 여부
