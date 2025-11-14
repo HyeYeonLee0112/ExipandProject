@@ -11,6 +11,9 @@ public class GameData{
     public int week;
     public int month;    // 월 (1-12)
     public int day;      // 일 (1-31)
+    
+    // 스토리 라운드(스토리 씬이 등장한 횟수 기반)
+    public int storyStage;
 
     public int preBenefit; //이전 스테이지의 베네핏
     public int curBenefit; //현재까지의 베네핏
@@ -75,6 +78,13 @@ public class GameManagerEx
     {
         get { return _gameData.routine; }
         set { _gameData.routine = value; }
+    }
+
+    // 스테이지(리듬게임/경연 기준)와 별개로 스토리 회차를 추적
+    public int StoryStage
+    {
+        get { return _gameData.storyStage; }
+        set { _gameData.storyStage = value; }
     }
 
     public int Month
@@ -435,6 +445,7 @@ public class GameManagerEx
         Routine = startData.routine;
         //Week = startData.week;
         Week = routinePeriod;
+        StoryStage = 1; // 스토리 회차는 1부터 시작
         Month = 7;  // 7월부터 시작
         Day = 1;    // 1일부터 시작
         Stats = new float[(int)Define.StatType.Max];
