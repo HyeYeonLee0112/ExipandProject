@@ -42,13 +42,20 @@ public class GameManagerEx
     public float BgmVolume
     {
         get { return _bgmVolume; }
-        set { _bgmVolume = value; }
+        set {
+            Debug.Log($"브금 크기: {value}");
+            _bgmVolume = value;
+            Managers.Sound.SetVolume(_bgmVolume, Define.Sound.Bgm);
+             }
     }
 
     public float EffectVolume
     {
         get { return _effectVolume; }
-        set { _effectVolume = value; }
+        set {
+            _effectVolume = value;
+            Managers.Sound.SetVolume(_effectVolume, Define.Sound.Effect);
+             }
     }
     #endregion
 
