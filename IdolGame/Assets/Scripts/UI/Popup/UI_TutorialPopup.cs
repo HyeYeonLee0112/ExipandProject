@@ -154,7 +154,6 @@ public class UI_TutorialPopup : UI_Popup
         {
             // 마지막 단계면 튜토리얼 종료
             Managers.UI.ClosePopupUI();
-            Managers.UI.CloseSceneUI();
 
             Managers.Game.HasCompletedOnboarding = true;
         }
