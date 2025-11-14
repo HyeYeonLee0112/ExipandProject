@@ -58,10 +58,11 @@ public class UI_SettingPopup : UI_Popup
         AddUIEvent(GetButton((int)Btns.TutorialButton).gameObject,
             (PointerEventData e) => { Managers.UI.ShowPopupUI<UI_TutorialPopup>(); });
 
-        AddUIEvent(GetButton((int)Btns.TutorialButton).gameObject,
+        AddUIEvent(GetButton((int)Btns.HomeButton).gameObject,
             (PointerEventData e) => {
-                Managers.UI.CloseSceneUI();
-                Managers.UI.ShowSceneUI<UI_TitleScene>(); });
+                Managers.UI.ClosePopupUI();
+                Managers.UI.ShowPopupUI<UI_AlertPopup>()
+                    .Set(Define.AlertContent.GoHome); });
         return true;
     }
 

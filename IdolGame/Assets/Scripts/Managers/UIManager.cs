@@ -100,6 +100,8 @@ public class UIManager
         if (_popupStack.Count == 0) return;
 
         UI_Popup popup = _popupStack.Pop();
+        Debug.Log($"Close Pop, top is [{popup}]");
+
         Managers.Resource.Destroy(popup.gameObject);
         popup.AsUnityNull();
 
@@ -109,8 +111,8 @@ public class UIManager
     public void CloseAllPopupUI()
     {
         while (_popupStack.Count > 0)
-            _popupStack.Pop();
-        
+            ClosePopupUI();
+
     }
 
     public void CloseSceneUI()

@@ -60,7 +60,9 @@ public class UI_AlertPopup : UI_Popup
 
     void GoTitleButton(PointerEventData e)
     {
+        Managers.UI.CloseAllPopupUI();
         Managers.UI.ClosePopupUI();
+        Managers.UI.CloseSceneUI();
         Managers.UI.ShowSceneUI<UI_TitleScene>();
 
 
