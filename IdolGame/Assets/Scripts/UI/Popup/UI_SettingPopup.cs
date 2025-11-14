@@ -32,18 +32,20 @@ public class UI_SettingPopup : UI_Popup
         Bind<Slider>(typeof(Sliders), true);
         Bind<TextMeshProUGUI>(typeof(Texts), true);
 
-        for (int i = 0; i < Util.GetEnumSize<Sliders>(); ++i)
-        {
-            Get<Slider>(i).value = 100f; //슬라이더 100으로
-        }
+        Get<Slider>((int)Sliders.BGMSlider).value = Managers.Game.BgmVolume;
+
+
 
         // 슬라이더 값 변경 이벤트 연결
         Get<Slider>((int)Sliders.VolumeSlider).onValueChanged.AddListener((value) => {
-            GetText((int)Texts.VolumeText).text = $"{Mathf.RoundToInt(value)}%";
+            GetText((int)Texts.BGMText).text = $"{Mathf.RoundToInt(value)}%";
+
+
             // 여기에 전체 볼륨 조절 코드 추가
         });
         Get<Slider>((int)Sliders.BGMSlider).onValueChanged.AddListener((value) => {
-            GetText((int)Texts.VolumeText).text = $"{Mathf.RoundToInt(value)}%";
+            GetText((int)Texts.SEText).text = $"{Mathf.RoundToInt(value)}%";
+
             // 여기에 BGM 볼륨 조절 코드 추가
         });
         Get<Slider>((int)Sliders.SESlider).onValueChanged.AddListener((value) => {
