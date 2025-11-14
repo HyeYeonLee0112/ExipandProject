@@ -9,6 +9,7 @@ public class UI_SettingPopup : UI_Popup
     {
         TutorialButton,
         SaveButton,
+        HomeButton
     }
 
     enum Sliders
@@ -57,6 +58,10 @@ public class UI_SettingPopup : UI_Popup
         AddUIEvent(GetButton((int)Btns.TutorialButton).gameObject,
             (PointerEventData e) => { Managers.UI.ShowPopupUI<UI_TutorialPopup>(); });
 
+        AddUIEvent(GetButton((int)Btns.TutorialButton).gameObject,
+            (PointerEventData e) => {
+                Managers.UI.CloseSceneUI();
+                Managers.UI.ShowSceneUI<UI_TitleScene>(); });
         return true;
     }
 
