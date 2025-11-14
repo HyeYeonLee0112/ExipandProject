@@ -132,7 +132,8 @@ public class GameManagerEx
     public int CurBenefit
     {
         get { return _gameData.curBenefit; }
-        set { _gameData.curBenefit = value; }
+        set { 
+            _gameData.curBenefit = value; }
     }
 
 	public bool HasCompletedOnboarding
@@ -417,6 +418,9 @@ public class GameManagerEx
         if(data != null )
         {
             Managers.Game.SaveData = data;
+            // 로드된 캐릭터 데이터의 Parse() 호출 (enum 필드 초기화)
+            if (MainCharacter != null)
+                MainCharacter.Parse();
         }
 
         Debug.Log($"Save Game Loaded : {Managers.savePath}");
