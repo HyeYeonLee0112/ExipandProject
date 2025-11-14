@@ -27,7 +27,6 @@ public class GameScene : BaseScene
         get { return score; }
         set
         {
-            //score = (int)Mathf.Min( (float)Managers.Data?.Valance?.MaxScore, score);
             score = (int) Mathf.Clamp(value, 0, (float)Managers.Data?.Valance?.MaxScore); }
         }
 
@@ -366,7 +365,12 @@ public class GameScene : BaseScene
 
         int curComboType;
         if (diff < Managers.Data.Valance.PerfectDiff)
+        {
             curComboType = (int)Define.ComboType.Perfect;
+
+            //lane(DFJK) 크기 정하기.
+
+        }
         else if (diff < Managers.Data.Valance.GoodDiff)
             curComboType = (int)Define.ComboType.Good;
         else
