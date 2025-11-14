@@ -2307,7 +2307,7 @@ MonoBehaviour:
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
   m_Interactable: 0
-  m_TargetGraphic: {fileID: 0}
+  m_TargetGraphic: {fileID: 135514091090749363}
   m_HandleRect: {fileID: 0}
   m_Direction: 0
   m_Value: 0
@@ -7879,6 +7879,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8461995262304490684}
     m_Modifications:
+    - target: {fileID: 1122608932913003845, guid: 54293dc49ab8d9f4aa5cd30fc5650390, type: 3}
+      propertyPath: m_text
+      value: "\uB098\uAC00\uAE30"
+      objectReference: {fileID: 0}
     - target: {fileID: 7960640453991490700, guid: 54293dc49ab8d9f4aa5cd30fc5650390, type: 3}
       propertyPath: m_Name
       value: ExitButton

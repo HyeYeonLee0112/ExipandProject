@@ -25,9 +25,11 @@ public class GameScene : BaseScene
     static public int Score
     {
         get { return score; }
-        set { score = value; }
-    }
-
+        set
+        {
+            //score = (int)Mathf.Min( (float)Managers.Data?.Valance?.MaxScore, score);
+            score = (int) Mathf.Clamp(value, 0, (float)Managers.Data?.Valance?.MaxScore); }
+        }
 
     enum KeyBoard
     {

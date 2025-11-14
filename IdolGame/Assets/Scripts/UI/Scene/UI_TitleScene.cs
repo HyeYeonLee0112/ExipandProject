@@ -1,5 +1,4 @@
 ﻿using TMPro;
-using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 
@@ -10,7 +9,7 @@ public class UI_TitleScene : UI_Scene
     {
         StartButton,
         LoadButton,
-        SettingButton,
+        //SettingButton,
         ExitButton,
     }
 
@@ -27,7 +26,7 @@ public class UI_TitleScene : UI_Scene
 
         AddUIEvent(GetButton((int)Btns.StartButton).gameObject,StartButton);
         AddUIEvent(GetButton((int)Btns.LoadButton).gameObject, LoadButton);
-        AddUIEvent(GetButton((int)Btns.SettingButton).gameObject, SettingButton);
+        //AddUIEvent(GetButton((int)Btns.SettingButton).gameObject, SettingButton);
         AddUIEvent(GetButton((int)Btns.ExitButton).gameObject, ExitButton);
 
         //게임 저장 여부에 따른 버튼 활성화 여부 처리
@@ -47,7 +46,7 @@ public class UI_TitleScene : UI_Scene
 
         //이전 데이터 유무
         if (Managers.Game.DidSaved() == true)
-            Managers.UI.ShowPopupUI<UI_RestartPopup>();
+            Managers.UI.ShowPopupUI<UI_AlertPopup>().Set(Define.AlertContent.Restart);
         else
             Managers.Game.StartNewGame();
 
