@@ -25,9 +25,11 @@ public class GameScene : BaseScene
     static public int Score
     {
         get { return score; }
-        set { score = value; }
-    }
-
+        set
+        {
+            //score = (int)Mathf.Min( (float)Managers.Data?.Valance?.MaxScore, score);
+            score = (int) Mathf.Clamp(value, 0, (float)Managers.Data?.Valance?.MaxScore); }
+        }
 
     enum KeyBoard
     {
@@ -131,11 +133,8 @@ public class GameScene : BaseScene
         else
         {
             Managers.Game.didStart = true;
+            Managers.UI.ShowSceneUI<UI_TitleScene>();
 
-            if (Managers.Instance.인트로_스킵 == true)
-                Managers.UI.ShowSceneUI<UI_Home>();
-            else
-                Managers.UI.ShowSceneUI<UI_TitleScene>();
         }
 
 

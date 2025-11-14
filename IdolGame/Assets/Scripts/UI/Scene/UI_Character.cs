@@ -111,7 +111,7 @@ public class UI_Character : UI_Scene
                     Image iconImage = iconTransform.GetComponent<Image>();
                     if (iconImage != null)
                     {
-                        Sprite characterIcon = GetCharacter(_characters[i].Name);
+                        Sprite characterIcon = GetCharacter(_characters[i].NameEnum);
                         if (characterIcon != null)
                         {
                             iconImage.sprite = characterIcon;
@@ -159,6 +159,7 @@ public class UI_Character : UI_Scene
         ConfirmSelection();
         //튜토리얼
         Managers.UI.CloseSceneUI();
+        Managers.UI.ShowSceneUI<UI_Home>();
         Managers.UI.ShowPopupUI<UI_TutorialPopup>();
     }
 
@@ -200,7 +201,9 @@ public class UI_Character : UI_Scene
     {
         if (_characters[_selectedCharacterIndex] != null)
         {
-            Sprite characterSprite = GetCharacter($"School/{_characters[_selectedCharacterIndex].Name}");
+            //Sprite characterSprite = GetCharacter($"School/{_characters[_selectedCharacterIndex].Name}");
+            Sprite characterSprite = GetCharacter(_characters[_selectedCharacterIndex].NameEnum);
+
             GetImage((int)Images.CharacterImage).sprite = characterSprite;
         }
     }
@@ -233,7 +236,7 @@ public class UI_Character : UI_Scene
     {
         if (_characters[_selectedCharacterIndex] != null)
         {
-            Managers.Game.Character = _characters[_selectedCharacterIndex];
+            Managers.Game.MainCharacter = _characters[_selectedCharacterIndex];
             Debug.Log($"캐릭터 선택 완료: {_characters[_selectedCharacterIndex].Name}");
             
             // 선택한 캐릭터의 스토리 데이터 로드

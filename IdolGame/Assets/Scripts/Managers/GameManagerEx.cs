@@ -11,6 +11,9 @@ public class GameData{
     public int week;
     public int month;    // 월 (1-12)
     public int day;      // 일 (1-31)
+    
+    // 스토리 라운드(스토리 씬이 등장한 횟수 기반)
+    public int storyStage;
 
     public int preBenefit; //이전 스테이지의 베네핏
     public int curBenefit; //현재까지의 베네핏
@@ -33,8 +36,8 @@ public class GameManagerEx
     GameData _gameData = new GameData();
     
     #region Settings
-    private float _bgmVolume = 1f;
-    private float _effectVolume = 1f;
+    private float _bgmVolume = 0.5f;
+    private float _effectVolume = 0.5f;
 
     public float BgmVolume
     {
@@ -60,7 +63,9 @@ public class GameManagerEx
     public int Stage
     {
         get { return _gameData.stage; }
-        set { _gameData.stage = value; }
+        set {
+            //Debug.Log($"스테이지 {value}로 설정");
+            _gameData.stage = value; }
     }
 
     public int Week
@@ -73,6 +78,13 @@ public class GameManagerEx
     {
         get { return _gameData.routine; }
         set { _gameData.routine = value; }
+    }
+
+    // 스테이지(리듬게임/경연 기준)와 별개로 스토리 회차를 추적
+    public int StoryStage
+    {
+        get { return _gameData.storyStage; }
+        set { _gameData.storyStage = value; }
     }
 
     public int Month
@@ -115,7 +127,7 @@ public class GameManagerEx
         }
     }
 
-    public _CharacterData Character
+    public _CharacterData MainCharacter
     {
         get { return _gameData.Character; }
         set { _gameData.Character = value; }
@@ -201,15 +213,9 @@ public class GameManagerEx
     }
 
 
-
-    public bool IsValidDate()
-    {
-        return Month >= 1 && Month <= 12 && Day >= 1 && Day <= 31;
-    }
-
     public void Init()
     {
-        //1. 게임 로드: 이전 저장 데이터 로드
+/*        //1. 게임 로드: 이전 저장 데이터 로드
         if(LoadGame() == true)
         {
             Debug.Log("저장된 버전이 있음");
@@ -221,12 +227,12 @@ public class GameManagerEx
             Debug.Log("저장된 버전이 없어서 새 게임 시작");
             StartNewGame();
 
-        }
+        }*/
 
 
         //2. 개발모드
         if (Managers.Instance.주인공_테스트 == true)
-            Character = Managers.Data.Characters[(int)Managers.Instance.캐릭터];
+            MainCharacter = Managers.Data.Characters[(int)Managers.Instance.캐릭터];
 
 
 
@@ -267,8 +273,12 @@ public class GameManagerEx
                 break;
 
             case (int)Define.Routine.Ranking:
-                Managers.UI.ShowSceneUI<UI_SelectSong>();
                 ++Routine;
+                if (Managers.Game.Stage != 1)
+                    Managers.UI.ShowSceneUI<UI_SelectSong>();
+                else
+                    goto case (int)Define.Routine.SelectSong;
+
                 break;
 
             case (int)Define.Routine.SelectSong:
@@ -320,7 +330,7 @@ public class GameManagerEx
         int deltaMin = Managers.Data.Valance.statTrainingDeltaMin;
 
         //증분 세팅: 캐릭터의 시너지 능력치면 증분의 하방과 상방 다 높임
-        if (statType == (int)Character.Stat1Enum)
+        if (statType == (int)MainCharacter.Stat1Enum)
         {
             deltaMax = Managers.Data.Valance.uniqueAbilityTrainingDeltaMax;
             deltaMin = Managers.Data.Valance.uniqueAbilityTrainingDeltaMin;
@@ -380,6 +390,15 @@ public class GameManagerEx
     }
     
     #region Save&Load
+
+    public bool DidSaved()
+    {
+        if (File.Exists(Managers.savePath) == true)
+            return true;
+        else
+            return false;
+
+    }
     public void SaveGame()
     {
         string jsonStr = JsonUtility.ToJson(Managers.Game.SaveData);
@@ -399,7 +418,7 @@ public class GameManagerEx
     public bool LoadGame()
     {
         //로드했던 파일 유무가 있는지 반환함
-        if (File.Exists(Managers.savePath) == false)
+        if (DidSaved() == false)
             return false;
 
         //저장했던 파일이 있으면
@@ -408,14 +427,21 @@ public class GameManagerEx
         if(data != null )
         {
             Managers.Game.SaveData = data;
+            // 로드된 캐릭터 데이터의 Parse() 호출 (enum 필드 초기화)
+            if (MainCharacter != null)
+                MainCharacter.Parse();
         }
 
         Debug.Log($"Save Game Loaded : {Managers.savePath}");
+
+        Managers.UI.CloseSceneUI();
+        Managers.UI.ShowSceneUI<UI_Home>();
+
         return true;
     }
     #endregion
 
-    void StartNewGame()
+    public void StartNewGame()
     {
         //게임 로드: 새 게임 데이터로 로드
         StartData startData = Managers.Data.Start;
@@ -430,6 +456,7 @@ public class GameManagerEx
         Routine = startData.routine;
         //Week = startData.week;
         Week = routinePeriod;
+        StoryStage = 1; // 스토리 회차는 1부터 시작
         Month = 7;  // 7월부터 시작
         Day = 1;    // 1일부터 시작
         Stats = new float[(int)Define.StatType.Max];
@@ -447,6 +474,20 @@ public class GameManagerEx
         // 온보딩(캐릭터 설정 & 튜토리얼) 완료 여부 초기화
         HasCompletedOnboarding = false;
 
-     
+        //데이터 로드true 될때까지 대기
+        Managers.UI.ShowSceneUI<UI_Loading>();
+        while ( Managers.Data.Loaded() == false)
+        {
+            return;
+        }
+        Managers.UI.CloseSceneUI();
+
+        //인트로 스토리 시작
+        if(Managers.Instance.인트로_스킵 == false)
+            Managers.UI.ShowSceneUI<UI_StoryScene>();
+        else
+            Managers.UI.ShowSceneUI<UI_Home>();
+
+
     }
 }

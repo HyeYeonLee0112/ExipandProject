@@ -7,7 +7,8 @@ using TMPro;
 public class UI_Ranking : UI_Scene
 {
     #region Enum
-    enum Btns {
+    enum Btns
+    {
         SkipButton,
     }
     enum GameObjects
@@ -16,18 +17,18 @@ public class UI_Ranking : UI_Scene
     }
 
     enum Trans
-    { 
+    {
         DebutTransform,
         OtherTransform,
     }
-    
+
     enum Texts
     {
         StageText,      // 스테이지 표시 텍스트
         RankingTitleText, // 순위 제목 텍스트
     }
     #endregion
-    
+
     private List<GameObject> rankingObjects = new List<GameObject>(); // OtherTransform용 순위 오브젝트 리스트(최대 15)
     private List<GameObject> debutObjects = new List<GameObject>();   // DebutTransform용 오브젝트 리스트(최대 6)
     private Transform _otherTransform;
@@ -50,7 +51,7 @@ public class UI_Ranking : UI_Scene
         AddUIEvent(GetButton((int)Btns.SkipButton).gameObject, OnClickSkip);
         // 아무데나 클릭 시 다음 장으로 진행
         AddUIEvent(this.gameObject, OnClickNextPage);
-        
+
         // 캐시: 컨테이너
         _otherTransform = FindTransformByNames("OtherTransform", "Other");
         _debutTransform = FindTransformByNames("DebutTransform", "Debut");
@@ -58,13 +59,13 @@ public class UI_Ranking : UI_Scene
         // 순위 오브젝트 생성 (Other 15개, Debut 6개)
         CreateCharacterObjects();
         CreateDebutObjects();
-        
+
         // 순위 UI 초기화 (나중에 실제 데이터로 교체될 예정)
         InitializeRankingUI();
-        
+
         return true;
     }
-    
+
     void CreateCharacterObjects()
     {
         Transform otherTransform = Get<Transform>((int)Trans.OtherTransform);
@@ -74,13 +75,13 @@ public class UI_Ranking : UI_Scene
         GameObject originalCharacterObj = Get<GameObject>((int)GameObjects.CharacterObj);
         if (originalCharacterObj == null)
             originalCharacterObj = Util.FindChild(this.gameObject, "CharacterObj", true);
-        
+
         if (otherTransform == null)
         {
             Debug.LogError("OtherTransform을 찾을 수 없습니다.");
             return;
         }
-        
+
         rankingObjects.Clear();
 
         // 1) OtherTransform 하위에 이미 배치된 CharacterObj_* 수집
@@ -167,7 +168,7 @@ public class UI_Ranking : UI_Scene
         }
         return null;
     }
-    
+
     /// <summary>
     /// 순위 UI 초기화 (나중에 실제 순위 데이터로 교체)
     /// </summary>
@@ -178,12 +179,12 @@ public class UI_Ranking : UI_Scene
         {
             GetText((int)Texts.StageText).text = $"{Managers.Game.Stage}차 경연 순위";
         }
-        
+
         if (GetText((int)Texts.RankingTitleText) != null)
         {
             GetText((int)Texts.RankingTitleText).text = "순위";
         }
-        
+
         // RankManager에서 순위 생성 (rank 1이 앞에 오는 내림차순 구조)
         _allEntries = Managers.Rank.CreateDummyRankingData();
 
@@ -195,7 +196,7 @@ public class UI_Ranking : UI_Scene
         // 첫 페이지 표시
         ShowNextPage();
     }
-    
+
     /// <summary>
     /// 순위 데이터를 받아서 UI에 표시하는 메서드 (틀만 잡아둠)
     /// </summary>
@@ -208,25 +209,25 @@ public class UI_Ranking : UI_Scene
             DisplayTempRanking();
             return;
         }
-        
+
         // 순위 개수만큼만 표시
         int displayCount = Mathf.Min(rankingList.Count, PAGE_OTHER_COUNT);
-        
+
         for (int i = 0; i < displayCount; i++)
         {
             if (i >= rankingObjects.Count) break;
-            
+
             RankingEntry entry = rankingList[i];
             UpdateRankingItem(rankingObjects[i], entry);
         }
-        
+
         // 나머지는 비활성화
         for (int i = displayCount; i < rankingObjects.Count; i++)
         {
             rankingObjects[i].SetActive(false);
         }
     }
-    
+
     /// <summary>
     /// 개별 순위 아이템 UI 업데이트
     /// UI 구조: CharacterObj -> CharacterIcon, CharacterRank/Text (TMP), CharacterName/Text (TMP)
@@ -236,14 +237,14 @@ public class UI_Ranking : UI_Scene
     void UpdateRankingItem(GameObject itemObj, RankingEntry entry)
     {
         if (itemObj == null) return;
-        
+
         itemObj.SetActive(true);
-        
+
         // 캐릭터 데이터 (아이콘 로딩용)
         _CharacterData charData = null;
         if (Managers.Data != null && Managers.Data.Characters != null && Managers.Data.Characters.ContainsKey(entry.characterID))
             charData = Managers.Data.Characters[entry.characterID];
-        
+
         // 순위 번호 표시: CharacterRank -> Text (TMP)
         GameObject rankObj = Util.FindChild(itemObj, "CharacterRank", true);
         if (rankObj != null)
@@ -255,7 +256,7 @@ public class UI_Ranking : UI_Scene
                 rankObj.SetActive(true);
             }
         }
-        
+
         // 캐릭터 이름 표시: CharacterName -> Text (TMP)
         GameObject nameObj = Util.FindChild(itemObj, "CharacterName", true);
         if (nameObj != null)
@@ -272,7 +273,7 @@ public class UI_Ranking : UI_Scene
                 nameText.text = entry.characterName;
                 nameText.gameObject.SetActive(true);
                 nameText.color = entry.isPlayer
-                    ? (ColorUtility.TryParseHtmlString("#9520b6", out var c) ? c : new Color(149f/255f, 32f/255f, 182f/255f, 1f))
+                    ? (ColorUtility.TryParseHtmlString("#9520b6", out var c) ? c : new Color(149f / 255f, 32f / 255f, 182f / 255f, 1f))
                     : Color.black;
             }
         }
@@ -299,7 +300,7 @@ public class UI_Ranking : UI_Scene
         //    }
         //}
     }
-    
+
     /// <summary>
     /// 임시 순위 표시 (데이터가 없을 때 사용)
     /// </summary>
@@ -415,4 +416,4 @@ public class UI_Ranking : UI_Scene
             debutObjects[i].SetActive(i < top6.Count);
         }
     }
-} 
+}

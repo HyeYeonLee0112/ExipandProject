@@ -36,7 +36,7 @@ public class UI_TutorialPopup : UI_Popup
         
 		Bind<GameObject>(typeof(Objects), true);
         GetObject((int)Objects.PlayerImage).GetComponent<Image>().sprite
-            = GetCharacter($"School/{Managers.Game.Character.Name}");
+        = GetCharacter(Managers.Game.MainCharacter.NameEnum);
 
 
         // 바인딩된 객체로 필드 초기화
@@ -154,17 +154,9 @@ public class UI_TutorialPopup : UI_Popup
         {
             // 마지막 단계면 튜토리얼 종료
             Managers.UI.ClosePopupUI();
-            Managers.UI.CloseSceneUI();
-            Managers.UI.ShowSceneUI<UI_Home>();
 
             Managers.Game.HasCompletedOnboarding = true;
         }
     }
 
-    // 외부에서 "튜토리얼 보기"를 눌렀을 때 처음부터 다시 수행
-    public void Restart()
-    {
-        LoadSteps();
-        ShowCurrent();
-    }
 }

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.UI;
 
 #region 데이터목록
@@ -17,8 +18,8 @@ public class _CharacterData
 
     public string Info;
 
-    public string StandingImagePath; //경로 
-    [NonSerialized] public Image StandingImage;  //기본형 스탠딩 이미지
+    public string StandingImagePath; //경로 (기본)
+    public string TraingImagePath; //경로 2 (훈련)
 
     [NonSerialized] public Define.Characters NameEnum;
     [NonSerialized] public Define.Concept ConceptEnum;
@@ -27,14 +28,28 @@ public class _CharacterData
 
     public void Parse()
     {
+        if (!Enum.TryParse(Name, true, out NameEnum))
+            Debug.LogWarning($"캐릭터 이름 파싱 실패: {Name}");
+
+        if (!Enum.TryParse(Stat1, true, out Stat1Enum))
+            Stat1Enum = Define.StatType.None;
+
+        if (!Enum.TryParse(Stat2, true, out Stat2Enum))
+            Stat2Enum = Define.StatType.None;
+
+    }
+
+    public Sprite GetStandingImage(bool isBasic = true)
+    {
+        if(isBasic == true)
+        {
+            return Managers.Resource.LoadSprite($"Characters/{StandingImagePath}");
+        }
+        else
+        {
+            return Managers.Resource.LoadSprite($"Characters/{TraingImagePath}");
+        }
         
-        Enum.TryParse(Name, out Define.Characters NameEnum);
-        Enum.TryParse(Stat1, out Define.Characters Stat1Enum);
-        Enum.TryParse(Stat2, out Define.Characters Stat2Enum);
-
-        //경로 기반으로 이미지 매칭
-
-
     }
 }
 #endregion

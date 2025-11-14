@@ -476,7 +476,7 @@ GameObject:
   - component: {fileID: 180315396497972703}
   - component: {fileID: 2906525652314372410}
   m_Layer: 5
-  m_Name: BlockPanel
+  m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

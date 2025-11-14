@@ -32,6 +32,13 @@ public class Define
     }
     public static int numsOfComboType = 4;
 
+    public enum StageAssessmentType
+    {
+        Good,
+        Normal,
+        Bad,
+    }
+
     //리듬게임 노래
     public enum Songs
     {
@@ -65,7 +72,17 @@ public class Define
         Yeonwoo,
         Seungyeon,
         Chahyun,
-        Heena
+        Heena,
+
+        MC,
+        RapM,
+        VocalM,
+        DanceM,
+
+        YeSeul,
+        GyeongHyeon,
+        EunSeo,
+
     }
 
     public enum Concept {
@@ -86,9 +103,24 @@ public class Define
         Visual,
         Personality,
         Max,
+        None,
     }
 
+    public enum AlertContent
+    {
+        Restart,
+        GoHome
+    }
+
+
     #region 텍스트
+    public static string[] AlertText =
+    {
+        $"저장된 버전이 있습니다. \n 새로 시작하겠습니까?",
+        $"저장하지 않고 나가면 현재 데이터가 사라집니다. \n 홈으로 나가겠습니까?",
+        
+    };
+
     public static string[] HomeButtonText = 
     {
         "스케쥴",
@@ -116,10 +148,16 @@ public class Define
     };
 
     public static readonly string[] StartSceneText = {
-        "Idol Debut Diary",
         "시작",
+        "로드",
+        //"설정",
         "종료",
-        "설정"
+    };
+
+    public static readonly string[] StageAssessmentText = {
+        "현장 열기가 매우 뜨거웠다. \n 관객들은 다음 무대가 시작된 후에도 환호성을 멈추지 않았다.",
+        "특별한 이슈 없이 무난한 무대였다.",
+        "당신의 처참한 실력에 관객들은 안타까워 했다.",
     };
 
     #endregion
