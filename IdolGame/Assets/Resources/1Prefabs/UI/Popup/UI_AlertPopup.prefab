@@ -680,7 +680,7 @@ GameObject:
   - component: {fileID: 5664652432573491226}
   - component: {fileID: 9117405811663689100}
   m_Layer: 5
-  m_Name: UI_RestartPopup
+  m_Name: UI_AlertPopup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

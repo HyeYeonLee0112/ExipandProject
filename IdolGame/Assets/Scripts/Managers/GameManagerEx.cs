@@ -36,8 +36,8 @@ public class GameManagerEx
     GameData _gameData = new GameData();
     
     #region Settings
-    private float _bgmVolume = 1f;
-    private float _effectVolume = 1f;
+    private float _bgmVolume = 0.5f;
+    private float _effectVolume = 0.5f;
 
     public float BgmVolume
     {
@@ -64,7 +64,7 @@ public class GameManagerEx
     {
         get { return _gameData.stage; }
         set {
-            Debug.Log($"스테이지 {value}로 설정");
+            //Debug.Log($"스테이지 {value}로 설정");
             _gameData.stage = value; }
     }
 
@@ -273,8 +273,12 @@ public class GameManagerEx
                 break;
 
             case (int)Define.Routine.Ranking:
-                Managers.UI.ShowSceneUI<UI_SelectSong>();
                 ++Routine;
+                if (Managers.Game.Stage != 1)
+                    Managers.UI.ShowSceneUI<UI_SelectSong>();
+                else
+                    goto case (int)Define.Routine.SelectSong;
+
                 break;
 
             case (int)Define.Routine.SelectSong:
@@ -423,9 +427,16 @@ public class GameManagerEx
         if(data != null )
         {
             Managers.Game.SaveData = data;
+            // 로드된 캐릭터 데이터의 Parse() 호출 (enum 필드 초기화)
+            if (MainCharacter != null)
+                MainCharacter.Parse();
         }
 
         Debug.Log($"Save Game Loaded : {Managers.savePath}");
+
+        Managers.UI.CloseSceneUI();
+        Managers.UI.ShowSceneUI<UI_Home>();
+
         return true;
     }
     #endregion

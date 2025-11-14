@@ -5,11 +5,34 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="6cc753a2-3fc7-4bbc-8d48-1ecbc07e7aef" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/IdolGame/Assets/Scripts/UI/UI_CloseButton.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/IdolGame/Assets/Scripts/UI/UI_CloseButton.cs.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/IdolGame/Assets/Resources/1Prefabs/UI/Parts/ExitButton.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/IdolGame/Assets/Resources/1Prefabs/UI/Parts/ExitButton.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/IdolGame/Assets/Resources/1Prefabs/UI/Popup/UI_RestartPopup.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/IdolGame/Assets/Resources/1Prefabs/UI/Popup/UI_AlertPopup.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/IdolGame/Assets/Resources/1Prefabs/UI/Popup/UI_RestartPopup.prefab.meta" beforeDir="false" afterPath="$PROJECT_DIR$/IdolGame/Assets/Resources/1Prefabs/UI/Popup/UI_AlertPopup.prefab.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/IdolGame/Assets/Resources/1Prefabs/UI/Popup/UI_SettingPopup.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/IdolGame/Assets/Resources/1Prefabs/UI/Popup/UI_SettingPopup.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/IdolGame/Assets/Resources/1Prefabs/UI/Popup/UI_SettingPopup.prefab.meta" beforeDir="false" afterPath="$PROJECT_DIR$/IdolGame/Assets/Resources/1Prefabs/UI/Popup/UI_SettingPopup.prefab.meta" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/IdolGame/Assets/Resources/1Prefabs/UI/Scene/UI_Home.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/IdolGame/Assets/Resources/1Prefabs/UI/Scene/UI_Home.prefab" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/IdolGame/Assets/Resources/1Prefabs/UI/Scene/UI_TitleScene.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/IdolGame/Assets/Resources/1Prefabs/UI/Scene/UI_TitleScene.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/IdolGame/Assets/Resources/2Data/Json/BranchData.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/IdolGame/Assets/Resources/2Data/Json/BranchData.json.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/IdolGame/Assets/Resources/2Data/Json/ValanceData.json" beforeDir="false" afterPath="$PROJECT_DIR$/IdolGame/Assets/Resources/2Data/Json/ValanceData.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/IdolGame/Assets/Resources/Sprites.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/IdolGame/Assets/Scenes/GameScene.unity" beforeDir="false" afterPath="$PROJECT_DIR$/IdolGame/Assets/Scenes/GameScene.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/IdolGame/Assets/Scripts/Data/ValanceData.cs" beforeDir="false" afterPath="$PROJECT_DIR$/IdolGame/Assets/Scripts/Data/ValanceData.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/IdolGame/Assets/Scripts/Data/_CharacterData.cs" beforeDir="false" afterPath="$PROJECT_DIR$/IdolGame/Assets/Scripts/Data/_CharacterData.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/IdolGame/Assets/Scripts/Managers/GameManagerEx.cs" beforeDir="false" afterPath="$PROJECT_DIR$/IdolGame/Assets/Scripts/Managers/GameManagerEx.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/IdolGame/Assets/Scripts/Managers/SoundManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/IdolGame/Assets/Scripts/Managers/SoundManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/IdolGame/Assets/Scripts/Managers/UIManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/IdolGame/Assets/Scripts/Managers/UIManager.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/IdolGame/Assets/Scripts/Scenes/GameScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/IdolGame/Assets/Scripts/Scenes/GameScene.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/IdolGame/Assets/Scripts/UI/Popup/UI_RestartPopup.cs" beforeDir="false" afterPath="$PROJECT_DIR$/IdolGame/Assets/Scripts/UI/Popup/UI_RestartPopup.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/IdolGame/Assets/Scripts/UI/Popup/UI_SettingPopup.cs" beforeDir="false" afterPath="$PROJECT_DIR$/IdolGame/Assets/Scripts/UI/Popup/UI_SettingPopup.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/IdolGame/Assets/Scripts/UI/Popup/UI_TutorialPopup.cs" beforeDir="false" afterPath="$PROJECT_DIR$/IdolGame/Assets/Scripts/UI/Popup/UI_TutorialPopup.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/IdolGame/Assets/Scripts/UI/Scene/UI_Character.cs" beforeDir="false" afterPath="$PROJECT_DIR$/IdolGame/Assets/Scripts/UI/Scene/UI_Character.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/IdolGame/Assets/Scripts/UI/Scene/UI_Home.cs" beforeDir="false" afterPath="$PROJECT_DIR$/IdolGame/Assets/Scripts/UI/Scene/UI_Home.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/IdolGame/Assets/Scripts/UI/Scene/UI_RGResult.cs" beforeDir="false" afterPath="$PROJECT_DIR$/IdolGame/Assets/Scripts/UI/Scene/UI_RGResult.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/IdolGame/Assets/Scripts/UI/Scene/UI_RythmGameScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/IdolGame/Assets/Scripts/UI/Scene/UI_RythmGameScene.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/IdolGame/Assets/Scripts/UI/Scene/UI_TitleScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/IdolGame/Assets/Scripts/UI/Scene/UI_TitleScene.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/IdolGame/Assets/Scripts/Utils/Define.cs" beforeDir="false" afterPath="$PROJECT_DIR$/IdolGame/Assets/Scripts/Utils/Define.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -30,16 +53,16 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;cf.first.check.clang-format&quot;: &quot;false&quot;,
-    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;Dev&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.cidr.known.project.marker": "true",
+    "cf.first.check.clang-format": "false",
+    "cidr.known.project.marker": "true",
+    "git-widget-placeholder": "Merging Dev"
   }
-}</component>
+}]]></component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
