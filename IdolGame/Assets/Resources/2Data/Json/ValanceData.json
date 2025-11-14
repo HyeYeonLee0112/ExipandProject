@@ -13,10 +13,10 @@
   "ComboScore": [
     100,
     70,
-    30
+    40
   ],
 
-  "MaxScore": 100000,
+  "MaxScore": 15000,
 
   "statTrainingDeltaMax": 5,
   "statTrainingDeltaMin": 3,

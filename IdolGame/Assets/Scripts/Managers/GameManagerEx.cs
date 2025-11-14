@@ -132,8 +132,7 @@ public class GameManagerEx
     public int CurBenefit
     {
         get { return _gameData.curBenefit; }
-        set { 
-            _gameData.curBenefit = value; }
+        set { _gameData.curBenefit = value; }
     }
 
 	public bool HasCompletedOnboarding
