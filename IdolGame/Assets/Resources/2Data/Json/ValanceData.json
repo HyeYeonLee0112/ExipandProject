@@ -16,6 +16,8 @@
     30
   ],
 
+  "MaxScore": 100000,
+
   "statTrainingDeltaMax": 5,
   "statTrainingDeltaMin": 3,
   "uniqueAbilityTrainingDeltaMax": 7,

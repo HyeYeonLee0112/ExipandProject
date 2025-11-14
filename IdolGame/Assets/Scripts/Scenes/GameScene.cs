@@ -25,7 +25,11 @@ public class GameScene : BaseScene
     static public int Score
     {
         get { return score; }
-        set { score = value; }
+        set
+        {
+          
+            score = Mathf.Min(Managers.Data?.Valance?.MaxScore, maxScore);
+        }
     }
 
 
