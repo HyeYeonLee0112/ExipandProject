@@ -25,6 +25,8 @@ public class UI_RestartPopup : UI_Popup
     void RestartButton(PointerEventData e)
     {
         Managers.Game.StartNewGame();
+        Managers.UI.ClosePopupUI();
+
     }
 
     void ClosePopup(PointerEventData e)

@@ -263,8 +263,12 @@ public class GameManagerEx
                 break;
 
             case (int)Define.Routine.Ranking:
-                Managers.UI.ShowSceneUI<UI_SelectSong>();
                 ++Routine;
+                if (Managers.Game.Stage != 1)
+                    Managers.UI.ShowSceneUI<UI_SelectSong>();
+                else
+                    goto case (int)Define.Routine.SelectSong;
+
                 break;
 
             case (int)Define.Routine.SelectSong:
