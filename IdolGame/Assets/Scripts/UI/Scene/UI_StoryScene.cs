@@ -224,11 +224,13 @@ public class UI_StoryScene : UI_Scene
             // 현재 대사를 히스토리에 추가
             Managers.Story.AddToHistory(currentDialogue);
 
-            GetText((int)Texts.NameText).text = currentDialogue.Char;
+            // 캐릭터 이름 한글 변환 (MC, RapM, VocalM, DanceM 제외)
+            string displayName = GetCharacterDisplayName(currentDialogue.Char);
+            GetText((int)Texts.NameText).text = displayName;
             GetText((int)Texts.DialogueText).text = currentDialogue.Dialogue;
 
 				// 네임패널 이름이 있을 때만 표시
-				var hasName = string.IsNullOrEmpty(currentDialogue.Char) == false;
+				var hasName = string.IsNullOrEmpty(displayName) == false;
 				var namePanelGo = GetObject((int)GameObjects.NamePanel);
 				if (namePanelGo != null)
 					namePanelGo.SetActive(hasName);
@@ -303,6 +305,35 @@ public class UI_StoryScene : UI_Scene
 			}
 		}
 
+		// 캐릭터 이름을 한글로 변환 (MC, RapM, VocalM, DanceM 제외)
+		string GetCharacterDisplayName(string characterName)
+		{
+			if (string.IsNullOrEmpty(characterName))
+				return characterName;
+
+			// MC, RapM, VocalM, DanceM은 영어로 그대로 표시
+			if (characterName == "MC" || characterName == "RapM" || 
+			    characterName == "VocalM" || characterName == "DanceM")
+				return characterName;
+
+			// Define.Characters enum으로 파싱 시도
+			if (Enum.TryParse(characterName, true, out Define.Characters character))
+			{
+				// CharacterData에서 한글 이름 찾기
+				if (Managers.Data?.Characters != null)
+				{
+					foreach (var charData in Managers.Data.Characters.Values)
+					{
+						if (charData.NameEnum == character && !string.IsNullOrEmpty(charData.NameKR))
+							return charData.NameKR;
+					}
+				}
+			}
+
+			// 변환 실패하면 원본 반환
+			return characterName;
+		}
+
     void OnClickBlockPanel(PointerEventData e)
     {
         // 로그 창이나 설정 창이 열려있으면 스토리 진행하지 않음
@@ -333,12 +364,21 @@ public class UI_StoryScene : UI_Scene
 		// 스토리 스킵 시 스토리 라운드 증가 후 종료 처리
 		if (Managers.Game != null)
 			Managers.Game.StoryStage++;
+		
+		// 로그 데이터 초기화
+		if (Managers.Story != null)
+			Managers.Story.ClearHistory();
+		
 		End();
     }
 
 
     void End()
 	{
+		// 로그 데이터 초기화 (스토리 종료 시)
+		if (Managers.Story != null)
+			Managers.Story.ClearHistory();
+		
         if (Managers.Game.HasCompletedOnboarding == false)
 		{
             Managers.UI.CloseSceneUI();

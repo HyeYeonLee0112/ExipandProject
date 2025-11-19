@@ -219,7 +219,11 @@ public class SubUI_Log : UI_Base
 
         // 데이터 적용
         if (nameText != null)
-            nameText.text = dialogue.Char ?? "";
+        {
+            // 캐릭터 이름 한글 변환 (MC, RapM, VocalM, DanceM 제외)
+            string displayName = GetCharacterDisplayName(dialogue.Char);
+            nameText.text = displayName ?? "";
+        }
 
         if (dialogueText != null)
         {
@@ -391,5 +395,34 @@ public class SubUI_Log : UI_Base
 
         // 로그 아이템 재생성
         BuildLogItems();
+    }
+
+    // 캐릭터 이름을 한글로 변환 (MC, RapM, VocalM, DanceM 제외)
+    string GetCharacterDisplayName(string characterName)
+    {
+        if (string.IsNullOrEmpty(characterName))
+            return characterName;
+
+        // MC, RapM, VocalM, DanceM은 영어로 그대로 표시
+        if (characterName == "MC" || characterName == "RapM" || 
+            characterName == "VocalM" || characterName == "DanceM")
+            return characterName;
+
+        // Define.Characters enum으로 파싱 시도
+        if (System.Enum.TryParse(characterName, true, out Define.Characters character))
+        {
+            // CharacterData에서 한글 이름 찾기
+            if (Managers.Data?.Characters != null)
+            {
+                foreach (var charData in Managers.Data.Characters.Values)
+                {
+                    if (charData.NameEnum == character && !string.IsNullOrEmpty(charData.NameKR))
+                        return charData.NameKR;
+                }
+            }
+        }
+
+        // 변환 실패하면 원본 반환
+        return characterName;
     }
 }
