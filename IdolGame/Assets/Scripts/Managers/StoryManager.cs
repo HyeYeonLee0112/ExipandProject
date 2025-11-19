@@ -18,6 +18,39 @@ public class StoryManager
     // 현재 스테이지에서 공통→캐릭터 전환 여부
     private bool _didSwitchToCharacter;
 
+    // 대사 히스토리 (지금까지 나온 모든 대사 저장)
+    private List<DialogueData> _dialogueHistory = new List<DialogueData>();
+
+    // 대사 히스토리 접근
+    public List<DialogueData> DialogueHistory => _dialogueHistory;
+
+    // 현재 대사를 히스토리에 추가 (중복 방지)
+    public void AddToHistory(DialogueData dialogue)
+    {
+        if (dialogue == null)
+            return;
+            
+        // 같은 DialogueID가 이미 히스토리에 있는지 확인 (중복 방지)
+        // 마지막 대사와 같은 ID면 추가하지 않음 (같은 대사를 다시 보는 경우)
+        if (_dialogueHistory.Count > 0)
+        {
+            var lastDialogue = _dialogueHistory[_dialogueHistory.Count - 1];
+            if (lastDialogue != null && lastDialogue.DialogueID == dialogue.DialogueID)
+            {
+                // 같은 대사면 추가하지 않음 (PrevLine 후 다시 NextLine하는 경우 방지)
+                return;
+            }
+        }
+        
+        _dialogueHistory.Add(dialogue);
+    }
+
+    // 히스토리 초기화 (새 게임 시작 시)
+    public void ClearHistory()
+    {
+        _dialogueHistory.Clear();
+    }
+
     // 이번 라운드의 모든 스토리(공통+캐릭터)가 끝났는지 확인
     public bool IsRoundComplete
     {

@@ -58,6 +58,8 @@ public class UI_StoryScene : UI_Scene
 
 		// 설정 패널 (SubUI_Setting)
 		GameObject _settingPanel;
+		// 로그 패널 (SubUI_Log)
+		SubUI_Log _logPanel;
 
 		bool _didBindUpdate;
 
@@ -72,6 +74,7 @@ public class UI_StoryScene : UI_Scene
 
         AddUIEvent(GetObject((int)GameObjects.Background), OnClickBlockPanel);
         AddUIEvent(GetButton((int)Btns.SkipButton).gameObject, OnClickSkip);
+        AddUIEvent(GetButton((int)Btns.LogButton).gameObject, OnClickLog);
         AddUIEvent(GetButton((int)Btns.SettingButton).gameObject, OnClickSetting);
         AddUIEvent(GetButton((int)Btns.ExitButton).gameObject, OnClickExitSetting);
 
@@ -81,6 +84,28 @@ public class UI_StoryScene : UI_Scene
 			{
 				_settingPanel = settingTf.gameObject;
 				_settingPanel.SetActive(false);
+			}
+
+			// 로그 패널 캐시 및 초기화 (비활성 오브젝트도 찾기)
+			_logPanel = GetComponentInChildren<SubUI_Log>(true);
+			if (_logPanel == null)
+			{
+				// 컴포넌트가 없으면 GameObject를 찾아서 추가
+				var logGo = Util.FindChild(gameObject, "SubUI_Log", true, true);
+				if (logGo != null)
+				{
+					_logPanel = logGo.AddComponent<SubUI_Log>();
+				}
+			}
+			
+			if (_logPanel != null)
+			{
+				_logPanel.Init();
+				_logPanel.gameObject.SetActive(false);
+			}
+			else
+			{
+				Debug.LogWarning("[UI_StoryScene] SubUI_Log를 찾을 수 없습니다. 프리팹에 'SubUI_Log' 이름의 GameObject가 있는지 확인하세요.");
 			}
 
 			// 이미지 캐시 준비
@@ -112,8 +137,34 @@ public class UI_StoryScene : UI_Scene
 			if (Managers.Story == null)
 				return;
 
+			// 로그 창이나 설정 창이 열려있으면 스토리 진행하지 않음
+			bool isPanelOpen = SubUI_Log.IsLogOpen ||
+			                   (_settingPanel != null && _settingPanel.activeSelf) ||
+			                   (_logPanel != null && _logPanel.gameObject.activeSelf);
+			
+			if (isPanelOpen)
+				return;
+
 			// 앞으로: 마우스 왼쪽, Space, RightArrow
-			if (Input.GetMouseButtonUp(0) || Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.RightArrow))
+			// 로그창을 닫을 때 발생한 마우스업은 무시
+			if (Input.GetMouseButtonUp(0))
+			{
+				// 로그창에서 마우스업 이벤트를 무시해야 하는 경우
+				if (SubUI_Log.ShouldIgnoreMouseUp)
+					return;
+				
+				// UI 오브젝트를 클릭한 경우는 OnClickBlockPanel에서 처리하므로 무시
+				// (Background 클릭 시 중복 방지)
+				if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+					return;
+					
+				if (Managers.Story.NextLine())
+					ShowCurrentStory();
+				else
+					End();
+			}
+			
+			if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.RightArrow))
 			{
 				if (Managers.Story.NextLine())
 					ShowCurrentStory();
@@ -170,6 +221,9 @@ public class UI_StoryScene : UI_Scene
         DialogueData currentDialogue = Managers.Story.Line;
         if (currentDialogue != null)
         {
+            // 현재 대사를 히스토리에 추가
+            Managers.Story.AddToHistory(currentDialogue);
+
             GetText((int)Texts.NameText).text = currentDialogue.Char;
             GetText((int)Texts.DialogueText).text = currentDialogue.Dialogue;
 
@@ -221,17 +275,16 @@ public class UI_StoryScene : UI_Scene
         Enum.TryParse(speakerName, out Define.Characters character);
         Sprite sprite = GetCharacter(character);
 
-
         if (sprite != null)
-			{
-				_imageRight.sprite = sprite;
-				_imageRight.color = Color.white;
-				_imageRight.enabled = true;
-			}
-			else
-			{
-				Debug.LogWarning($"[UI_StoryScene] 화자에 대한 스탠딩 이미지 없음: {speakerName}");
-			}
+        {
+            _imageRight.sprite = sprite;
+            _imageRight.color = Color.white;
+            _imageRight.enabled = true;
+        }
+        else
+        {
+            Debug.LogWarning($"[UI_StoryScene] 화자에 대한 스탠딩 이미지 없음: {speakerName}");
+        }
 		}
 
 		void ClearPortraits()
@@ -252,6 +305,18 @@ public class UI_StoryScene : UI_Scene
 
     void OnClickBlockPanel(PointerEventData e)
     {
+        // 로그 창이나 설정 창이 열려있으면 스토리 진행하지 않음
+        bool isPanelOpen = SubUI_Log.IsLogOpen ||
+                           (_settingPanel != null && _settingPanel.activeSelf) ||
+                           (_logPanel != null && _logPanel.gameObject.activeSelf);
+        
+        if (isPanelOpen)
+            return;
+            
+        // 로그창을 닫을 때 발생한 클릭은 무시
+        if (SubUI_Log.ShouldIgnoreMouseUp)
+            return;
+            
         //Debug.Log("[UI_StoryScene] 블록 패널 클릭");
         if (Managers.Story.NextLine())
         {
@@ -316,5 +381,18 @@ public class UI_StoryScene : UI_Scene
 
 			if (_settingPanel != null)
 				_settingPanel.SetActive(false);
+		}
+
+		void OnClickLog(PointerEventData e)
+		{
+			if (_logPanel != null)
+			{
+				// OnEnable()에서 자동으로 RefreshLog()가 호출되므로 여기서는 활성화만
+				_logPanel.gameObject.SetActive(true);
+			}
+			else
+			{
+				Debug.LogWarning("[UI_StoryScene] SubUI_Log를 찾을 수 없습니다. 프리팹에 SubUI_Log가 있는지 확인하세요.");
+			}
 		}
 }
