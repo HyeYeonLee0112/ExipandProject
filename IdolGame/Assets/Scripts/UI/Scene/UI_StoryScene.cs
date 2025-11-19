@@ -192,16 +192,30 @@ public class UI_StoryScene : UI_Scene
             yield return null;
         }
         
-        // 스토리 라운드(StoryStage) 기반 시작 ID 설정 및 공통 스토리 로드
-        Managers.Story.UpdateRoundBasedID();
+        // 탈락 스토리인지 확인 (curID가 1이면 탈락 스토리)
+        bool isEliminationStory = Managers.Story.curID == 1 && Managers.Story.startID == 1;
         
-        // 캐릭터 스토리는 공통 종료 시점에 StoryManager가 로드/전환함
-        Managers.Story.ReloadCommonStoryForCurrentRound();
-        
-        // 시작 ID가 존재하지 않으면 경고만 출력하고 진행(StoryManager.Line에서 재시도/체크)
-        if (Managers.Data.Stories.ContainsKey(Managers.Story.startID) == false)
+        if (isEliminationStory)
         {
-            Debug.LogWarning($"[UI_StoryScene] 시작 ID {Managers.Story.startID}가 데이터에 없음. 데이터 확인 필요");
+            // 탈락 스토리는 이미 StartEliminationStory()에서 설정되었으므로 그대로 사용
+            Debug.Log($"[UI_StoryScene] 탈락 스토리 표시 - startID: {Managers.Story.startID}, curID: {Managers.Story.curID}");
+        }
+        else
+        {
+            // 일반 스토리: 스토리 라운드(StoryStage) 기반 시작 ID 설정 및 공통 스토리 로드
+            int currentRound = Managers.Game != null ? Managers.Game.StoryStage : 1;
+            Debug.Log($"[UI_StoryScene] WaitForDataAndShowStory() - 현재 StoryStage: {currentRound}");
+            Managers.Story.UpdateRoundBasedID();
+            Debug.Log($"[UI_StoryScene] UpdateRoundBasedID() 후 - startID: {Managers.Story.startID}, curID: {Managers.Story.curID}");
+            
+            // 캐릭터 스토리는 공통 종료 시점에 StoryManager가 로드/전환함
+            Managers.Story.ReloadCommonStoryForCurrentRound();
+            
+            // 시작 ID가 존재하지 않으면 경고만 출력하고 진행(StoryManager.Line에서 재시도/체크)
+            if (Managers.Data.Stories.ContainsKey(Managers.Story.startID) == false)
+            {
+                Debug.LogWarning($"[UI_StoryScene] 시작 ID {Managers.Story.startID}가 데이터에 없음. 데이터 확인 필요");
+            }
         }
         
         ShowCurrentStory();
@@ -379,6 +393,30 @@ public class UI_StoryScene : UI_Scene
 		if (Managers.Story != null)
 			Managers.Story.ClearHistory();
 		
+        // 스토리 라운드 증가 (온보딩 완료 여부와 관계없이)
+        if (Managers.Game != null)
+        {
+            int currentStage = Managers.Game.StoryStage;
+            Debug.Log($"[UI_StoryScene] End() 호출 - 현재 StoryStage: {currentStage}, HasCompletedOnboarding: {Managers.Game.HasCompletedOnboarding}");
+            
+            // 1회차는 스토리가 끝나면 무조건 증가
+            // 2회차 이상은 공통+캐릭터 스토리가 모두 끝났을 때만 증가
+            if (currentStage == 1)
+            {
+                Managers.Game.StoryStage++;
+                Debug.Log($"[UI_StoryScene] 1회차 완료 - StoryStage를 {currentStage}에서 {Managers.Game.StoryStage}로 증가");
+            }
+            else if (Managers.Story != null && Managers.Story.IsRoundComplete)
+            {
+                Managers.Game.StoryStage++;
+                Debug.Log($"[UI_StoryScene] {currentStage}회차 완료 (IsRoundComplete) - StoryStage를 {currentStage}에서 {Managers.Game.StoryStage}로 증가");
+            }
+            else
+            {
+                Debug.Log($"[UI_StoryScene] {currentStage}회차 - StoryStage 증가 안 함 (IsRoundComplete: {Managers.Story?.IsRoundComplete})");
+            }
+        }
+		
         if (Managers.Game.HasCompletedOnboarding == false)
 		{
             Managers.UI.CloseSceneUI();
@@ -387,13 +425,7 @@ public class UI_StoryScene : UI_Scene
         }
 		else
 		{
-            // 공통+캐릭터 스토리가 모두 끝났을 때만 스토리 라운드 증가
-            if (Managers.Game != null && Managers.Story != null && Managers.Story.IsRoundComplete)
-            {
-                Managers.Game.StoryStage++;
-            }
 			Managers.Game.RoutineExcute();
-
         }
     }
 
