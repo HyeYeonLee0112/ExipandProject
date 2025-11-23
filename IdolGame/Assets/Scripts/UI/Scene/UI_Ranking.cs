@@ -60,10 +60,6 @@ public class UI_Ranking : UI_Scene
         CreateCharacterObjects();
         CreateDebutObjects();
 
-        // 투표수
-        
-       
-
         // 순위 UI 초기화 (나중에 실제 데이터로 교체될 예정)
         InitializeRankingUI();
 
@@ -376,6 +372,11 @@ public class UI_Ranking : UI_Scene
             // 스토리씬 표시
             Managers.UI.CloseSceneUI();
             Managers.UI.ShowSceneUI<UI_StoryScene>();
+        }
+        else if (Managers.Game.DidEnd == true)
+        {
+            Managers.UI.ShowSceneUI<UI_StoryScene>();
+            Managers.Game.EndRountine++;
         }
         else
         {

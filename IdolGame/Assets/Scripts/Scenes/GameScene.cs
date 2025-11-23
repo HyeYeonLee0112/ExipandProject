@@ -423,14 +423,14 @@ public class GameScene : BaseScene
 
     void RhthmGameEnd()
     {
-        Debug.Log("리듬게임 종료 시도");
+        //Debug.Log("리듬게임 종료 시도");
 
         //중복 실행 방지(코루틴 때문에)
         if (didFinalize == true) 
             return;
         didFinalize = true;
 
-        Debug.Log("리듬게임 종료");
+        //Debug.Log("리듬게임 종료");
         isEnd = true;
         didInitalize = false;
         isPlaying = false;
