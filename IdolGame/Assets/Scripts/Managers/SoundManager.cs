@@ -174,6 +174,13 @@ public class SoundManager
         bgmSource.Stop();
         bgmSource.volume = Managers.Game.BgmVolume;
     }
+
+    public void SetVolume(float num, Define.Sound type = Define.Sound.Bgm)
+    {
+        _audioSources[(int)type].volume = Math.Clamp(num, 0, 1);
+        //Debug.Log($"{num}");
+    }
+
 }
 
 
