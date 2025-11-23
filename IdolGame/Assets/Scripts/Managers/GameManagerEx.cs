@@ -42,13 +42,20 @@ public class GameManagerEx
     public float BgmVolume
     {
         get { return _bgmVolume; }
-        set { _bgmVolume = value; }
+        set {
+            //Debug.Log($"브금 크기: {value}");
+            _bgmVolume = value;
+            Managers.Sound.SetVolume(_bgmVolume, Define.Sound.Bgm);
+             }
     }
 
     public float EffectVolume
     {
         get { return _effectVolume; }
-        set { _effectVolume = value; }
+        set {
+            _effectVolume = value;
+            Managers.Sound.SetVolume(_effectVolume, Define.Sound.Effect);
+             }
     }
     #endregion
 
@@ -159,6 +166,7 @@ public class GameManagerEx
     #endregion
 
     public bool didStart = false;
+    public bool didEnd = false;
     int[] subjects = new int[5]; //수업
     public int[] Subjects
     {
@@ -175,21 +183,6 @@ public class GameManagerEx
     public bool DidInitData
     {
         get { return didInitData; }
-    }
-
-
-    public void NextDay()
-    {
-        Day++;
-        if (Day > 31)
-        {
-            Day = 1;
-            Month++;
-            if (Month > 12)
-            {
-                Month = 1; // 1월로 리셋
-            }
-        }
     }
 
     // n일 후로 날짜를 변경하는 메서드
@@ -312,7 +305,36 @@ public class GameManagerEx
                 Managers.UI.ShowSceneUI<UI_Home>();
                 break;
         }
-        //Debug.Log($"[GameManager] 현재 루틴: {Week} 주차 루틴: {(Define.Routine)Routine}");
+
+        /*      //엔딩
+              //1. 탈락 엔딩
+              if (Managers.Game.CurBenefit 
+                  < Managers.Data.Valance.StageCut[Managers.Game.Stage])
+              {
+                  Debug.LogWarning("최종 엔딩");
+                  Managers.UI.ShowSceneUI<UI_StoryScene>();
+                  //각 멤버별 엔딩 스토리 아이디 지정
+
+                  Managers.Game.didEnd = true;
+                  //스토리씬에서는 스토리 끝난후 didEnd인지 아닌지 판단
+                  //맞으면 타이틀 홈으로 보내기
+
+              }
+              else */
+        //최종 데뷔 엔딩
+        if (Managers.Game.Stage == 5)
+        {
+            Debug.LogWarning("최종 엔딩");
+            Managers.UI.ShowSceneUI<UI_StoryScene>();
+
+            //각 멤버별 엔딩 스토리 아이디 지정 or 엔딩 아이디 자동 설정
+            //스토리씬에서는 스토리 끝난후 didEnd인지 아닌지 판단
+            //맞으면 타이틀 홈으로 보내기
+
+            Managers.Game.didEnd = true;
+
+
+        }
     }
 
     public float Training(int statType)
@@ -443,6 +465,8 @@ public class GameManagerEx
 
     public void StartNewGame()
     {
+        didEnd = false;
+
         //게임 로드: 새 게임 데이터로 로드
         StartData startData = Managers.Data.Start;
 
