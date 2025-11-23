@@ -260,13 +260,23 @@ public class GameManagerEx
         switch (Routine)
         {
             case (int)Define.Routine.Week1:
-                Managers.UI.ShowSceneUI<UI_Ranking>();
-                Routine = (int)Define.Routine.Ranking;
+
+                if (Managers.Game.Stage != 1)
+                {
+                    Managers.UI.ShowSceneUI<UI_Ranking>();
+                    ++Routine;
+                }
+                else
+                    goto case (int)Define.Routine.Week2;
 
                 break;
 
             case (int)Define.Routine.Ranking:
                 ++Routine;
+                PreBenefit = CurBenefit;
+                Debug.Log($"공개된 나의 베네핏 {PreBenefit}" +
+                    $"\n무대컷{Managers.Data.Valance.StageCut} ");
+
 
                 if (Managers.Game.Stage != 1)
                     Managers.UI.ShowSceneUI<UI_SelectSong>();
