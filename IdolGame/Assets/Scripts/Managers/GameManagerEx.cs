@@ -1,15 +1,7 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
-
-[Serializable]
-public enum Record
-{
-    //커스터마이징 필요
-    None,
-    Uncheck,
-    Done
-}
 
 [Serializable]
 public class GameData{
@@ -19,13 +11,23 @@ public class GameData{
     public int week;
     public int month;    // 월 (1-12)
     public int day;      // 일 (1-31)
+    
+    // 스토리 라운드(스토리 씬이 등장한 횟수 기반)
+    public int storyStage;
 
-    public float[] Stats;
+    public int preBenefit; //이전 스테이지의 베네핏
+    public int curBenefit; //현재까지의 베네핏
+    public float[] Stats; //능력치 배열
     public float stress;
+
+    public List<int> PlayableSong; //플레이 가능한 곡 목록
     
     public _CharacterData Character;
 
-    public string SongName;
+    public int songID = 1; 
+
+    public bool hasCompletedOnboarding = false; // 캐릭터 설정 및 튜토리얼 완료 여부 (초기값 false)
+    
 
 }
 
@@ -34,8 +36,8 @@ public class GameManagerEx
     GameData _gameData = new GameData();
     
     #region Settings
-    private float _bgmVolume = 1f;
-    private float _effectVolume = 1f;
+    private float _bgmVolume = 0.5f;
+    private float _effectVolume = 0.5f;
 
     public float BgmVolume
     {
@@ -56,13 +58,14 @@ public class GameManagerEx
         set { _gameData = value; } 
     }
 
-
     #region _gameData의 getter&setter
 
     public int Stage
     {
         get { return _gameData.stage; }
-        set { _gameData.stage = value; }
+        set {
+            //Debug.Log($"스테이지 {value}로 설정");
+            _gameData.stage = value; }
     }
 
     public int Week
@@ -75,6 +78,13 @@ public class GameManagerEx
     {
         get { return _gameData.routine; }
         set { _gameData.routine = value; }
+    }
+
+    // 스테이지(리듬게임/경연 기준)와 별개로 스토리 회차를 추적
+    public int StoryStage
+    {
+        get { return _gameData.storyStage; }
+        set { _gameData.storyStage = value; }
     }
 
     public int Month
@@ -101,19 +111,54 @@ public class GameManagerEx
         set { _gameData.stress = value; }
     }
 
-/*    public SongData Song
+    public int SongID
     {
-        get { return _gameData.Song; }
-        set { _gameData.Song = value; }
-    }*/
+        get { return _gameData.songID; }
 
-    public _CharacterData Character
+        set { _gameData.songID = value; }
+    } 
+
+    public String SongName
+    {
+        get
+        {
+            Debug.Log($"현재 경연곡: {Managers.Data.Songs[_gameData.songID].Name}");
+            return Managers.Data.Songs[_gameData.songID].Name; 
+        }
+    }
+
+    public _CharacterData MainCharacter
     {
         get { return _gameData.Character; }
         set { _gameData.Character = value; }
     }
+
+    public int PreBenefit
+    {
+        get { return _gameData.preBenefit; }
+        set { _gameData.preBenefit = value; }
+    }
+
+    public int CurBenefit
+    {
+        get { return _gameData.curBenefit; }
+        set { _gameData.curBenefit = value; }
+    }
+
+	public bool HasCompletedOnboarding
+	{
+		get { return _gameData.hasCompletedOnboarding; }
+		set { _gameData.hasCompletedOnboarding = value; }
+	}
+
+    public List<int> PlayableSong
+    {
+        get { return _gameData.PlayableSong; }
+        set { _gameData.PlayableSong = value; }
+    }
     #endregion
 
+    public bool didStart = false;
     int[] subjects = new int[5]; //수업
     public int[] Subjects
     {
@@ -122,8 +167,6 @@ public class GameManagerEx
     }
 
     int maxValue = 100; //능력치 최대값
-    int minDelta = 3; //능력치 증분값 최소값
-    int maxDelta = 7; //능력치 증분값 최대값+1, 6이라고 보면 됨
 
     const int routinePeriod = 3; // 루틴동안의 기간(주수)
     const int weekDelta = 1; // 평일
@@ -170,15 +213,9 @@ public class GameManagerEx
     }
 
 
-
-    public bool IsValidDate()
-    {
-        return Month >= 1 && Month <= 12 && Day >= 1 && Day <= 31;
-    }
-
     public void Init()
     {
-        //1. 게임 로드: 이전 저장 데이터 로드
+/*        //1. 게임 로드: 이전 저장 데이터 로드
         if(LoadGame() == true)
         {
             Debug.Log("저장된 버전이 있음");
@@ -190,7 +227,13 @@ public class GameManagerEx
             Debug.Log("저장된 버전이 없어서 새 게임 시작");
             StartNewGame();
 
-        }
+        }*/
+
+
+        //2. 개발모드
+        if (Managers.Instance.주인공_테스트 == true)
+            MainCharacter = Managers.Data.Characters[(int)Managers.Instance.캐릭터];
+
 
 
         didInitData = true;
@@ -218,7 +261,6 @@ public class GameManagerEx
 
     public void RoutineExcute()
     {
-        //Debug.Log($"[GameManager] 루틴 실행 시작 - 현재 루틴: {(Define.Routine)Routine}, Week: {Week}");
         Managers.UI.CloseSceneUI();
         Managers.UI.ClosePopupUI();
 
@@ -226,13 +268,25 @@ public class GameManagerEx
         {
             case (int)Define.Routine.Week1:
                 Managers.UI.ShowSceneUI<UI_Ranking>();
-                ++Routine;
+                Routine = (int)Define.Routine.Ranking;
+
                 break;
 
             case (int)Define.Routine.Ranking:
+                ++Routine;
+                if (Managers.Game.Stage != 1)
+                    Managers.UI.ShowSceneUI<UI_SelectSong>();
+                else
+                    goto case (int)Define.Routine.SelectSong;
+
+                break;
+
+            case (int)Define.Routine.SelectSong:
             case (int)Define.Routine.Story:
                 Managers.UI.ShowSceneUI<UI_Home>();
                 Week -= weekDelta;
+                // 주차가 줄어들 때 날짜를 7일 진행
+                AddDays(7);
                 ++Routine;
                 break;
 
@@ -242,19 +296,23 @@ public class GameManagerEx
                 break;
 
             case (int)Define.Routine.Week3:
-                Managers.Scene.ChangeScene(Define.Scene.RythmGameScene);
-                ++Routine;
+                GameScene.RythmInitAction(); //리듬게임 초기화
+                Routine = (int)Define.Routine.RythmGame; // RythmGame으로 설정
                 break;
 
             case (int)Define.Routine.RythmGame:
+                Managers.UI.ShowSceneUI<UI_Home>();
                 Routine = (int)Define.Routine.Week1;
                 ++Stage;
                 Week = routinePeriod; // 루틴동안의 기간(주수)로 초기화
-
-                Managers.Scene.ChangeScene(Define.Scene.GameScene);
+                break;
+                
+            default:
+                Routine = (int)Define.Routine.Week1;
+                Managers.UI.ShowSceneUI<UI_Home>();
                 break;
         }
-        //Debug.Log($"[GameManager] 현재 루틴: {(Define.Routine)Routine}, Week: {Week}");
+        //Debug.Log($"[GameManager] 현재 루틴: {Week} 주차 루틴: {(Define.Routine)Routine}");
     }
 
     public float Training(int statType)
@@ -263,14 +321,29 @@ public class GameManagerEx
         //별명
         ref float stat = ref Stats[statType];
 
-        //도입 체크
+        //도입 체크: 능력치가 이미 100이면 return
         if (stat > maxValue)
             return maxValue;
 
-        //증가율 랜덤
-        float value = UnityEngine.Random.Range(minDelta, maxDelta);
+        //증분 기본 세팅
+        int deltaMax = Managers.Data.Valance.statTrainingDeltaMax;
+        int deltaMin = Managers.Data.Valance.statTrainingDeltaMin;
 
-        Debug.Log($"{(Define.StatType)statType} : {stat} += {value}");
+        //증분 세팅: 캐릭터의 시너지 능력치면 증분의 하방과 상방 다 높임
+        if (statType == (int)MainCharacter.Stat1Enum)
+        {
+            deltaMax = Managers.Data.Valance.uniqueAbilityTrainingDeltaMax;
+            deltaMin = Managers.Data.Valance.uniqueAbilityTrainingDeltaMin;
+
+            //Debug.Log($"시너지 스탯 훈련: 능력치 증가율 조정" );
+
+        }
+
+
+        //증가수치 랜덤
+        float value = UnityEngine.Random.Range(deltaMin, deltaMax);
+
+        //Debug.Log($"{(Define.StatType)statType} : {stat} += {value}");
 
         //능력치 증가
         stat += value;
@@ -279,11 +352,53 @@ public class GameManagerEx
         if (stat >= maxValue)
             stat = maxValue;
 
-        return stat;
+        return value;
     }
     
+    public float CalculateBenefit()
+    {
+        //이 메서드 호출 시기: 리듬게임 끝나자마자(GameScene)
+
+        float benefit = 0; //베네핏(한 경연무대 이후의 얻을 투표수)
+
+        //1. 평균 능력치 기댓값
+        float avgStat = 0;
+        for (int stat = 0; stat < Stats.Length; stat++)
+        {
+            //곡의 시너지 능력치는 가중치 1.5배해서 더해줌
+            if (GameScene.Song != null && (
+                //능력치 1이거나 능력치 2이거나
+                (GameScene.Song.Stat1Enum != null 
+                && (int)GameScene.Song.Stat1Enum == stat)
+                || ( GameScene.Song.Stat2Enum != null 
+                && (int)GameScene.Song.Stat2Enum == stat)
+                ))
+                avgStat += 1.5f * Stats[stat];
+            else
+                avgStat += Stats[stat];
+        }
+        Debug.Log($"능력치 합:{avgStat}");
+        avgStat /= Stats.Length;
+        Debug.Log($"평균 능력치:{avgStat}");
+
+
+        //2. 평균 능력치 기댓값 * 리듬게임 점수
+        benefit += (GameScene.Score * avgStat); //능력 점수 적용
+        Debug.Log($"이 경연 무대에서 얻은 베네핏:{benefit}");
+
+        return benefit;
+    }
     
     #region Save&Load
+
+    public bool DidSaved()
+    {
+        if (File.Exists(Managers.savePath) == true)
+            return true;
+        else
+            return false;
+
+    }
     public void SaveGame()
     {
         string jsonStr = JsonUtility.ToJson(Managers.Game.SaveData);
@@ -303,7 +418,7 @@ public class GameManagerEx
     public bool LoadGame()
     {
         //로드했던 파일 유무가 있는지 반환함
-        if (File.Exists(Managers.savePath) == false)
+        if (DidSaved() == false)
             return false;
 
         //저장했던 파일이 있으면
@@ -312,16 +427,23 @@ public class GameManagerEx
         if(data != null )
         {
             Managers.Game.SaveData = data;
+            // 로드된 캐릭터 데이터의 Parse() 호출 (enum 필드 초기화)
+            if (MainCharacter != null)
+                MainCharacter.Parse();
         }
 
         Debug.Log($"Save Game Loaded : {Managers.savePath}");
+
+        Managers.UI.CloseSceneUI();
+        Managers.UI.ShowSceneUI<UI_Home>();
+
         return true;
     }
     #endregion
 
-    void StartNewGame()
+    public void StartNewGame()
     {
-        //2. 게임 로드: 새 게임 데이터로 로드
+        //게임 로드: 새 게임 데이터로 로드
         StartData startData = Managers.Data.Start;
 
         //startData 초기화
@@ -334,10 +456,38 @@ public class GameManagerEx
         Routine = startData.routine;
         //Week = startData.week;
         Week = routinePeriod;
+        StoryStage = 1; // 스토리 회차는 1부터 시작
         Month = 7;  // 7월부터 시작
         Day = 1;    // 1일부터 시작
         Stats = new float[(int)Define.StatType.Max];
         Array.Copy(startData.Stats, _gameData.Stats, startData.Stats.Length);
+        PreBenefit = startData.benefit;  // startData에서 benefit 값 가져오기
+        CurBenefit = startData.benefit;  // startData에서 benefit 값 가져오기
+
+        // 플레이 가능한 곡 목록 초기화 (크기 6, 숫자 2부터)
+        PlayableSong = new List<int>();
+        for (int i = 2; i <= 7; i++)
+        {
+            PlayableSong.Add(i);
+        }
+
+        // 온보딩(캐릭터 설정 & 튜토리얼) 완료 여부 초기화
+        HasCompletedOnboarding = false;
+
+        //데이터 로드true 될때까지 대기
+        Managers.UI.ShowSceneUI<UI_Loading>();
+        while ( Managers.Data.Loaded() == false)
+        {
+            return;
+        }
+        Managers.UI.CloseSceneUI();
+
+        //인트로 스토리 시작
+        if(Managers.Instance.인트로_스킵 == false)
+            Managers.UI.ShowSceneUI<UI_StoryScene>();
+        else
+            Managers.UI.ShowSceneUI<UI_Home>();
+
 
     }
 }

@@ -150,26 +150,34 @@ public abstract class UI_Base : MonoBehaviour
 
     protected GameObject GetObject(int idx) { return Get<GameObject>(idx);  }
 
-    protected Sprite GetCharacter(string name)
+    protected Sprite GetCharacter(Define.Characters character, bool isBasic = true)
     {
-        try
-        {
-            return Managers.Resource.LoadSprite($"Characters/{name}");
-        }
-        catch (NullReferenceException e)
-        {
-            Debug.LogWarning($"{name}의 이미지가 없습니다.  기본 이미지로 교체함:{e}, " +
-                $"근데 여기서 또 오류 나면 기본 이미지도 없는거임 ");
-            return Managers.Resource.LoadSprite($"Characters/Basic");
+        Sprite s = Managers.Data.Characters[(int)character].GetStandingImage();
 
+        if(s == null)
+        {
+            Debug.LogWarning("이미지 데이터 없음. 대체 이미지로 로드함.");
+            Managers.Resource.LoadSprite("Characters/School/Jian");
         }
+        return s;
     }
 
-    protected void GetTexts(int startEnum, int endEnum, int startDefine)
+    protected Sprite GetBackground(string key)
     {
-        for (int textID = startEnum; textID <= endEnum; textID++)
-            GetText(textID).text = Managers.GetText(startDefine + (textID - startEnum));
+        if (string.IsNullOrEmpty(key))
+            return null;
+
+        string normalized = key.Trim();
+        if (normalized.EndsWith(".png", StringComparison.OrdinalIgnoreCase) ||
+            normalized.EndsWith(".jpg", StringComparison.OrdinalIgnoreCase))
+        {
+            normalized = System.IO.Path.GetFileNameWithoutExtension(normalized);
+        }
+        normalized = normalized.Replace('\\', '/');
+
+        return Managers.Resource.LoadSprite($"Backgrounds/{normalized}");
     }
+
     #endregion
 
 

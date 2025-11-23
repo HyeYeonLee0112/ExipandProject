@@ -1,18 +1,321 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
+using System.Collections.Generic;
+using TMPro;
 
 public class UI_Ranking : UI_Scene
 {
-    enum Btns {
+    #region Enum
+    enum Btns
+    {
         SkipButton,
     }
+    enum GameObjects
+    {
+        CharacterObj,
+    }
+
+    enum Trans
+    {
+        DebutTransform,
+        OtherTransform,
+    }
+
+    enum Texts
+    {
+        StageText,      // 스테이지 표시 텍스트
+        RankingTitleText, // 순위 제목 텍스트
+    }
+    #endregion
+
+    private List<GameObject> rankingObjects = new List<GameObject>(); // OtherTransform용 순위 오브젝트 리스트(최대 15)
+    private List<GameObject> debutObjects = new List<GameObject>();   // DebutTransform용 오브젝트 리스트(최대 6)
+    private Transform _otherTransform;
+    private Transform _debutTransform;
+    private const int PAGE_OTHER_COUNT = 15; // OtherTransform 1페이지 표시 수
+    private const int FINAL_DEBUT_COUNT = 6; // 최종 데뷔 인원 수
+
+    // 페이징 상태
+    private List<RankingEntry> _allEntries; // 정렬된 전체 순위 (rank 1이 앞)
+    private int _nextExclusiveIndex; // 다음에 소비할 상한 인덱스(Other 영역용), [0, _nextExclusiveIndex) 중 아직 표시 안 한 구간
+    private bool _showingDebut = false; // 데뷔 6명 표시 중인지
 
     public override bool Init()
     {
         Bind<Button>(typeof(Btns));
+        Bind<GameObject>(typeof(GameObjects));
+        // 비활성 트랜스폼까지 탐색
+        Bind<Transform>(typeof(Trans), true);
+        Bind<TextMeshProUGUI>(typeof(Texts));
         AddUIEvent(GetButton((int)Btns.SkipButton).gameObject, OnClickSkip);
+        // 아무데나 클릭 시 다음 장으로 진행
+        AddUIEvent(this.gameObject, OnClickNextPage);
+
+        // 캐시: 컨테이너
+        _otherTransform = FindTransformByNames("OtherTransform", "Other");
+        _debutTransform = FindTransformByNames("DebutTransform", "Debut");
+
+        // 순위 오브젝트 생성 (Other 15개, Debut 6개)
+        CreateCharacterObjects();
+        CreateDebutObjects();
+
+        // 순위 UI 초기화 (나중에 실제 데이터로 교체될 예정)
+        InitializeRankingUI();
+
         return true;
+    }
+
+    void CreateCharacterObjects()
+    {
+        Transform otherTransform = Get<Transform>((int)Trans.OtherTransform);
+        if (otherTransform == null)
+            otherTransform = FindTransformByNames("OtherTransform", "Other");
+
+        GameObject originalCharacterObj = Get<GameObject>((int)GameObjects.CharacterObj);
+        if (originalCharacterObj == null)
+            originalCharacterObj = Util.FindChild(this.gameObject, "CharacterObj", true);
+
+        if (otherTransform == null)
+        {
+            Debug.LogError("OtherTransform을 찾을 수 없습니다.");
+            return;
+        }
+
+        rankingObjects.Clear();
+
+        // 1) OtherTransform 하위에 이미 배치된 CharacterObj_* 수집
+        List<GameObject> existing = new List<GameObject>();
+        for (int i = 0; i < otherTransform.childCount; i++)
+        {
+            Transform child = otherTransform.GetChild(i);
+            if (child == null) continue;
+            if (child.name.StartsWith("CharacterObj"))
+                existing.Add(child.gameObject);
+        }
+        existing.Sort((a, b) => string.CompareOrdinal(a.name, b.name));
+
+        // 2) 수집된 것을 우선 사용
+        for (int i = 0; i < existing.Count && rankingObjects.Count < PAGE_OTHER_COUNT; i++)
+        {
+            rankingObjects.Add(existing[i]);
+        }
+
+        // 3) 부족하면 템플릿에서 복제하여 채움
+        if (rankingObjects.Count < PAGE_OTHER_COUNT)
+        {
+            // 템플릿 찾기: 기존 수집에서 첫 아이템, 없으면 별도 검색한 originalCharacterObj
+            GameObject template = existing.Count > 0 ? existing[0] : originalCharacterObj;
+            if (template == null)
+            {
+                Debug.LogError("CharacterObj 템플릿을 찾을 수 없습니다.");
+                return;
+            }
+
+            int need = PAGE_OTHER_COUNT - rankingObjects.Count;
+            for (int i = 0; i < need; i++)
+            {
+                GameObject clone = Instantiate(template, otherTransform);
+                clone.name = $"CharacterObj_{rankingObjects.Count}";
+                rankingObjects.Add(clone);
+            }
+        }
+    }
+
+    void CreateDebutObjects()
+    {
+        // 1) DebutTransform 찾기 (비활성 포함)
+        Transform debutTransform = Get<Transform>((int)Trans.DebutTransform);
+        if (debutTransform == null)
+            debutTransform = FindTransformByNames("DebutTransform", "Debut");
+        if (debutTransform == null)
+        {
+            Debug.LogError("[UI_Ranking] DebutTransform을 찾을 수 없습니다. 프리팹 이름을 확인하세요.");
+            return;
+        }
+
+        debutObjects.Clear();
+
+        // 2) DebutTransform 하위에 이미 배치된 CharacterObj_0~5를 우선 사용
+        List<GameObject> existing = new List<GameObject>();
+        for (int i = 0; i < debutTransform.childCount; i++)
+        {
+            Transform child = debutTransform.GetChild(i);
+            if (child == null) continue;
+            if (child.name.StartsWith("CharacterObj"))
+            {
+                existing.Add(child.gameObject);
+            }
+        }
+
+        // 이름 뒤에 인덱스가 붙은 경우(예: CharacterObj_0~5), 정렬
+        existing.Sort((a, b) => string.CompareOrdinal(a.name, b.name));
+
+        // 최대 6개만 사용
+        for (int i = 0; i < Mathf.Min(FINAL_DEBUT_COUNT, existing.Count); i++)
+        {
+            existing[i].SetActive(false);
+            debutObjects.Add(existing[i]);
+        }
+    }
+
+    private Transform FindTransformByNames(params string[] names)
+    {
+        foreach (var n in names)
+        {
+            var t = Util.FindChild<Transform>(this.gameObject, n, true);
+            if (t != null) return t;
+        }
+        return null;
+    }
+
+    /// <summary>
+    /// 순위 UI 초기화 (나중에 실제 순위 데이터로 교체)
+    /// </summary>
+    void InitializeRankingUI()
+    {
+        // 스테이지 텍스트 표시
+        if (GetText((int)Texts.StageText) != null)
+        {
+            GetText((int)Texts.StageText).text = $"{Managers.Game.Stage}차 경연 순위";
+        }
+
+        if (GetText((int)Texts.RankingTitleText) != null)
+        {
+            GetText((int)Texts.RankingTitleText).text = "순위";
+        }
+
+        // RankManager에서 순위 생성 (rank 1이 앞에 오는 내림차순 구조)
+        _allEntries = Managers.Rank.CreateDummyRankingData();
+
+        // OtherTransform에서는 끝에서부터 15명씩 보여주고, 마지막 6명은 DebutTransform에 표시
+        // 마지막 순위(최하위)부터 표시하기 위해 끝 인덱스부터 시작
+        _nextExclusiveIndex = _allEntries.Count; // 전체 끝에서부터 15명씩 소비, 남은 인원이 6 이하면 데뷔 페이지
+        _showingDebut = false;
+
+        // 첫 페이지 표시
+        ShowNextPage();
+    }
+
+    /// <summary>
+    /// 순위 데이터를 받아서 UI에 표시하는 메서드 (틀만 잡아둠)
+    /// </summary>
+    /// <param name="rankingList">순위 리스트 (베네핏 내림차순 정렬된 상태로 받을 예정)</param>
+    public void UpdateRankingDisplay(List<RankingEntry> rankingList)
+    {
+        if (rankingList == null || rankingList.Count == 0)
+        {
+            // 임시 데이터로 표시 (나중에 제거)
+            DisplayTempRanking();
+            return;
+        }
+
+        // 순위 개수만큼만 표시
+        int displayCount = Mathf.Min(rankingList.Count, PAGE_OTHER_COUNT);
+
+        for (int i = 0; i < displayCount; i++)
+        {
+            if (i >= rankingObjects.Count) break;
+
+            RankingEntry entry = rankingList[i];
+            UpdateRankingItem(rankingObjects[i], entry);
+        }
+
+        // 나머지는 비활성화
+        for (int i = displayCount; i < rankingObjects.Count; i++)
+        {
+            rankingObjects[i].SetActive(false);
+        }
+    }
+
+    /// <summary>
+    /// 개별 순위 아이템 UI 업데이트
+    /// UI 구조: CharacterObj -> CharacterIcon, CharacterRank/Text (TMP), CharacterName/Text (TMP)
+    /// </summary>
+    /// <param name="itemObj">순위 아이템 GameObject (CharacterObj)</param>
+    /// <param name="entry">순위 데이터</param>
+    void UpdateRankingItem(GameObject itemObj, RankingEntry entry)
+    {
+        if (itemObj == null) return;
+
+        itemObj.SetActive(true);
+
+        // 캐릭터 데이터 (아이콘 로딩용)
+        _CharacterData charData = null;
+        if (Managers.Data != null && Managers.Data.Characters != null && Managers.Data.Characters.ContainsKey(entry.characterID))
+            charData = Managers.Data.Characters[entry.characterID];
+
+        // 순위 번호 표시: CharacterRank -> Text (TMP)
+        GameObject rankObj = Util.FindChild(itemObj, "CharacterRank", true);
+        if (rankObj != null)
+        {
+            TextMeshProUGUI rankText = Util.FindChild<TextMeshProUGUI>(rankObj, "Text (TMP)", true) ?? rankObj.GetComponentInChildren<TextMeshProUGUI>();
+            if (rankText != null)
+            {
+                rankText.text = $"{entry.rank}위";
+                rankObj.SetActive(true);
+            }
+        }
+
+        // 캐릭터 이름 표시: CharacterName -> Text (TMP)
+        GameObject nameObj = Util.FindChild(itemObj, "CharacterName", true);
+        if (nameObj != null)
+        {
+            nameObj.SetActive(true);
+            TextMeshProUGUI nameText =
+                Util.FindChild<TextMeshProUGUI>(nameObj, "Text (TMP)", true) ||
+                Util.FindChild<TextMeshProUGUI>(nameObj, "Text", true) ?
+                Util.FindChild<TextMeshProUGUI>(nameObj, "Text (TMP)", true) ?? Util.FindChild<TextMeshProUGUI>(nameObj, "Text", true) :
+                nameObj.GetComponentInChildren<TextMeshProUGUI>(true);
+
+            if (nameText != null)
+            {
+                nameText.text = entry.characterName;
+                nameText.gameObject.SetActive(true);
+                nameText.color = entry.isPlayer
+                    ? (ColorUtility.TryParseHtmlString("#9520b6", out var c) ? c : new Color(149f / 255f, 32f / 255f, 182f / 255f, 1f))
+                    : Color.black;
+            }
+        }
+
+        // 캐릭터 아이콘 표시: CharacterIcon -> Image
+        //GameObject iconObj = Util.FindChild(itemObj, "CharacterIcon", true);
+        //if (iconObj != null && charData != null)
+        //{
+        //    Image characterImage = iconObj.GetComponent<Image>();
+        //    if (characterImage == null)
+        //        characterImage = iconObj.GetComponentInChildren<Image>();
+        //    if (characterImage != null)
+        //    {
+        //        try
+        //        {
+        //            Sprite characterSprite = GetCharacter($"School/{charData.Name}");
+        //            if (characterSprite != null)
+        //            {
+        //                characterImage.sprite = characterSprite;
+        //                iconObj.SetActive(true);
+        //            }
+        //        }
+        //        catch { }
+        //    }
+        //}
+    }
+
+    /// <summary>
+    /// 임시 순위 표시 (데이터가 없을 때 사용)
+    /// </summary>
+    void DisplayTempRanking()
+    {
+        if (rankingObjects.Count > 0)
+        {
+            RankingEntry playerEntry = Managers.Rank.CreatePlayerOnlyRankingEntry();
+            if (playerEntry != null)
+            {
+                UpdateRankingItem(rankingObjects[0], playerEntry);
+                for (int i = 1; i < rankingObjects.Count; i++)
+                    rankingObjects[i].SetActive(false);
+            }
+        }
     }
 
     // 스킵 버튼용: 다음 루틴 강제 진행
@@ -20,4 +323,97 @@ public class UI_Ranking : UI_Scene
     {
         Managers.Game.RoutineExcute();
     }
-} 
+
+    // 아무데나 클릭 시 다음 페이지
+    private void OnClickNextPage(PointerEventData e)
+    {
+        ShowNextPage();
+    }
+
+    // 페이지 전환 로직: 끝 순위부터 15명씩 OtherTransform에, 마지막 6명 DebutTransform에
+    private void ShowNextPage()
+    {
+        if (_allEntries == null || _allEntries.Count == 0)
+            return;
+
+        // 이미 데뷔 페이지를 보여줬으면 다음 루틴으로
+        if (_showingDebut)
+        {
+            Managers.Game.RoutineExcute();
+            return;
+        }
+
+        // 남은 인원이 6 이하이면 데뷔 페이지로 전환
+        if (_nextExclusiveIndex <= FINAL_DEBUT_COUNT)
+        {
+            ShowDebutTop6();
+            _showingDebut = true;
+            return;
+        }
+
+        // 이번 페이지에 표시할 인원 수 (OtherTransform)
+        int take = Mathf.Min(PAGE_OTHER_COUNT, _nextExclusiveIndex);
+        int start = _nextExclusiveIndex - take;           // 포함
+        int endExclusive = _nextExclusiveIndex;           // 미포함
+
+        // 페이지 내에서 rank 오름차순으로 배치
+        List<RankingEntry> page = _allEntries.GetRange(start, take);
+        page.Sort((a, b) => a.rank.CompareTo(b.rank));
+
+        // 컨테이너 활성/비활성 상태 (바인딩 우선 사용)
+        var otherTransform = Get<Transform>((int)Trans.OtherTransform) ?? FindTransformByNames("OtherTransform", "Other");
+        var debutTransform = Get<Transform>((int)Trans.DebutTransform) ?? FindTransformByNames("DebutTransform", "Debut");
+        if (otherTransform != null) otherTransform.gameObject.SetActive(true);
+        if (debutTransform != null) debutTransform.gameObject.SetActive(false);
+
+        // OtherTransform에 표시
+        for (int i = 0; i < rankingObjects.Count; i++)
+        {
+            if (i < page.Count)
+            {
+                UpdateRankingItem(rankingObjects[i], page[i]);
+                rankingObjects[i].SetActive(true);
+            }
+            else
+                rankingObjects[i].SetActive(false);
+        }
+
+        // Debut 오브젝트는 숨김
+        foreach (var go in debutObjects)
+            go.SetActive(false);
+
+        // 다음 페이지를 위해 인덱스 갱신
+        _nextExclusiveIndex = start;
+    }
+
+    private void ShowDebutTop6()
+    {
+        // OtherTransform 오브젝트 숨김
+        foreach (var go in rankingObjects)
+            go.SetActive(false);
+
+        var otherTransform2 = Get<Transform>((int)Trans.OtherTransform) ?? FindTransformByNames("OtherTransform", "Other");
+        var debutTransform2 = Get<Transform>((int)Trans.DebutTransform) ?? FindTransformByNames("DebutTransform", "Debut");
+        if (otherTransform2 != null) otherTransform2.gameObject.SetActive(false);
+        if (debutTransform2 != null)
+            debutTransform2.gameObject.SetActive(true);
+        else
+        {
+            Debug.LogError("[UI_Ranking] DebutTransform 을 찾지 못해 데뷔 페이지 활성화에 실패했습니다. 이름을 확인하세요.");
+            return;
+        }
+
+        // 상위 6명 (rank 1~6)을 rank 오름차순으로 DebutTransform에 표시
+        List<RankingEntry> top6 = _allEntries.GetRange(0, Mathf.Min(FINAL_DEBUT_COUNT, _allEntries.Count));
+        top6.Sort((a, b) => a.rank.CompareTo(b.rank));
+
+        for (int i = 0; i < debutObjects.Count; i++)
+        {
+            if (i < top6.Count)
+            {
+                UpdateRankingItem(debutObjects[i], top6[i]);
+            }
+            debutObjects[i].SetActive(i < top6.Count);
+        }
+    }
+}

@@ -1,130 +1,320 @@
-using System.Collections;
-using System.Collections.Generic;
 using TMPro;
+using UnityEngine.EventSystems;
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.EventSystems;
-
-// 스토리 데이터 클래스 추가
-[System.Serializable]
-public class StoryData
-{
-    public int ID;
-    public string characterStr;
-    public string background;
-    public string branchID;
-    public string kor;
-}
-
-[System.Serializable]
-public class StoryDataList
-{
-    public List<StoryData> data;
-}
+using System;
 
 public class UI_StoryScene : UI_Scene
 {
-
+    #region Enum
     enum GameObjects
     {
-        BlockPanel,
+        Background,
         CharacterImage_R,
         CharacterImage_L,
         DialoguePanel,
         NamePanel,
-
     }
 
-    enum Btns {
+    enum Btns
+    {
         LogButton,
         SaveButton,
         SkipButton,
         SettingButton,
+        ExitButton,
         AutoButton,
     }
 
     enum Texts
     {
-        DialogueText, // DialoguePanel/Text (TMP)
-        NameText,     // NamePanel/Text (TMP)
+        DialogueText,
+        NameText,
+        VolumeText,
+        BGMText,
+        SEText,
+    }
+    enum Panels
+    {
+        Panel,
     }
 
-    List<StoryData> storyList = new List<StoryData>();
-    int storyIndex = 0;
+    enum Sliders
+    {
+        VolumeSlider,
+        BGMSlider,
+        SESlider,
+    }
+
+		enum Images
+		{
+			Background,
+		}
+
+    #endregion
+    Image _imageLeft;
+		Image _imageRight;
+		Image _backgroundImage;
+
+		// 설정 패널 (SubUI_Setting)
+		GameObject _settingPanel;
+
+		bool _didBindUpdate;
 
     public override bool Init()
     {
+        Debug.Log("[UI_StoryScene] 초기화 시작");
+
         Bind<TextMeshProUGUI>(typeof(Texts));
         Bind<GameObject>(typeof(GameObjects));
-        Bind<Button>(typeof(Btns));
+        Bind<Image>(typeof(Images));
+        Bind<Button>(typeof(Btns), true);
 
-        AddUIEvent(GetObject((int)GameObjects.BlockPanel), OnClickBlockPanel);
+        AddUIEvent(GetObject((int)GameObjects.Background), OnClickBlockPanel);
         AddUIEvent(GetButton((int)Btns.SkipButton).gameObject, OnClickSkip);
-        
-        /// <이혜연>
-        /// 로드 기능 관련 스크립트
-        /// DataManagers.cs
-        /// StoryManager.cs
-        /// StoryData.cs
-        /// StoryData.json
-        /// BranchData.cs //분기점 판단 관련 데이터
-        LoadStoryData();
-        Reset();
+        AddUIEvent(GetButton((int)Btns.SettingButton).gameObject, OnClickSetting);
+        AddUIEvent(GetButton((int)Btns.ExitButton).gameObject, OnClickExitSetting);
+
+			// 설정 패널 캐시 및 기본 비활성화 보장
+			var settingTf = transform.Find("BlockPanel/SubUI_Setting");
+			if (settingTf != null)
+			{
+				_settingPanel = settingTf.gameObject;
+				_settingPanel.SetActive(false);
+			}
+
+			// 이미지 캐시 준비
+			_imageLeft = GetObject((int)GameObjects.CharacterImage_L).GetComponent<Image>();
+			_imageRight = GetObject((int)GameObjects.CharacterImage_R).GetComponent<Image>();
+			_backgroundImage = GetImage((int)Images.Background);
+			if (_backgroundImage == null)
+			{
+				var bgTf = transform.Find("Background");
+				if (bgTf != null)
+					_backgroundImage = bgTf.GetComponent<Image>();
+			}
+			ClearPortraits();
+
+			// 네임패널 기본 비활성화(나레이션이 많은 것 같아서..)
+			var namePanel = GetObject((int)GameObjects.NamePanel);
+			if (namePanel != null)
+				namePanel.SetActive(false);
+
+        // 데이터 로딩 완료 후 스토리 표시
+        StartCoroutine(WaitForDataAndShowStory());
 
         return true;
     }
 
-    void LoadStoryData()
+		void Update()
+		{
+			// 입력 처리: 마우스/키보드로 앞/뒤 이동
+			if (Managers.Story == null)
+				return;
+
+			// 앞으로: 마우스 왼쪽, Space, RightArrow
+			if (Input.GetMouseButtonUp(0) || Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.RightArrow))
+			{
+				if (Managers.Story.NextLine())
+					ShowCurrentStory();
+				else
+					End();
+			}
+
+			// 뒤로: 마우스 오른쪽, LeftArrow
+			if (Input.GetMouseButtonDown(1) || Input.GetKeyDown(KeyCode.LeftArrow))
+			{
+				if (Managers.Story.PrevLine())
+					ShowCurrentStory();
+			}
+		}
+
+
+    System.Collections.IEnumerator WaitForDataAndShowStory()
     {
-        TextAsset jsonFile = Resources.Load<TextAsset>("2Data/Json/StoryData");
-        if (jsonFile != null)
+        while (Managers.Data.Start == null ||
+               Managers.Data.Stories == null ||
+               Managers.Data.Stories.Count == 0 ||
+               Managers.Story == null ||
+               Managers.Game == null)
         {
-            StoryDataList loaded = JsonUtility.FromJson<StoryDataList>(jsonFile.text);
-            storyList = loaded.data;
+            yield return null;
+        }
+        
+        // 스토리 라운드(StoryStage) 기반 시작 ID 설정 및 공통 스토리 로드
+        Managers.Story.UpdateRoundBasedID();
+        
+        // 캐릭터 스토리는 공통 종료 시점에 StoryManager가 로드/전환함
+        Managers.Story.ReloadCommonStoryForCurrentRound();
+        
+        // 시작 ID가 존재하지 않으면 경고만 출력하고 진행(StoryManager.Line에서 재시도/체크)
+        if (Managers.Data.Stories.ContainsKey(Managers.Story.startID) == false)
+        {
+            Debug.LogWarning($"[UI_StoryScene] 시작 ID {Managers.Story.startID}가 데이터에 없음. 데이터 확인 필요");
+        }
+        
+        ShowCurrentStory();
+    }
+
+    void ShowCurrentStory()
+    {
+        //Debug.Log("[UI_StoryScene] ShowCurrentStory 호출");
+
+        // StoryManager가 초기화되었는지 확인
+        if (Managers.Story == null)
+        {
+            Debug.LogError("[UI_StoryScene] Managers.Story가 null입니다!");
+            return;
+        }
+
+        DialogueData currentDialogue = Managers.Story.Line;
+        if (currentDialogue != null)
+        {
+            GetText((int)Texts.NameText).text = currentDialogue.Char;
+            GetText((int)Texts.DialogueText).text = currentDialogue.Dialogue;
+
+				// 네임패널 이름이 있을 때만 표시
+				var hasName = string.IsNullOrEmpty(currentDialogue.Char) == false;
+				var namePanelGo = GetObject((int)GameObjects.NamePanel);
+				if (namePanelGo != null)
+					namePanelGo.SetActive(hasName);
+
+				// 배경 이미지 변경 (이미지 방식)
+				if (_backgroundImage != null && string.IsNullOrEmpty(currentDialogue.Background) == false)
+				{
+					var bg = GetBackground(currentDialogue.Background);
+					if (bg != null)
+					{
+						_backgroundImage.sprite = bg;
+						_backgroundImage.color = Color.white;
+						_backgroundImage.enabled = true;
+					}
+					else
+					{
+						Debug.LogWarning($"[UI_StoryScene] 배경 스프라이트 로드 실패: '{currentDialogue.Background}'");
+					}
+				}
+
+				// 화자 스탠딩 이미지 갱신
+				SetSpeakerPortrait(currentDialogue.Char);
+            //Debug.Log($"[UI_StoryScene] 대화 표시: {currentDialogue.Dialogue}");
         }
         else
         {
-            Debug.LogError("StoryData.json 파일을 찾을 수 없습니다!");
+            Debug.LogWarning("[UI_StoryScene] 현재 대화가 null입니다!");
+            // 기본 텍스트 설정
+            GetText((int)Texts.NameText).text = "";
+            GetText((int)Texts.DialogueText).text = "대화를 불러올 수 없습니다.";
+				ClearPortraits();
         }
     }
 
-    void ShowStory(StoryData data)
-    {
-        GetText((int)Texts.NameText).text = data.characterStr;
-        GetText((int)Texts.DialogueText).text = data.kor;
-        // 캐릭터 이미지, 배경 등은 필요에 따라 추가
-    }
+		void SetSpeakerPortrait(string speakerName)
+		{
+			// 현재 화자를 오른쪽에
+			ClearPortraits();
+
+			if (string.IsNullOrEmpty(speakerName))
+				return;
+
+        // GetCharacter 메서드를 사용하여 동적으로 이미지 로드
+        Enum.TryParse(speakerName, out Define.Characters character);
+        Sprite sprite = GetCharacter(character);
+
+
+        if (sprite != null)
+			{
+				_imageRight.sprite = sprite;
+				_imageRight.color = Color.white;
+				_imageRight.enabled = true;
+			}
+			else
+			{
+				Debug.LogWarning($"[UI_StoryScene] 화자에 대한 스탠딩 이미지 없음: {speakerName}");
+			}
+		}
+
+		void ClearPortraits()
+		{
+			if (_imageLeft != null)
+			{
+				_imageLeft.sprite = null;
+				_imageLeft.color = new Color(1, 1, 1, 0);
+				_imageLeft.enabled = false;
+			}
+			if (_imageRight != null)
+			{
+				_imageRight.sprite = null;
+				_imageRight.color = new Color(1, 1, 1, 0);
+				_imageRight.enabled = false;
+			}
+		}
 
     void OnClickBlockPanel(PointerEventData e)
     {
-        storyIndex++;
-        if (storyIndex < storyList.Count)
+        //Debug.Log("[UI_StoryScene] 블록 패널 클릭");
+        if (Managers.Story.NextLine())
         {
-            ShowStory(storyList[storyIndex]);
+            ShowCurrentStory();
         }
         else
         {
-            Debug.Log("스토리 끝!");
-            
-            //루틴 진행
-            Managers.Game.RoutineExcute();
-
+            Debug.Log("대화 끝!");
+			End();
         }
     }
-
-    private void Reset()
-    {
-        storyIndex = 0;
-        if (storyList.Count > 0)
-        {
-            ShowStory(storyList[0]);
-        }
-    }
-
-
-    // 스킵 버튼용: 다음 루틴 강제 진행
     public void OnClickSkip(PointerEventData e)
     {
-        Managers.Game.RoutineExcute();
+		// 스토리 스킵 시 스토리 라운드 증가 후 종료 처리
+		if (Managers.Game != null)
+			Managers.Game.StoryStage++;
+		End();
     }
+
+
+    void End()
+	{
+        if (Managers.Game.HasCompletedOnboarding == false)
+		{
+            Managers.UI.CloseSceneUI();
+            Managers.UI.ClosePopupUI();
+            Managers.UI.ShowSceneUI<UI_Character>();
+        }
+		else
+		{
+            // 공통+캐릭터 스토리가 모두 끝났을 때만 스토리 라운드 증가
+            if (Managers.Game != null && Managers.Story != null && Managers.Story.IsRoundComplete)
+            {
+                Managers.Game.StoryStage++;
+            }
+			Managers.Game.RoutineExcute();
+
+        }
+    }
+
+		void OnClickSetting(PointerEventData e)
+		{
+			if (_settingPanel == null)
+			{
+				var settingTf = transform.Find("BlockPanel/SubUI_Setting");
+				if (settingTf != null)
+					_settingPanel = settingTf.gameObject;
+			}
+
+			if (_settingPanel != null)
+				_settingPanel.SetActive(true);
+		}
+
+		void OnClickExitSetting(PointerEventData e)
+		{
+			if (_settingPanel == null)
+			{
+				var settingTf = transform.Find("BlockPanel/SubUI_Setting");
+				if (settingTf != null)
+					_settingPanel = settingTf.gameObject;
+			}
+
+			if (_settingPanel != null)
+				_settingPanel.SetActive(false);
+		}
 }

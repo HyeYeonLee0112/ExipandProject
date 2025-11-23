@@ -1,7 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
-using TMPro;
-using UnityEngine;
+ï»¿using TMPro;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 
@@ -11,85 +8,72 @@ public class UI_TitleScene : UI_Scene
     enum Btns
     {
         StartButton,
-        SettingButton,
+        LoadButton,
+        //SettingButton,
         ExitButton,
     }
 
-    enum Panels
-    {
-        Panel,
-    }
-
-    enum Sliders
-    {
-        VolumeSlider,
-        BGMSlider,
-        SESlider,
-    }
-
-    enum Texts
-    {
-        TitleText,
-        VolumeText,
-        BGMText,
-        SEText,
-    }
     #endregion
 
     public override bool Init()
     {
-        Debug.Log("UI_TitleScene  Init");
-
         Bind<Button>(typeof(Btns), true);
-        Bind<GameObject>(typeof(Panels), true);
-        Bind<Slider>(typeof(Sliders), true);
-        Bind<TextMeshProUGUI>(typeof(Texts), true);
         BindNested<TextMeshProUGUI>(typeof(Btns), "Text (TMP)", true);
+
 
         for (int i = 0; i < Define.StartSceneText.Length ; ++i)
             GetText(i).text = Define.StartSceneText[i];
 
+        AddUIEvent(GetButton((int)Btns.StartButton).gameObject,StartButton);
+        AddUIEvent(GetButton((int)Btns.LoadButton).gameObject, LoadButton);
+        //AddUIEvent(GetButton((int)Btns.SettingButton).gameObject, SettingButton);
+        AddUIEvent(GetButton((int)Btns.ExitButton).gameObject, ExitButton);
 
-        //¼³Á¤ ÆĞ³Î ºñ¼ºÈ°¼º
-        GetObject((int)Panels.Panel).SetActive(false);
+        //ê²Œì„ ì €ì¥ ì—¬ë¶€ì— ë”°ë¥¸ ë²„íŠ¼ í™œì„±í™” ì—¬ë¶€ ì²˜ë¦¬
+        if (Managers.Game.DidSaved() == true)
+            GetButton((int)Btns.LoadButton).gameObject.SetActive(true);
+        else
+            GetButton((int)Btns.LoadButton).gameObject.SetActive(false);
 
 
-
-        for (int i = 0; i < Util.GetEnumSize<Sliders>(); ++i)
-        {
-            Get<Slider>(i).value = 100f; //½½¶óÀÌ´õ 100À¸·Î
-        }
-
-        AddUIEvent(GetButton(0).gameObject,StartButton);
-        AddUIEvent(GetButton(1).gameObject,SettingButton);
-        AddUIEvent(GetButton(2).gameObject, ExitButton);
-
-        // ½½¶óÀÌ´õ °ª º¯°æ ÀÌº¥Æ® ¿¬°á
-        Get<Slider>((int)Sliders.VolumeSlider).onValueChanged.AddListener((value) => {
-            GetText((int)Texts.VolumeText).text = $"{Mathf.RoundToInt(value)}%";
-            // ¿©±â¿¡ ÀüÃ¼ º¼·ı Á¶Àı ÄÚµå Ãß°¡
-        });
-        Get<Slider>((int)Sliders.BGMSlider).onValueChanged.AddListener((value) => {
-            GetText((int)Texts.VolumeText).text = $"{Mathf.RoundToInt(value)}%";
-            // ¿©±â¿¡ BGM º¼·ı Á¶Àı ÄÚµå Ãß°¡
-        });
-        Get<Slider>((int)Sliders.SESlider).onValueChanged.AddListener((value) => {
-            GetText((int)Texts.VolumeText).text = $"{Mathf.RoundToInt(value)}%";
-            // ¿©±â¿¡ È¿°úÀ½ º¼·ı Á¶Àı ÄÚµå Ãß°¡
-        });
         return true;
     }
-    #region ¹öÆ° ÇÔ¼ö
+
+    #region ë²„íŠ¼ í•¨ìˆ˜
     void StartButton(PointerEventData e) {
-        Debug.Log("½ÃÀÛ ¹öÆ°");
+
+        Managers.UI.CloseSceneUI();
+
+        //ì´ì „ ë°ì´í„° ìœ ë¬´
+        if (Managers.Game.DidSaved() == true)
+            Managers.UI.ShowPopupUI<UI_AlertPopup>().Set(Define.AlertContent.Restart);
+        else
+            Managers.Game.StartNewGame();
+
+
     }
+
+    void LoadButton(PointerEventData e)
+    {
+        //ì´ì „ ë°ì´í„° ë¡œë“œí•˜ê¸°
+        Managers.Game.LoadGame();
+
+    }
+
     void SettingButton(PointerEventData e)
     {
-        GetObject((int)Panels.Panel).SetActive(true);
+        Managers.UI.ShowPopupUI<UI_SettingPopup>();
     }
+
+
     void ExitButton(PointerEventData e)
     {
-        GetObject((int)Panels.Panel).SetActive(false);
+        //ì¢…ë£Œ ì½”ë“œ
+        #if UNITY_EDITOR
+                UnityEditor.EditorApplication.isPlaying = false;
+        #else
+                Application.Quit(); // ì–´í”Œë¦¬ì¼€ì´ì…˜ ì¢…ë£Œ
+        #endif
     }
     #endregion
 }

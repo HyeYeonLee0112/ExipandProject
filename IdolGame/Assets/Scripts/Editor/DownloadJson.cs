@@ -1,52 +1,132 @@
-#if UNITY_EDITOR
+ï»¿#if UNITY_EDITOR
 using UnityEngine;
 using UnityEditor;
 using UnityEngine.Networking;
 using System.IO;
-using UnityEditor.Toolbars;
 using System;
 
 public class CustomWindow : EditorWindow
 {
-    [MenuItem("Custom/DownloadJson")] //ÇØ´ç ¹öÆ°À» ´©¸£¸é Init ÇÔ¼ö°¡ ½ÇÇà
-    private static void DownloadWindow()
+    //ë§¤ìš° ì¤‘ìš”!!!! ë‹¤ìš´ ë¡œë“œí•´ì•¼ í•˜ëŠ” ë°ì´í„° ì‹œíŠ¸ ì´ë¦„ ë„£ê¸°
+    enum data
     {
-        string[] names = Enum.GetNames(typeof(data));
-        foreach(string dataName in names)
-        {
-            SaveSheetToJson($"{dataName}");
-        }
-
-/*        CustomWindow eidtorWindow = GetWindow<CustomWindow>(); //À©µµ¿ì »ı¼º
-        eidtorWindow.Show(); //À©µµ¿ì ¿­±â*/
-        
-
-    }
-
-    enum data { 
-        UITextData,
-        CharacterData,
-        CharacterTextData,
         StoryData,
-        BranchData,
-        EffectData,
-        MapData,
-    }
-    bool[] isSelected = new bool[Enum.GetNames(typeof(data)).Length];
+        SongData,
+        SNSData,
+        TutorialData,
 
-    private void OnGUI()
-    {
-        EditorGUILayout.LabelField("´Ù¿î·ÎµåÇÒ Google ½ÃÆ®¸¦ Ã¼Å©ÇÏ¼¼¿ä");
-        //EditorGUILayout.Toggle(isSelected, bool);
+        //ê°œì¸ ìŠ¤í† ë¦¬ ë°ì´í„°
+        ChohaData,
+        JianData,
+        YeonWooData,
+        SeungYeonData,
+        ChaHyunData,
+        HeeNaData
+
     }
+
+	[MenuItem("Custom/DownloadJson")] // ì²´í¬ë°•ìŠ¤ ì°½ ì—´ê¸°
+	private static void ShowWindow()
+	{
+		CustomWindow window = GetWindow<CustomWindow>("Download Json");
+		window.minSize = new Vector2(420, 480);
+		window.Show();
+	}
+
+    [MenuItem("Custom/Test Google Sheets URL")] // URL í…ŒìŠ¤íŠ¸ìš© ë©”ë‰´
+    private static void TestGoogleSheetsUrl()
+    {
+        Debug.Log("[DownloadJson] êµ¬ê¸€ ì‹œíŠ¸ URL í…ŒìŠ¤íŠ¸ ì‹œì‘");
+        Debug.Log($"[DownloadJson] ê¸°ë³¸ URL: {googleSheetsBaseUrl}");
+        
+        // ì²« ë²ˆì§¸ ì‹œíŠ¸ë¡œ í…ŒìŠ¤íŠ¸
+        string testSheetName = "StoryData";
+        string testUrl = googleSheetsBaseUrl + "?sheet=" + testSheetName;
+        Debug.Log($"[DownloadJson] í…ŒìŠ¤íŠ¸ URL: {testUrl}");
+        
+        SaveSheetToJson(testSheetName);
+    }
+
+
+	bool[] isSelected = new bool[Enum.GetNames(typeof(data)).Length];
+	Vector2 _scroll;
+
+	private void OnEnable()
+	{
+		// enum ë³€ê²½ ì‹œ ê¸¸ì´ ë™ê¸°í™”
+		var names = Enum.GetNames(typeof(data));
+		if (isSelected == null || isSelected.Length != names.Length)
+			isSelected = new bool[names.Length];
+	}
+
+	private void OnGUI()
+	{
+		EditorGUILayout.Space();
+		EditorGUILayout.LabelField("ë‹¤ìš´ë¡œë“œí•  Google ì‹œíŠ¸ë¥¼ ì„ íƒí•˜ì„¸ìš”", EditorStyles.boldLabel);
+		EditorGUILayout.Space();
+
+		// Select/Clear All
+		EditorGUILayout.BeginHorizontal();
+		if (GUILayout.Button("ì „ì²´ ì„ íƒ"))
+		{
+			for (int i = 0; i < isSelected.Length; i++) isSelected[i] = true;
+		}
+		if (GUILayout.Button("ì „ì²´ í•´ì œ"))
+		{
+			for (int i = 0; i < isSelected.Length; i++) isSelected[i] = false;
+		}
+		EditorGUILayout.EndHorizontal();
+
+		EditorGUILayout.Space();
+
+		// Enum ëª©ë¡ í† ê¸€ ë Œë”
+		string[] names = Enum.GetNames(typeof(data));
+		_scroll = EditorGUILayout.BeginScrollView(_scroll);
+		for (int i = 0; i < names.Length; i++)
+		{
+			EditorGUILayout.BeginHorizontal();
+			isSelected[i] = EditorGUILayout.ToggleLeft(names[i], isSelected[i]);
+			EditorGUILayout.EndHorizontal();
+		}
+		EditorGUILayout.EndScrollView();
+
+		EditorGUILayout.Space();
+		if (GUILayout.Button("ì„ íƒ í•­ëª© ë‹¤ìš´ë¡œë“œ", GUILayout.Height(32)))
+		{
+			DownloadSelected(names);
+		}
+	}
+
+	private void DownloadSelected(string[] names)
+	{
+		if (names == null || names.Length == 0) return;
+
+		try
+		{
+			for (int i = 0; i < names.Length; i++)
+			{
+				if (!isSelected[i]) continue;
+				SaveSheetToJson(names[i]);
+			}
+			EditorUtility.DisplayDialog("Download Json", "ì„ íƒëœ ì‹œíŠ¸ ë‹¤ìš´ë¡œë“œê°€ ì™„ë£Œë˜ì—ˆìŠµë‹ˆë‹¤.", "OK");
+		}
+		catch (Exception e)
+		{
+			Debug.LogError($"[DownloadJson] ë‹¤ìš´ë¡œë“œ ì¤‘ ì˜¤ë¥˜: {e.Message}\n{e.StackTrace}");
+			EditorUtility.DisplayDialog("Download Json", "ë‹¤ìš´ë¡œë“œ ì¤‘ ì˜¤ë¥˜ê°€ ë°œìƒí–ˆìŠµë‹ˆë‹¤. ì½˜ì†”ì„ í™•ì¸í•˜ì„¸ìš”.", "OK");
+		}
+	}
 
     private static string JsonPath = "2Data/Json";
     private const string googleSheetsBaseUrl =
-    "https://script.google.com/macros/s/AKfycbxEiyQLkjWDytu2-BhtvFv920zSm8Iob9xuks4UEcQurm11md5y07GFGfVaqHxNI1CSxQ/exec";
-
+        "https://script.google.com/macros/s/AKfycbwm61DxwuMUZZckzDj8Z3k1XVg52vuwYCqj36ccsLSk-RacSm9UddI-jW8-v0OHtms_/exec";
+        
+    
     public static void SaveSheetToJson(string sheetName)
     {
         string url = googleSheetsBaseUrl + "?sheet=" + sheetName;
+        Debug.Log($"[DownloadJson] ì‹œíŠ¸ '{sheetName}' ë‹¤ìš´ë¡œë“œ ì‹œì‘");
+        Debug.Log($"[DownloadJson] ìš”ì²­ URL: {url}");
 
         using (UnityWebRequest request = UnityWebRequest.Get(url))
         {
@@ -54,33 +134,54 @@ public class CustomWindow : EditorWindow
 
             while(operation.isDone == false)
             {
-                //´Ù ´Ù¿î µÉ¶§±îÁö ¼öµ¿ ´ë±â
+                //ë‹¤ ë‹¤ìš´ ë ë•Œê¹Œì§€ ìˆ˜ë™ ëŒ€ê¸°
             }
 
-            //¿äÃ»ÀÌ ¼º°øÀûÀÎÁö Ã¼Å©
+            //ìš”ì²­ì´ ì„±ê³µì ì¸ì§€ ì²´í¬
             if (request.result != UnityWebRequest.Result.Success)
             {
-                Debug.LogError($"{sheetName} ·Îµå ½ÇÆĞ: {request.error}");
+                Debug.LogError($"[DownloadJson] {sheetName} ë¡œë“œ ì‹¤íŒ¨:");
+                Debug.LogError($"  - ì˜¤ë¥˜: {request.error}");
+                Debug.LogError($"  - ì‘ë‹µ ì½”ë“œ: {request.responseCode}");
+                Debug.LogError($"  - ì‘ë‹µ ë‚´ìš©: {request.downloadHandler.text}");
                 return;
             }
-
 
             string jsonData = request.downloadHandler.text;
-            //µ¥ÀÌÅÍ¸¦ ½ºÆ®¸µÀ¸·Î Àß º¯È¯Çß´ÂÁö(ºó ¹®ÀÚ¿­ÀÌ ¾Æ´ÑÁö)
+            Debug.Log($"[DownloadJson] {sheetName} ì‘ë‹µ ë°›ìŒ (ê¸¸ì´: {jsonData.Length})");
+            
+            //ë°ì´í„°ë¥¼ ìŠ¤íŠ¸ë§ìœ¼ë¡œ ì˜ ë³€í™˜í–ˆëŠ”ì§€(ë¹ˆ ë¬¸ìì—´ì´ ì•„ë‹Œì§€)
             if (string.IsNullOrEmpty(jsonData))
             {
-                Debug.LogError($"{sheetName} ·Îµå ½ÇÆĞ: µ¥ÀÌÅÍ ¾øÀ½");
+                Debug.LogError($"[DownloadJson] {sheetName} ë¡œë“œ ì‹¤íŒ¨: ë°ì´í„° ì—†ìŒ");
                 return;
             }
 
-            string path = Path.Combine(Application.dataPath, $"Resources/{JsonPath}/{sheetName}.json"); // ÀúÀå °æ·Î
-            File.WriteAllText(path, jsonData); // ·ÎÄÃ ÆÄÀÏ ÀúÀå
-            Debug.Log($"[DataManager] {sheetName} ÀúÀå ¿Ï·á: {path}");
+            // JSON ë°ì´í„°ì˜ ì²« 200ìë§Œ ë¡œê·¸ë¡œ ì¶œë ¥ (ë””ë²„ê¹…ìš©)
+            string preview = jsonData.Length > 200 ? jsonData.Substring(0, 200) + "..." : jsonData;
+            Debug.Log($"[DownloadJson] {sheetName} ë°ì´í„° ë¯¸ë¦¬ë³´ê¸°: {preview}");
+
+            string path = Path.Combine(Application.dataPath, $"Resources/{JsonPath}/{sheetName}.json"); // ì €ì¥ ê²½ë¡œ
+            
+            // ë””ë ‰í† ë¦¬ê°€ ì—†ìœ¼ë©´ ìƒì„±
+            string directory = Path.GetDirectoryName(path);
+            if (!Directory.Exists(directory))
+            {
+                Directory.CreateDirectory(directory);
+                Debug.Log($"[DownloadJson] ë””ë ‰í† ë¦¬ ìƒì„±: {directory}");
+            }
+            
+            // JSON êµ¬ì¡° í†µì¼: "sheetName"ì„ "data"ë¡œ ë³€ê²½
+            string processedJsonData = jsonData;
+            if (jsonData.Contains("\"sheetName\""))
+            {
+                processedJsonData = jsonData.Replace("\"sheetName\"", "\"data\"");
+                Debug.Log($"[DownloadJson] {sheetName} JSON í‚¤ ì´ë¦„ ë³€ê²½: sheetName -> data");
+            }
+            
+            File.WriteAllText(path, processedJsonData); // ë¡œì»¬ íŒŒì¼ ì €ì¥
+            Debug.Log($"[DownloadJson] {sheetName} ì €ì¥ ì™„ë£Œ: {path}");
         }
-
-
-
-
 
     }
 }

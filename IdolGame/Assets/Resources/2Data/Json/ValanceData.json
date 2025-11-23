@@ -1,0 +1,25 @@
+{
+  "PerfectDiff": 0.07,
+  "GoodDiff": 0.095,
+
+  "StageCut": [
+    50000,
+    60000,
+    80000,
+    110000,
+    150000
+  ],
+
+  "ComboScore": [
+    100,
+    70,
+    40
+  ],
+
+  "MaxScore": 15000,
+
+  "statTrainingDeltaMax": 5,
+  "statTrainingDeltaMin": 3,
+  "uniqueAbilityTrainingDeltaMax": 7,
+  "uniqueAbilityTrainingDeltaMin": 4
+}

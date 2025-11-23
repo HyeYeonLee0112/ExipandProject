@@ -1,51 +1,45 @@
-﻿using JetBrains.Annotations;
-using System;
+﻿using System;
 using System.Collections.Generic;
 
 #region 데이터목록
 [System.Serializable]
 public class DialogueData
 {
-    public int ID; 
-    public string characterStr;
-    [NonSerialized] 
-    public _CharacterData speaker;
+    public int DialogueID;
+    public string Character;   
+    public string Dialogue;
+    public string Reaction;
+    public string Effect;
+    public string IsEnding;
+    public string Background;
 
-    public string background;
-    public int branchID;
-    public string dialogue;
- 
+    // 기존 코드 호환용 별칭
+    public int ID { get { return DialogueID; } }
+    public string Char { get { return Character; } }
 
 }
 
-//[System.Serializable]
-/*public class StoryData
-{
-    public int storyID; //스토리 고유 아이디
-    //public List<int> dialogueIDs;
-    public int startID; //스토리의 시작 대사 번호
-    public int endID; //... 종료 대사 번호
-
-
-    public bool hasBranch;
-    public int successStoryID; //성공 분기 대사 집합
-    public int failureStoryID; //실패 대사 분기 집합
-}*/
 #endregion
 
 [System.Serializable]
 public class DialogueDataLoader : ILoader<int, DialogueData>
 {
-
     public List<DialogueData> data;
 
     public Dictionary<int, DialogueData> MakeDict()
     {
         Dictionary<int, DialogueData> dict = new Dictionary<int, DialogueData>();
-        foreach (DialogueData story in data)
-            dict.Add(story.ID, story);
+        if (data == null || data.Count == 0)
+            return dict;
 
+        foreach (var story in data)
+        {
+            if (story == null) continue;
+            int id = story.DialogueID;
+            if (dict.ContainsKey(id))
+                UnityEngine.Debug.LogWarning($"[DialogueDataLoader] 중복 ID: {id} - 마지막으로 덮어씁니다.");
+            dict[id] = story;
+        }
         return dict;
     }
-
 }

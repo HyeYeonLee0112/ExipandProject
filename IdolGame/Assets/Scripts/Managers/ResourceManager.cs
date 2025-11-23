@@ -1,14 +1,11 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEditor.VersionControl;
 using UnityEngine;
 
 public class ResourceManager 
 {
     public T Load<T> (string path) where T : Object
     {
-/*        if (Resources.Load<T>(path) == null)
-            Debug.Log($"[Load] �����, ���� �ּ�:{path} ");*/
+        if (Resources.Load<T>(path) == null)
+            Debug.Log($"[Load] 로드 실패:{path} ");
 
         return Resources.Load<T>(path);
     }
@@ -16,22 +13,16 @@ public class ResourceManager
 
     public Sprite LoadSprite (string path)
     {
-/*        Sprite sprite = Resources.Load<Sprite>($"3Sprites/{path}");
-
-        if (sprite == null)
-            Debug.Log($"3Sprites/{path}�� ���̴�");
+        Sprite sprite = Resources.Load<Sprite>($"4Art/{path}");
+        if(sprite == null)
+        {
+            Debug.LogWarning($"[Load] 이미지 로드 실패 \n {path} 경로에 없습니다.");
+        }
 
         return sprite;
-*/
-
-        return Resources.Load<Sprite>($"3Sprites/{path}");
     }
 
 
-    public ScriptableObject LoadAsset(string path)
-    {
-        return Resources.Load<ScriptableObject>($"2Data/{path}");
-    }
 
     public GameObject Instantiate(string path, Transform parent = null)
     {
