@@ -263,25 +263,31 @@ public class GameManagerEx
 
                 if (Managers.Game.Stage != 1)
                 {
-                    Managers.UI.ShowSceneUI<UI_Ranking>();
                     ++Routine;
+                    PreBenefit = CurBenefit;
+                    Debug.Log($"공개된 나의 베네핏 {PreBenefit}" +
+                        $"\n무대컷{Managers.Data.Valance.StageCut} ");
+                    Managers.UI.ShowSceneUI<UI_Ranking>();
                 }
                 else
-                    goto case (int)Define.Routine.Week2;
+                {
+                    Debug.Log($"1스테이지에는 랭킹 발표x");
+                    Routine = (int)Define.Routine.SelectSong;
+                    goto case (int)Define.Routine.SelectSong;
+
+                }
 
                 break;
 
             case (int)Define.Routine.Ranking:
-                ++Routine;
-                PreBenefit = CurBenefit;
-                Debug.Log($"공개된 나의 베네핏 {PreBenefit}" +
-                    $"\n무대컷{Managers.Data.Valance.StageCut} ");
-
-
                 if (Managers.Game.Stage != 1)
                     Managers.UI.ShowSceneUI<UI_SelectSong>();
                 else
+                {
+                    Debug.Log($"1스테이지에는 랭킹 발표x");
                     goto case (int)Define.Routine.SelectSong;
+                }
+                ++Routine;
 
                 break;
 

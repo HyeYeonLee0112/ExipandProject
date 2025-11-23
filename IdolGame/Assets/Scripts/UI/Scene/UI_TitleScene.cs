@@ -20,6 +20,7 @@ public class UI_TitleScene : UI_Scene
         Bind<Button>(typeof(Btns), true);
         BindNested<TextMeshProUGUI>(typeof(Btns), "Text (TMP)", true);
 
+        Managers.Sound.StopBGM();
 
         for (int i = 0; i < Define.StartSceneText.Length ; ++i)
             GetText(i).text = Define.StartSceneText[i];
