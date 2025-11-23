@@ -26,6 +26,11 @@ public class DataManager
     public Dictionary<int, TutorialData> Tutorials { get; private set; } = new Dictionary<int, TutorialData>();
 
     public RankingData RankingData { get; private set; }
+    public void EnsureRankingData()
+    {
+        if (RankingData == null)
+            RankingData = new RankingData();
+    }
 
     private string JsonPath = "2Data/Json";
 
