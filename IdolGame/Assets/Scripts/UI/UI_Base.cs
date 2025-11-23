@@ -152,14 +152,15 @@ public abstract class UI_Base : MonoBehaviour
 
     protected Sprite GetCharacter(Define.Characters character, bool isBasic = true)
     {
-        Sprite s = Managers.Data.Characters[(int)character].GetStandingImage();
-
-        if(s == null)
+        try
         {
-            Debug.LogWarning("이미지 데이터 없음. 대체 이미지로 로드함.");
-            Managers.Resource.LoadSprite("Characters/School/Jian");
+            return Managers.Data.Characters[(int)character].GetStandingImage();
         }
-        return s;
+        catch (System.Collections.Generic.KeyNotFoundException)
+        {
+            Debug.LogWarning($"[GetCharacter] 캐릭터 키 {(int)character} ({character})가 딕셔너리에 없습니다. 화자 이름을 확인하세요.");
+            return null;
+        }
     }
 
     protected Sprite GetBackground(string key)
