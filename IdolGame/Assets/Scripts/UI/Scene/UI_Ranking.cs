@@ -61,8 +61,8 @@ public class UI_Ranking : UI_Scene
         CreateDebutObjects();
 
         // 투표수
-        Managers.Game.PreBenefit = Managers.Game.CurBenefit;
-        Debug.Log($"투표수: {Managers.Game.PreBenefit} vs 컷: {Managers.Data.Valance.StageCut[Managers.Game.Stage]}");
+        
+       
 
         // 순위 UI 초기화 (나중에 실제 데이터로 교체될 예정)
         InitializeRankingUI();
