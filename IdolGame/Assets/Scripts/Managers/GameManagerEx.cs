@@ -243,78 +243,115 @@ public class GameManagerEx
         Managers.UI.CloseSceneUI();
         Managers.UI.ClosePopupUI();
 
-        switch (Routine)
+        if (Managers.Game.Stage == 5)
         {
-            case (int)Define.Routine.Week1:
+            Debug.Log("엔딩");
+            switch (Routine)
+            {
+                case 0:
+                        ++Routine;
+                        Managers.UI.ShowSceneUI<UI_StoryScene>();
+                        //아이디 지정 필요한가?
+                break;  
 
-                if (Managers.Game.Stage == 1)
-                {
-                    Debug.Log($"1스테이지에는 랭킹 발표x");
-                    Routine = (int)Define.Routine.SelectSong;
-                    goto case (int)Define.Routine.SelectSong;
-
-                }
-                else
-                {
-    
+                case 1:
                     ++Routine;
-                    PreBenefit = CurBenefit;
-                    Debug.Log($"공개된 나의 베네핏 {PreBenefit}" +
-                        $"\n무대컷{Managers.Data.Valance.StageCut[Managers.Game.Stage-1]} ");
+
+                    //베네핏 최종 결산
+                    for(int i = 0; i< Managers.Game.Stats.Length; ++i)
+                    {
+                        PreBenefit += (int) Managers.Game.Stats[i];
+
+                    }
+
+                    //최종 데뷔
                     Managers.UI.ShowSceneUI<UI_Ranking>();
-
-                }
-
                 break;
 
-            case (int)Define.Routine.Ranking:
-                if (Managers.Game.Stage != 1)
-                    Managers.UI.ShowSceneUI<UI_SelectSong>();
-                else if (Managers.Game.Stage == 5)
-                {
-                    DidEnd = true;
+                case 2:
+                    ++Routine;
                     Managers.UI.ShowSceneUI<UI_StoryScene>();
+                    //아이디 지정 필요한가?
+                    break;
 
-                }
-                else
-                {
-                    Debug.Log($"1스테이지에는 랭킹 발표x");
-                    goto case (int)Define.Routine.SelectSong;
-                }
-                ++Routine;
 
-                break;
+                case 3:
+                    Managers.UI.ShowSceneUI<UI_TitleScene>();
+                    break;
+            }
 
-            case (int)Define.Routine.SelectSong:
-            case (int)Define.Routine.Story:
-                Managers.UI.ShowSceneUI<UI_Home>();
-                Week -= weekDelta;
-                // 주차가 줄어들 때 날짜를 7일 진행
-                AddDays(7);
-                ++Routine;
-                break;
 
-            case (int)Define.Routine.Week2:
-                Managers.UI.ShowSceneUI<UI_StoryScene>();
-                ++Routine;
-                break;
+        }
+        else
+        {
+            switch (Routine)
+            {
+                case (int)Define.Routine.Week1:
 
-            case (int)Define.Routine.Week3:
-                GameScene.RythmInitAction(); //리듬게임 초기화
-                Routine = (int)Define.Routine.RythmGame; // RythmGame으로 설정
-                break;
+                    if (Managers.Game.Stage == 1)
+                    {
+                        Debug.Log($"1스테이지에는 랭킹 발표x");
+                        Routine = (int)Define.Routine.SelectSong;
+                        goto case (int)Define.Routine.SelectSong;
 
-            case (int)Define.Routine.RythmGame:
-                Managers.UI.ShowSceneUI<UI_Home>();
-                Routine = (int)Define.Routine.Week1;
-                ++Stage;
-                Week = routinePeriod; // 루틴동안의 기간(주수)로 초기화
-                break;
-                
-            default:
-                Routine = (int)Define.Routine.Week1;
-                Managers.UI.ShowSceneUI<UI_Home>();
-                break;
+                    }
+                    else
+                    {
+
+                        ++Routine;
+                        PreBenefit = CurBenefit;
+                        Debug.Log($"공개된 나의 베네핏 {PreBenefit}" +
+                            $"\n무대컷{Managers.Data.Valance.StageCut[Managers.Game.Stage - 1]} ");
+                        Managers.UI.ShowSceneUI<UI_Ranking>();
+
+                    }
+
+                    break;
+
+                case (int)Define.Routine.Ranking:
+                    if (Managers.Game.Stage != 1)
+                        Managers.UI.ShowSceneUI<UI_SelectSong>();
+                    else
+                    {
+                        Debug.Log($"1스테이지에는 랭킹 발표x");
+                        goto case (int)Define.Routine.SelectSong;
+                    }
+                    ++Routine;
+
+                    break;
+
+                case (int)Define.Routine.SelectSong:
+                case (int)Define.Routine.Story:
+                    Managers.UI.ShowSceneUI<UI_Home>();
+                    Week -= weekDelta;
+                    // 주차가 줄어들 때 날짜를 7일 진행
+                    AddDays(7);
+                    ++Routine;
+                    break;
+
+                case (int)Define.Routine.Week2:
+                    Managers.UI.ShowSceneUI<UI_StoryScene>();
+                    ++Routine;
+                    break;
+
+                case (int)Define.Routine.Week3:
+                    GameScene.RythmInitAction(); //리듬게임 초기화
+                    Routine = (int)Define.Routine.RythmGame; // RythmGame으로 설정
+                    break;
+
+                case (int)Define.Routine.RythmGame:
+                    Managers.UI.ShowSceneUI<UI_Home>();
+                    Routine = (int)Define.Routine.Week1;
+                    ++Stage;
+                    Week = routinePeriod; // 루틴동안의 기간(주수)로 초기화
+                    break;
+
+                default:
+                    Routine = (int)Define.Routine.Week1;
+                    Managers.UI.ShowSceneUI<UI_Home>();
+                    break;
+            }
+
         }
 
     }

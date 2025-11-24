@@ -423,19 +423,6 @@ public class UI_StoryScene : UI_Scene
             Managers.UI.ClosePopupUI();
             Managers.UI.ShowSceneUI<UI_Character>();
         }
-		else if(Managers.Game.DidEnd == true)
-        {
-			Debug.Log("게임 엔딩 스토리 종료");
-			Managers.UI.CloseSceneUI();
-			if (Managers.Game.EndRountine == 0)
-            {
-				Managers.UI.ShowSceneUI<UI_Ranking>();
-				Debug.Log("최종 순위 발표식");
-
-			}
-			else
-				Managers.UI.ShowSceneUI<UI_TitleScene>();
-        }
 		else
 		{
 			Managers.Game.RoutineExcute();
