@@ -373,11 +373,6 @@ public class UI_Ranking : UI_Scene
             Managers.UI.CloseSceneUI();
             Managers.UI.ShowSceneUI<UI_StoryScene>();
         }
-        else if (Managers.Game.DidEnd == true)
-        {
-            Managers.UI.ShowSceneUI<UI_StoryScene>();
-            Managers.Game.EndRountine++;
-        }
         else
         {
             // 탈락하지 않았으면 정상적으로 루틴 진행
