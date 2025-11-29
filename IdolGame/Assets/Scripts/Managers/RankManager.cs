@@ -26,9 +26,6 @@ public class RankManager
         
     }
 
-    /// <summary>
-    /// 스테이지별 생존 인원 제한 반환
-    /// </summary>
     private int GetSurvivalCountForStage(int stage)
     {
         // 스테이지별 생존 인원: 1=66명(1차, 탈락없음), 2=48명(2차), 3=30명(3차), 4=18명(4차), 5=6명(데뷔)
@@ -44,9 +41,7 @@ public class RankManager
         }
     }
 
-    /// <summary>
-    /// 테스트용 더미 순위 데이터 생성(나중에지워야됨)
-    /// </summary>
+    // 더미 순위 데이터 생성(나중에지워야됨)
     public List<RankingEntry> CreateDummyRankingData()
     {
         if (Managers.Data != null)
@@ -296,9 +291,7 @@ public class RankManager
         return finalList;
     }
 
-    /// <summary>
-    /// 플레이어만 포함한 임시 순위 데이터 생성
-    /// </summary>
+    //플레이어 포함한 임시 순위 데이터 생성
     public RankingEntry CreatePlayerOnlyRankingEntry()
     {
         if (Managers.Game.MainCharacter == null)
@@ -326,77 +319,10 @@ public class RankManager
         );
     }
 
-    /// <summary>
-    /// 랭킹용 플레이어 베네핏 계산 (능력치 훈련, 스테이지컷 등 반영)
-    /// </summary>
+
     private int CalculatePlayerBenefitForRanking()
     {
         //플레이어 베네핏 산출 로직 (능력치/스테이지/훈련 반영)
-        /*
-        if (Managers.Data == null || Managers.Data.Valance == null)
-        {
-            Debug.LogWarning("[RankManager] 데이터가 없어서 기본 베네핏을 반환합니다.");
-            return Managers.Game.CurBenefit;
-        }
-
-        if (Managers.Game == null)
-        {
-            Debug.LogWarning("[RankManager] GameManager가 없어서 기본 베네핏을 반환합니다.");
-            return 100;
-        }
-
-        float baseBenefit = Managers.Game.PreBenefit;
-        float avgStat = 0;
-        float totalStat = 0;
-        
-        if (Managers.Game.Stats != null)
-        {
-            for (int stat = 0; stat < Managers.Game.Stats.Length; stat++)
-            {
-                totalStat += Managers.Game.Stats[stat];
-            }
-            avgStat = totalStat / Managers.Game.Stats.Length;
-        }
-        
-        float statBonus = avgStat * 100f;
-        
-        float stageMultiplier = 1.0f;
-        if (Managers.Data.Valance.StageCut != null && Managers.Data.Valance.StageCut.Length > 0)
-        {
-            int currentStage = Mathf.Clamp(Managers.Game.Stage, 0, Managers.Data.Valance.StageCut.Length - 1);
-            int stageCut = Managers.Data.Valance.StageCut[currentStage];
-            if (currentStage > 0)
-            {
-                int prevStageCut = Managers.Data.Valance.StageCut[currentStage - 1];
-                float stageProgressRatio = (float)stageCut / prevStageCut;
-                stageMultiplier = 1.0f + (stageProgressRatio - 1.0f) * 0.3f;
-            }
-        }
-        
-        float trainingBonus = 0;
-        if (Managers.Data.Start != null && Managers.Data.Start.Stats != null && Managers.Game.Stats != null)
-        {
-            float initialTotalStat = 0;
-            for (int i = 0; i < Managers.Data.Start.Stats.Length && i < Managers.Game.Stats.Length; i++)
-            {
-                initialTotalStat += Managers.Data.Start.Stats[i];
-            }
-            float initialAvgStat = initialTotalStat / Managers.Game.Stats.Length;
-            float statIncrease = avgStat - initialAvgStat;
-            if (statIncrease > 0)
-            {
-                trainingBonus = statIncrease * 150f;
-            }
-        }
-        
-        float finalBenefit = (baseBenefit + statBonus + trainingBonus) * stageMultiplier;
-        int result = Mathf.RoundToInt(finalBenefit);
-        result = Mathf.Max(result, 100);
-        
-        Debug.Log($"[RankManager] 플레이어 베네핏 계산 - 기본:{baseBenefit}, 능력치보너스:{statBonus:F0}, 훈련보너스:{trainingBonus:F0}, 스테이지보정:{stageMultiplier:F2}, 최종:{result}");
-        return result;
-        */
-
         // 임시: 플레이어 순위를 디버그 옵션으로 직접 조정하므로 현재 베네핏 값 사용
         if (Managers.Game == null)
             return 100;
