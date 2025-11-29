@@ -25,9 +25,10 @@ public class GameScene : BaseScene
     static public int Score
     {
         get { return score; }
-        set { score = value; }
-    }
-
+        set
+        {
+            score = (int) Mathf.Clamp(value, 0, (float)Managers.Data?.Valance?.MaxScore); }
+        }
 
     enum KeyBoard
     {
@@ -218,6 +219,7 @@ public class GameScene : BaseScene
 
 
         #region 데이터 초기화
+        score = 0;
         numsOfNote = 0;
         time = 0; //플레이타임
         isPlaying = true; //정지 여부
@@ -363,7 +365,12 @@ public class GameScene : BaseScene
 
         int curComboType;
         if (diff < Managers.Data.Valance.PerfectDiff)
+        {
             curComboType = (int)Define.ComboType.Perfect;
+
+            //lane(DFJK) 크기 정하기.
+
+        }
         else if (diff < Managers.Data.Valance.GoodDiff)
             curComboType = (int)Define.ComboType.Good;
         else
@@ -416,14 +423,14 @@ public class GameScene : BaseScene
 
     void RhthmGameEnd()
     {
-        Debug.Log("리듬게임 종료 시도");
+        //Debug.Log("리듬게임 종료 시도");
 
         //중복 실행 방지(코루틴 때문에)
         if (didFinalize == true) 
             return;
         didFinalize = true;
 
-        Debug.Log("리듬게임 종료");
+        //Debug.Log("리듬게임 종료");
         isEnd = true;
         didInitalize = false;
         isPlaying = false;

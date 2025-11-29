@@ -1,9 +1,7 @@
-﻿using System;
-using TMPro;
+﻿using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
-using UnityEditor;
 
 public class UI_Home : UI_Scene
 {
@@ -71,7 +69,7 @@ public class UI_Home : UI_Scene
             int idx = i;
             AddUIEvent(GetButton(idx).gameObject, (PointerEventData e) => { togglePanel(idx); });
         }
-        AddUIEvent(GetButton((int)Btns.SNSButton).gameObject, SettingButton);
+        AddUIEvent(GetButton((int)Btns.SettingButton).gameObject, SettingButton);
         
 
         Reset();

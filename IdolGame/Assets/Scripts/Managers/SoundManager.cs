@@ -49,7 +49,8 @@ public class SoundManager
     }
 
     //사운드 재생 메서드 2-1: 오디오 클립이 매개변수
-    public void Play(AudioClip audioClip, Define.Sound type = Define.Sound.Bgm, float pitch = 1.0f)
+    public void Play(AudioClip audioClip, Define.Sound type = Define.Sound.Bgm, 
+        float pitch = 1.0f)
     {
         if (audioClip == null)
             return;
@@ -81,7 +82,7 @@ public class SoundManager
             //초기 재생
             else
             {
-                Debug.Log($"[SoundManager] 오디오 초기재생 - AudioSource: {(audioSource != null ? "OK" : "NULL")}");
+                //Debug.Log($"[SoundManager] 오디오 초기재생 - AudioSource: {(audioSource != null ? "OK" : "NULL")}");
 
                 //입력 받은 브금 설정 세팅
                 audioSource.pitch = pitch; //속도
@@ -173,6 +174,13 @@ public class SoundManager
         bgmSource.Stop();
         bgmSource.volume = Managers.Game.BgmVolume;
     }
+
+    public void SetVolume(float num, Define.Sound type = Define.Sound.Bgm)
+    {
+        _audioSources[(int)type].volume = Math.Clamp(num, 0, 1);
+        //Debug.Log($"{num}");
+    }
+
 }
 
 

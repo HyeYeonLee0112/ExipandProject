@@ -50,7 +50,7 @@ public class UI_RGResult : UI_Scene
             $"{Managers.Game.Stage}차 경연\n{Managers.Game.SongName}";
 
         Get<TextMeshProUGUI>((int)Texts.ScoreText).text = 
-            $"현장 인기: \n{GameScene.Score:N0}";
+            $"점수\n{GameScene.Score:N0}";
 
         Get<TextMeshProUGUI>((int)Texts.CommentTxt).text = getReactionText();
 
@@ -61,8 +61,15 @@ public class UI_RGResult : UI_Scene
 
     string getReactionText()
     {
+        int grade;
+        if (GameScene.Score >= Managers.Data.Valance.MaxScore)
+            grade = (int)Define.StageAssessmentType.Good;
+        else if (GameScene.Score >= Managers.Data.Valance.MaxScore*0.4)
+            grade = (int)Define.StageAssessmentType.Normal;
+        else
+            grade = (int)Define.StageAssessmentType.Bad;
 
-        return "현장 반응이 매우 뜨거웠다.";
+        return Define.StageAssessmentText[grade];
     }
 
 }

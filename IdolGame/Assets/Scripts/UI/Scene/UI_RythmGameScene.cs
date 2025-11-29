@@ -70,7 +70,7 @@ public class UI_RythmGameScene : UI_Scene
         GetText((int)Texts.ComboText).text = $"{stack}";
         GetText((int)Texts.JudgeText).text = $"{(Define.ComboType) comboType}";
 
-        scoreSlider.value = GameScene.Score / (Managers.Data.Valance.StageCut[Managers.Game.Stage]);
+        scoreSlider.value = (float)GameScene.Score / (Managers.Data.Valance.MaxScore);
 
     }
 

@@ -3,18 +3,20 @@
   "GoodDiff": 0.095,
 
   "StageCut": [
-    50000,
     60000,
-    80000,
-    110000,
-    150000
+    20000,
+    500000,
+    800000,
+    1000000
   ],
 
   "ComboScore": [
     100,
     70,
-    30
+    40
   ],
+
+  "MaxScore": 15000,
 
   "statTrainingDeltaMax": 5,
   "statTrainingDeltaMin": 3,
