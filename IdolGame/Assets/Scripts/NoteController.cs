@@ -7,6 +7,7 @@ public class NoteController : MonoBehaviour
     public bool isInJudgmentZone = false;
     public bool isRemovedFromQueue = false; // 큐에서 제거되었는지 확인하는 플래그
 
+    public Define.ComboType combo;
     public float JudgmentTime;
     public int lane;
     public float speed;
