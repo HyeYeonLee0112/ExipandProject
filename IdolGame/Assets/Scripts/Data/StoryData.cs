@@ -12,6 +12,10 @@ public class DialogueData
     public string Effect;
     public string IsEnding;
     public string Background;
+    
+    // 양쪽 캐릭터 표시
+    public string LeftChar;
+    public string RightChar;
 
     // 기존 코드 호환용 별칭
     public int ID { get { return DialogueID; } }

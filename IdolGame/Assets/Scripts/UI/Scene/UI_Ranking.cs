@@ -306,26 +306,62 @@ public class UI_Ranking : UI_Scene
         canvasGroup.alpha = isEliminated ? 0.5f : 1.0f; // 탈락 시 반투명 처리
 
         // 캐릭터 아이콘 표시: CharacterIcon -> Image
-        //GameObject iconObj = Util.FindChild(itemObj, "CharacterIcon", true);
-        //if (iconObj != null && charData != null)
-        //{
-        //    Image characterImage = iconObj.GetComponent<Image>();
-        //    if (characterImage == null)
-        //        characterImage = iconObj.GetComponentInChildren<Image>();
-        //    if (characterImage != null)
-        //    {
-        //        try
-        //        {
-        //            Sprite characterSprite = GetCharacter($"School/{charData.Name}");
-        //            if (characterSprite != null)
-        //            {
-        //                characterImage.sprite = characterSprite;
-        //                iconObj.SetActive(true);
-        //            }
-        //        }
-        //        catch { }
-        //    }
-        //}
+        // 특정 캐릭터들만 아이콘 적용 (Choha, Jian, Yeonwoo, Seungyeon, Chahyun, Heena)
+        GameObject iconObj = Util.FindChild(itemObj, "CharacterIcon", true);
+        if (iconObj != null)
+        {
+            Image characterImage = iconObj.GetComponent<Image>();
+            if (characterImage == null)
+                characterImage = iconObj.GetComponentInChildren<Image>();
+            
+            if (characterImage != null)
+            {
+                // 아이콘을 적용할 캐릭터 목록
+                HashSet<string> iconCharacters = new HashSet<string>(System.StringComparer.OrdinalIgnoreCase)
+                {
+                    "Choha", "Jian", "Yeonwoo", "Seungyeon", "Chahyun", "Heena"
+                };
+
+                bool hasIcon = false;
+
+                // 캐릭터 데이터가 있고 해당 캐릭터인 경우에만 아이콘 로드
+                if (charData != null)
+                {
+                    // 캐릭터 이름 확인 (영문 이름 우선)
+                    string characterName = charData.Name;
+                    if (string.IsNullOrEmpty(characterName))
+                        characterName = charData.NameKR;
+
+                    // 해당 캐릭터인 경우에만 아이콘 로드
+                    if (!string.IsNullOrEmpty(characterName) && iconCharacters.Contains(characterName))
+                    {
+                        try
+                        {
+                            // Icon 폴더에서 캐릭터 이름으로 아이콘 로드
+                            Sprite characterIcon = Managers.Resource.LoadSprite($"Icon/{characterName}");
+                            if (characterIcon != null)
+                            {
+                                characterImage.sprite = characterIcon;
+                                hasIcon = true;
+                            }
+                        }
+                        catch
+                        {
+                            // 에러 발생 시 기본 상태로
+                        }
+                    }
+                }
+
+                // 아이콘이 없는 경우 스프라이트를 null로 설정하여 이전 아이콘이 남지 않도록 함
+                if (!hasIcon)
+                {
+                    characterImage.sprite = null;
+                }
+                
+                // 아이콘 오브젝트는 항상 활성화 상태 유지
+                iconObj.SetActive(true);
+            }
+        }
     }
 
     /// <summary>

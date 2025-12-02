@@ -154,7 +154,24 @@ public abstract class UI_Base : MonoBehaviour
     {
         try
         {
-            return Managers.Data.Characters[(int)character].GetStandingImage();
+            return Managers.Data.Characters[(int)character].GetStandingImage(isBasic);
+        }
+        catch (System.Collections.Generic.KeyNotFoundException)
+        {
+            Debug.LogWarning($"[GetCharacter] 캐릭터 키 {(int)character} ({character})가 딕셔너리에 없습니다. 화자 이름을 확인하세요.");
+            return null;
+        }
+    }
+    
+    // 의상 타입을 명시적으로 지정하는 오버로드
+    protected Sprite GetCharacter(Define.Characters character, string costumeType)
+    {
+        try
+        {
+            // costumeType이 "School"이면 isBasic=true, "Training"이면 isBasic=false
+            bool isBasic = string.IsNullOrEmpty(costumeType) || 
+                          costumeType.Equals("School", System.StringComparison.OrdinalIgnoreCase);
+            return Managers.Data.Characters[(int)character].GetStandingImage(isBasic);
         }
         catch (System.Collections.Generic.KeyNotFoundException)
         {

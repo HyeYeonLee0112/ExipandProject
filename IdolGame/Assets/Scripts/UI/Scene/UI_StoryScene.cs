@@ -265,8 +265,8 @@ public class UI_StoryScene : UI_Scene
 					}
 				}
 
-				// 화자 스탠딩 이미지 갱신
-				SetSpeakerPortrait(currentDialogue.Char);
+				// 화자 스탠딩 이미지 갱신 (양쪽 지원)
+				SetPortraits(currentDialogue);
             //Debug.Log($"[UI_StoryScene] 대화 표시: {currentDialogue.Dialogue}");
         }
         else
@@ -279,28 +279,195 @@ public class UI_StoryScene : UI_Scene
         }
     }
 
-		void SetSpeakerPortrait(string speakerName)
+		// 캐릭터 이름과 의상 정보 파싱 (S/T 형식만 지원)
+		private (string characterName, string costumeType) ParseCharacterInfo(string charInfo)
 		{
-			// 현재 화자를 오른쪽에
-			ClearPortraits();
+			if (string.IsNullOrEmpty(charInfo))
+				return (null, null);
 
-			if (string.IsNullOrEmpty(speakerName))
+			string characterName = null;
+			string costumeType = null;
+
+			// 짧은 형식 확인 (예: "ChohaS", "ChohaT")
+			char lastChar = charInfo[charInfo.Length - 1];
+			if (lastChar == 'S' || lastChar == 's')
+			{
+				// 마지막 문자가 S면 School
+				characterName = charInfo.Substring(0, charInfo.Length - 1);
+				costumeType = "School";
+			}
+			else if (lastChar == 'T' || lastChar == 't')
+			{
+				// 마지막 문자가 T면 Training
+				characterName = charInfo.Substring(0, charInfo.Length - 1);
+				costumeType = "Training";
+			}
+			else
+			{
+				// 의상 타입 없음 (기본값)
+				characterName = charInfo;
+				costumeType = null;
+			}
+
+			return (characterName, costumeType);
+		}
+
+		// 양쪽 캐릭터 포트레이트 설정
+		void SetPortraits(DialogueData dialogue)
+		{
+			if (dialogue == null)
+			{
+				ClearPortraits();
 				return;
+			}
 
-        // GetCharacter 메서드를 사용하여 동적으로 이미지 로드
-        Enum.TryParse(speakerName, out Define.Characters character);
-        Sprite sprite = GetCharacter(character);
+			// LeftChar와 RightChar가 있으면 우선 사용, 없으면 기존 Character 사용
+			string leftCharInfo = !string.IsNullOrEmpty(dialogue.LeftChar) ? dialogue.LeftChar : null;
+			string rightCharInfo = !string.IsNullOrEmpty(dialogue.RightChar) ? dialogue.RightChar : dialogue.Char;
 
-        if (sprite != null)
-        {
-            _imageRight.sprite = sprite;
-            _imageRight.color = Color.white;
-            _imageRight.enabled = true;
-        }
-        else
-        {
-            Debug.LogWarning($"[UI_StoryScene] 화자에 대한 스탠딩 이미지 없음: {speakerName}");
-        }
+			Debug.Log($"[UI_StoryScene] SetPortraits - LeftChar: '{dialogue.LeftChar}', RightChar: '{dialogue.RightChar}', Character: '{dialogue.Char}'");
+			Debug.Log($"[UI_StoryScene] 파싱된 값 - leftCharInfo: '{leftCharInfo}', rightCharInfo: '{rightCharInfo}'");
+
+			// 왼쪽 캐릭터 이름 파싱 (중복 체크용)
+			string leftCharName = null;
+			if (!string.IsNullOrEmpty(leftCharInfo))
+			{
+				var (parsedName, _) = ParseCharacterInfo(leftCharInfo);
+				leftCharName = parsedName;
+			}
+
+			// 둘 다 비어있으면 모두 지움
+			if (string.IsNullOrEmpty(leftCharInfo) && string.IsNullOrEmpty(rightCharInfo))
+			{
+				ClearPortraits();
+				return;
+			}
+
+			// 왼쪽 캐릭터 설정
+			if (!string.IsNullOrEmpty(leftCharInfo))
+			{
+				var (charName, costumeType) = ParseCharacterInfo(leftCharInfo);
+				Debug.Log($"[UI_StoryScene] 왼쪽 파싱 결과 - charName: '{charName}', costumeType: '{costumeType}'");
+				
+				if (!string.IsNullOrEmpty(charName) && Enum.TryParse(charName, true, out Define.Characters leftCharacter))
+				{
+					Sprite leftSprite = !string.IsNullOrEmpty(costumeType) 
+						? GetCharacter(leftCharacter, costumeType) 
+						: GetCharacter(leftCharacter);
+					
+					Debug.Log($"[UI_StoryScene] 왼쪽 스프라이트 로드 - character: {leftCharacter}, costumeType: '{costumeType}', sprite: {(leftSprite != null ? "있음" : "없음")}");
+					
+					if (leftSprite != null)
+					{
+						_imageLeft.sprite = leftSprite;
+						_imageLeft.color = Color.white;
+						_imageLeft.enabled = true;
+						Debug.Log($"[UI_StoryScene] 왼쪽 캐릭터 표시 성공: {leftCharacter}");
+					}
+					else
+					{
+						Debug.LogWarning($"[UI_StoryScene] 왼쪽 캐릭터 스탠딩 이미지 없음: {leftCharInfo}");
+						// 이미지가 없으면 왼쪽 지움
+						if (_imageLeft != null)
+						{
+							_imageLeft.sprite = null;
+							_imageLeft.color = new Color(1, 1, 1, 0);
+							_imageLeft.enabled = false;
+						}
+					}
+				}
+				else
+				{
+					Debug.LogWarning($"[UI_StoryScene] 왼쪽 캐릭터 파싱 실패 - charName: '{charName}'");
+					// 파싱 실패 시 왼쪽 지움
+					if (_imageLeft != null)
+					{
+						_imageLeft.sprite = null;
+						_imageLeft.color = new Color(1, 1, 1, 0);
+						_imageLeft.enabled = false;
+					}
+				}
+			}
+			else
+			{
+				// LeftChar가 비어있으면 왼쪽 지움
+				if (_imageLeft != null)
+				{
+					_imageLeft.sprite = null;
+					_imageLeft.color = new Color(1, 1, 1, 0);
+					_imageLeft.enabled = false;
+				}
+			}
+
+			// 오른쪽 캐릭터 설정
+			if (!string.IsNullOrEmpty(rightCharInfo))
+			{
+				var (charName, costumeType) = ParseCharacterInfo(rightCharInfo);
+				Debug.Log($"[UI_StoryScene] 오른쪽 파싱 결과 - charName: '{charName}', costumeType: '{costumeType}'");
+				
+				// LeftChar와 Character가 같은 캐릭터면 오른쪽에 표시하지 않음
+				if (!string.IsNullOrEmpty(leftCharName) && 
+				    !string.IsNullOrEmpty(charName) && 
+				    leftCharName.Equals(charName, System.StringComparison.OrdinalIgnoreCase))
+				{
+					Debug.Log($"[UI_StoryScene] 왼쪽과 오른쪽이 같은 캐릭터({charName})이므로 오른쪽 표시 안 함");
+					if (_imageRight != null)
+					{
+						_imageRight.sprite = null;
+						_imageRight.color = new Color(1, 1, 1, 0);
+						_imageRight.enabled = false;
+					}
+				}
+				else if (!string.IsNullOrEmpty(charName) && Enum.TryParse(charName, true, out Define.Characters rightCharacter))
+				{
+					Debug.Log($"[UI_StoryScene] 오른쪽 Enum 파싱 성공 - character: {rightCharacter}");
+					Sprite rightSprite = !string.IsNullOrEmpty(costumeType) 
+						? GetCharacter(rightCharacter, costumeType) 
+						: GetCharacter(rightCharacter);
+					
+					Debug.Log($"[UI_StoryScene] 오른쪽 스프라이트 로드 - character: {rightCharacter}, costumeType: '{costumeType}', sprite: {(rightSprite != null ? "있음" : "없음")}");
+					
+					if (rightSprite != null)
+					{
+						_imageRight.sprite = rightSprite;
+						_imageRight.color = Color.white;
+						_imageRight.enabled = true;
+						Debug.Log($"[UI_StoryScene] 오른쪽 캐릭터 표시 성공: {rightCharacter}");
+					}
+					else
+					{
+						Debug.LogWarning($"[UI_StoryScene] 오른쪽 캐릭터 스탠딩 이미지 없음: {rightCharInfo} (character: {rightCharacter}, costumeType: '{costumeType}')");
+						// 이미지가 없으면 오른쪽 지움
+						if (_imageRight != null)
+						{
+							_imageRight.sprite = null;
+							_imageRight.color = new Color(1, 1, 1, 0);
+							_imageRight.enabled = false;
+						}
+					}
+				}
+				else
+				{
+					Debug.LogWarning($"[UI_StoryScene] 오른쪽 캐릭터 Enum 파싱 실패 - charName: '{charName}'");
+					// 파싱 실패 시 오른쪽 지움
+					if (_imageRight != null)
+					{
+						_imageRight.sprite = null;
+						_imageRight.color = new Color(1, 1, 1, 0);
+						_imageRight.enabled = false;
+					}
+				}
+			}
+			else
+			{
+				// RightChar와 Character가 모두 비어있으면 오른쪽 지움
+				if (_imageRight != null)
+				{
+					_imageRight.sprite = null;
+					_imageRight.color = new Color(1, 1, 1, 0);
+					_imageRight.enabled = false;
+				}
+			}
 		}
 
 		void ClearPortraits()
@@ -330,8 +497,19 @@ public class UI_StoryScene : UI_Scene
 			    characterName == "VocalM" || characterName == "DanceM")
 				return characterName;
 
+			// T나 S가 붙어있으면 제거 (의상 타입 정보 제거)
+			string cleanName = characterName;
+			if (characterName.Length > 0)
+			{
+				char lastChar = characterName[characterName.Length - 1];
+				if (lastChar == 'S' || lastChar == 's' || lastChar == 'T' || lastChar == 't')
+				{
+					cleanName = characterName.Substring(0, characterName.Length - 1);
+				}
+			}
+
 			// Define.Characters enum으로 파싱 시도
-			if (Enum.TryParse(characterName, true, out Define.Characters character))
+			if (Enum.TryParse(cleanName, true, out Define.Characters character))
 			{
 				// CharacterData에서 한글 이름 찾기
 				if (Managers.Data?.Characters != null)
