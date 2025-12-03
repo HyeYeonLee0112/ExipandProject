@@ -192,13 +192,25 @@ public class UI_StoryScene : UI_Scene
             yield return null;
         }
         
-        // 탈락 스토리인지 확인 (curID가 1이면 탈락 스토리)
-        bool isEliminationStory = Managers.Story.curID == 1 && Managers.Story.startID == 1;
+        // 탈락 스토리(1) 또는 데뷔/최종탈락 스토리(7001, 8001)인지 확인
+        int currentID = Managers.Story.curID;
+        bool isEliminationStory = currentID == 1 && Managers.Story.startID == 1;
+        bool isDebutOrFinalEliminationStory = currentID == 7001 || currentID == 8001;
         
         if (isEliminationStory)
         {
             // 탈락 스토리는 이미 StartEliminationStory()에서 설정되었으므로 그대로 사용
             Debug.Log($"[UI_StoryScene] 탈락 스토리 표시 - startID: {Managers.Story.startID}, curID: {Managers.Story.curID}");
+        }
+        else if (isDebutOrFinalEliminationStory)
+        {
+            // 데뷔 성공(7001) 또는 최종 탈락(8001) 스토리: 캐릭터 스토리만 사용 (공통 스토리 로드 안 함)
+            // 캐릭터 스토리 파일에서 해당 ID 로드
+            if (Managers.Game != null && Managers.Game.MainCharacter != null)
+            {
+                Managers.Story.LoadCharacterStoryForSpecificID(Managers.Game.MainCharacter.Name, currentID);
+            }
+            Debug.Log($"[UI_StoryScene] 데뷔/최종탈락 스토리 표시 - startID: {Managers.Story.startID}, curID: {Managers.Story.curID}");
         }
         else
         {
@@ -223,7 +235,9 @@ public class UI_StoryScene : UI_Scene
 
     void ShowCurrentStory()
     {
-        //Debug.Log("[UI_StoryScene] ShowCurrentStory 호출");
+        // 디버그: 현재 스토리 ID 로그
+        if (Managers.Story != null)
+            Debug.Log($"[UI_StoryScene] ShowCurrentStory 호출 - curID: {Managers.Story.curID}");
 
         // StoryManager가 초기화되었는지 확인
         if (Managers.Story == null)
@@ -570,6 +584,19 @@ public class UI_StoryScene : UI_Scene
 		// 로그 데이터 초기화 (스토리 종료 시)
 		if (Managers.Story != null)
 			Managers.Story.ClearHistory();
+		
+        // 데뷔 성공(7001) 또는 최종 탈락(8001) 스토리가 끝나면 바로 타이틀로
+        int currentID = Managers.Story != null ? Managers.Story.curID : -1;
+        bool isDebutOrFinalEliminationStory = currentID == 7001 || currentID == 8001;
+        
+        if (isDebutOrFinalEliminationStory)
+        {
+            Debug.Log($"[UI_StoryScene] 데뷔/최종탈락 스토리 종료 - 바로 타이틀로 이동");
+            Managers.UI.CloseSceneUI();
+            Managers.UI.ClosePopupUI();
+            Managers.UI.ShowSceneUI<UI_TitleScene>();
+            return;
+        }
 		
         // 스토리 라운드 증가 (온보딩 완료 여부와 관계없이)
         if (Managers.Game != null)

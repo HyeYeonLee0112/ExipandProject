@@ -8,9 +8,6 @@ public class DialogueData
     public int DialogueID;
     public string Character;   
     public string Dialogue;
-    public string Reaction;
-    public string Effect;
-    public string IsEnding;
     public string Background;
     
     // 양쪽 캐릭터 표시

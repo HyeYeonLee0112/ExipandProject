@@ -20,7 +20,7 @@ public class RankManager
         "Jian","Choha","Yeonwoo","Seungyeon","Chahyun","Heena","Eunseo","Yesol","Gyeonghyeon"
     };
 
-    // 아이콘이 있는 캐릭터들 (25등 안에만 배정)
+    // 아이콘이 있는 캐릭터들 (20등 안에만 배정)
     private static readonly HashSet<string> IconCharacterNamesKR = new HashSet<string>
     {
         "초하","지안","연우","승연","차현","희나"
@@ -66,9 +66,7 @@ public class RankManager
         return Managers.Data.Valance.StageCut[cutIndex];
     }
 
-    /// <summary>
-    /// 순위 데이터 생성
-    /// </summary>
+    // 순위 데이터 생성
     public List<RankingEntry> CreateDummyRankingData()
     {
         if (Managers.Data != null)
@@ -187,8 +185,15 @@ public class RankManager
         
         if (playerEntry != null)
         {
+            // 강제설정이 있으면 스테이지컷 체크 무시하고 무조건 설정한 순위 사용
+            if (forcePlayerRank && targetPlayerRank > 0 && targetPlayerRank <= 66)
+            {
+                playerFinalRank = targetPlayerRank;
+                playerIsEliminated = playerFinalRank > survivalCount;
+                Debug.Log($"[RankManager] 디버깅: 플레이어 순위를 {targetPlayerRank}위로 강제 설정했습니다. (탈락: {playerIsEliminated})");
+            }
             // 플레이어가 스테이지컷을 못 넘으면 탈락 순위 범위 내에서 랜덤 배정
-            if (stageCut > 0 && playerEntry.benefit < stageCut)
+            else if (stageCut > 0 && playerEntry.benefit < stageCut)
             {
                 playerIsEliminated = true;
                 // 탈락 순위 범위: survivalCount+1 ~ 66
@@ -255,18 +260,26 @@ public class RankManager
                         }
                         tempList[playerIndex] = playerEntry;
                         tempList.Sort((a, b) => b.benefit.CompareTo(a.benefit));
+                        
+                        // 강제설정이 적용되었으므로 바로 순위 설정
+                        playerFinalRank = targetPlayerRank;
+                        playerIsEliminated = playerFinalRank > survivalCount;
                         Debug.Log($"[RankManager] 디버깅: 플레이어 순위를 {targetPlayerRank}위로 강제 설정했습니다.");
+
                     }
                 }
                 
-                // 플레이어 순위 찾기 (베네핏 기준)
-                for (int i = 0; i < tempList.Count; i++)
+                // 강제설정이 적용되지 않은 경우에만 베네핏 기준으로 순위 찾기
+                if (!forcePlayerRank || playerFinalRank <= 0)
                 {
-                    if (tempList[i].isPlayer)
+                    for (int i = 0; i < tempList.Count; i++)
                     {
-                        playerFinalRank = i + 1;
-                        playerIsEliminated = playerFinalRank > survivalCount;
-                        break;
+                        if (tempList[i].isPlayer)
+                        {
+                            playerFinalRank = i + 1;
+                            playerIsEliminated = playerFinalRank > survivalCount;
+                            break;
+                        }
                     }
                 }
             }
@@ -274,6 +287,7 @@ public class RankManager
         
         // NPC들을 랜덤으로 섞기 (Fisher-Yates 셔플 알고리즘)
         // 주의: 아이콘 캐릭터들은 셔플 후에 다시 조정됨
+        // 강제설정이 있으면 플레이어 순위가 이미 결정되었으므로 셔플만 수행
         for (int i = npcList.Count - 1; i > 0; i--)
         {
             int j = UnityEngine.Random.Range(0, i + 1);
@@ -283,6 +297,7 @@ public class RankManager
         }
         
         // 랜덤 셔플 후 아이콘 캐릭터들을 25등 안으로 다시 조정 (플레이어 순위 조정 직전)
+        // 강제설정이 있으면 플레이어 순위는 이미 결정되었으므로 아이콘 캐릭터 조정만 수행
         if (guaranteedInfos.Count > 0)
         {
             AdjustGuaranteedTopCharacters(npcList, guaranteedInfos);
@@ -485,6 +500,7 @@ public class RankManager
         // 최종 리스트 생성: 1위부터 66위까지 모든 순위를 채워야 함
         List<RankingEntry> finalList = new List<RankingEntry>();
         Dictionary<int, RankingEntry> rankMap = new Dictionary<int, RankingEntry>();
+        List<RankingEntry> duplicateEntries = new List<RankingEntry>(); // 중복 발생 시 남는 엔트리들
         
         // 생존자 추가 (중복 체크)
         foreach (var entry in survivors)
@@ -495,7 +511,8 @@ public class RankManager
             }
             else
             {
-                Debug.LogWarning($"[RankManager] 순위 {entry.rank}위가 중복됩니다! (캐릭터: {entry.characterName})");
+                Debug.LogWarning($"[RankManager] 순위 {entry.rank}위가 중복됩니다! (캐릭터: {entry.characterName}) - 중복 엔트리는 나중에 빈 순위를 채우는 데 사용됩니다.");
+                duplicateEntries.Add(entry);
             }
         }
         
@@ -508,7 +525,8 @@ public class RankManager
             }
             else
             {
-                Debug.LogWarning($"[RankManager] 순위 {entry.rank}위가 중복됩니다! (캐릭터: {entry.characterName})");
+                Debug.LogWarning($"[RankManager] 순위 {entry.rank}위가 중복됩니다! (캐릭터: {entry.characterName}) - 중복 엔트리는 나중에 빈 순위를 채우는 데 사용됩니다.");
+                duplicateEntries.Add(entry);
             }
         }
         
@@ -521,7 +539,31 @@ public class RankManager
             }
             else
             {
-                Debug.LogWarning($"[RankManager] 순위 {rank}위가 비어있습니다!");
+                // 빈 순위가 있으면, 중복 엔트리 중 하나를 데려와서 빈자리를 채움
+                if (duplicateEntries.Count > 0)
+                {
+                    var src = duplicateEntries[duplicateEntries.Count - 1];
+                    duplicateEntries.RemoveAt(duplicateEntries.Count - 1);
+
+                    bool isEliminatedFixed = rank > survivalCount;
+                    var fixedEntry = new RankingEntry(
+                        rank: rank,
+                        characterID: src.characterID,
+                        characterName: src.characterName,
+                        benefit: src.benefit,
+                        isPlayer: src.isPlayer,
+                        isEliminated: isEliminatedFixed
+                    );
+
+                    finalList.Add(fixedEntry);
+                    rankMap[rank] = fixedEntry;
+
+                    Debug.LogWarning($"[RankManager] 순위 {rank}위가 비어있어 중복 엔트리로 채웠습니다. (캐릭터: {fixedEntry.characterName})");
+                }
+                else
+                {
+                    Debug.LogWarning($"[RankManager] 순위 {rank}위가 비어있습니다!");
+                }
             }
         }
 
@@ -545,9 +587,9 @@ public class RankManager
         return finalList;
     }
 
-    /// <summary>
-    /// 플레이어 전용 순위 엔트리 생성
-    /// </summary>
+
+    //플레이어 전용 순위 엔트리 생성
+
     public RankingEntry CreatePlayerOnlyRankingEntry()
     {
         if (Managers.Game.MainCharacter == null)
@@ -576,16 +618,12 @@ public class RankManager
     private int CalculatePlayerBenefitForRanking()
     {
         //플레이어 베네핏 산출 로직 (능력치/스테이지/훈련 반영)
-        // 임시: 플레이어 순위를 디버그 옵션으로 직접 조정하므로 현재 베네핏 값 사용
         if (Managers.Game == null)
             return 100;
 
         return Managers.Game.CurBenefit;
     }
 
-    /// <summary>
-    /// 플레이어가 탈락했는지 확인
-    /// </summary>
     public bool IsPlayerEliminated()
     {
         if (Managers.Game == null || Managers.Game.MainCharacter == null)
@@ -603,9 +641,6 @@ public class RankManager
     }
 
 
-    /// <summary>
-    /// 랭킹에 표시될 캐릭터 정보 목록 가져오기
-    /// </summary>
     private List<RankingCharacterInfo> GetRankingCharacters()
     {
         // RankingData에서 로드한 목록이 있으면 사용, 없으면 모든 캐릭터 정보 생성
@@ -635,9 +670,7 @@ public class RankManager
         return allCharacters;
     }
 
-    /// <summary>
-    /// 캐릭터 이름으로 캐릭터 데이터 찾기
-    /// </summary>
+
     private _CharacterData FindCharacterByName(string characterName)
     {
         if (Managers.Data.Characters == null)
@@ -656,6 +689,38 @@ public class RankManager
 
     bool IsGuaranteedTopCharacter(_CharacterData charData, RankingCharacterInfo charInfo)
     {
+        // 스테이지에 따라 보장 대상에서 제외할 캐릭터 (은서/예슬/경현은 최종 데뷔 스테이지에서는 보장하지 않음)
+        int stage = Managers.Game != null ? Managers.Game.Stage : 0;
+        bool limitExtraGuarantee = stage >= 5; // 5스테이지(최종)부터만 제한
+
+        string nameKR = null;
+        string nameEN = null;
+
+        if (charData != null)
+        {
+            nameKR = charData.NameKR;
+            nameEN = charData.Name;
+        }
+        else if (charInfo != null)
+        {
+            nameKR = charInfo.nameKR;
+            nameEN = charInfo.name;
+        }
+
+        if (limitExtraGuarantee)
+        {
+            // 최종 스테이지에서는 은서/예슬/경현(및 영문 표기)을 보장 목록에서 제외
+            if (!string.IsNullOrEmpty(nameKR) &&
+                (nameKR == "은서" || nameKR == "예슬" || nameKR == "경현"))
+                return false;
+
+            if (!string.IsNullOrEmpty(nameEN) &&
+                (string.Equals(nameEN, "Eunseo", StringComparison.OrdinalIgnoreCase) ||
+                 string.Equals(nameEN, "Yesol", StringComparison.OrdinalIgnoreCase) ||
+                 string.Equals(nameEN, "Gyeonghyeon", StringComparison.OrdinalIgnoreCase)))
+                return false;
+        }
+
         if (charData != null)
         {
             if (!string.IsNullOrEmpty(charData.NameKR) && GuaranteedTopNamesKR.Contains(charData.NameKR))
@@ -729,8 +794,18 @@ public class RankManager
         if (dummyList == null || dummyList.Count == 0 || infos == null || infos.Count == 0)
             return;
 
-        // 아이콘이 있는 캐릭터들은 25등 안에서만 나오도록 제한 (플레이어 제외)
-        int maxTargetRank = Mathf.Min(25, dummyList.Count);
+        // 스테이지별 보장 캐릭터 상한 순위 (플레이어 제외)
+        // - 기본: 20위 이내
+        // - 3스테이지: 20위 이내
+        // - 4스테이지: 15위 이내
+        // - 5스테이지(최종 데뷔): 6위 이내
+        int stage = Managers.Game != null ? Managers.Game.Stage : 0;
+        int stageMaxRank = 20;
+        if (stage == 3) stageMaxRank = 20;
+        else if (stage == 4) stageMaxRank = 15;
+        else if (stage >= 5) stageMaxRank = 6;
+
+        int maxTargetRank = Mathf.Min(stageMaxRank, dummyList.Count);
         if (maxTargetRank <= 0)
             return;
 
@@ -805,17 +880,15 @@ public class RankManager
         return -1;
     }
 
-    /// <summary>
-    /// 아이콘 캐릭터들을 25등 안에 배정하는 공통 메서드
-    /// </summary>
+
     void AssignIconCharactersToTop25(List<RankingEntry> iconCharacters, Dictionary<int, RankingEntry> rankAssignments, 
         HashSet<int> usedRanks, int playerFinalRank, int survivalCount, ref int iconIndex)
     {
-        const int MAX_RANK = 25;
+        const int MAX_RANK = 20;
         
         for (int i = 0; i < iconCharacters.Count && iconIndex < iconCharacters.Count; i++)
         {
-            // 25등 안에서 사용 가능한 순위 찾기
+            // 20등 안에서 사용 가능한 순위 찾기
             List<int> availableRanks = new List<int>();
             
             if (playerFinalRank > 0)
@@ -861,9 +934,7 @@ public class RankManager
         }
     }
 
-    /// <summary>
-    /// 남은 아이콘 캐릭터들을 배정하는 공통 메서드
-    /// </summary>
+
     void AssignRemainingIconCharacters(List<RankingEntry> iconCharacters, Dictionary<int, RankingEntry> rankAssignments, 
         int survivalCount, int iconIndex)
     {
@@ -888,9 +959,7 @@ public class RankManager
         }
     }
 
-    /// <summary>
-    /// 남은 일반 NPC를 배정하는 공통 메서드
-    /// </summary>
+
     void AssignRemainingNormalNPCs(List<RankingEntry> normalNPCs, Dictionary<int, RankingEntry> rankAssignments, 
         int survivalCount, ref int normalNPCIndex)
     {
@@ -912,15 +981,20 @@ public class RankManager
         }
     }
 
-    /// <summary>
-    /// 최종 리스트에서 아이콘 캐릭터들이 25등 안에 있도록 조정
-    /// </summary>
+    // 최종 리스트에서 아이콘 / 보장 캐릭터들이 상위 N등 안에 있도록 조정
+    // (스테이지별 상한: 기본 20위, 3스테이지 20위, 4스테이지 15위, 5스테이지 6위)
     void AdjustFinalListIconCharacters(List<RankingEntry> finalList, List<GuaranteedEntryInfo> infos)
     {
         if (finalList == null || finalList.Count == 0 || infos == null || infos.Count == 0)
             return;
 
-        const int MAX_RANK = 25;
+        int stage = Managers.Game != null ? Managers.Game.Stage : 0;
+        int MAX_RANK = 20;
+        if (stage == 3) MAX_RANK = 20;
+        else if (stage == 4) MAX_RANK = 15;
+        else if (stage >= 5) MAX_RANK = 6;
+
+        int survivalCount = GetSurvivalCountForStage(stage);
 
         // 이미 배정된 순위를 추적 (아이콘 캐릭터들끼리 중복 방지)
         HashSet<int> usedRanks = new HashSet<int>();
@@ -980,15 +1054,34 @@ public class RankManager
             // 현재 순위 확인
             int currentRank = iconEntry.rank;
 
-            // 25등 밖에 있으면 25등 안으로 이동
+            // 상한(MAX_RANK) 밖에 있으면 MAX_RANK 안으로 이동
             if (currentRank > MAX_RANK)
             {
                 // 사용 가능한 순위 목록 생성 (플레이어가 아니고 이미 사용되지 않은 순위)
                 List<int> availableRanks = new List<int>();
-                for (int rank = 1; rank <= MAX_RANK && rank <= finalList.Count; rank++)
+                for (int rank = 1; rank <= MAX_RANK; rank++)
                 {
-                    int idx = rank - 1;
-                    if (idx >= 0 && idx < finalList.Count && !finalList[idx].isPlayer && !usedRanks.Contains(rank))
+                    // finalList에서 해당 rank를 가진 엔트리 찾기
+                    bool rankExists = false;
+                    bool isPlayerOrUsed = usedRanks.Contains(rank);
+                    
+                    if (!isPlayerOrUsed)
+                    {
+                        foreach (var entry in finalList)
+                        {
+                            if (entry.rank == rank)
+                            {
+                                if (entry.isPlayer)
+                                {
+                                    isPlayerOrUsed = true;
+                                }
+                                rankExists = true;
+                                break;
+                            }
+                        }
+                    }
+                    
+                    if (rankExists && !isPlayerOrUsed)
                     {
                         availableRanks.Add(rank);
                     }
@@ -1001,21 +1094,34 @@ public class RankManager
                 // 사용 가능한 순위 중 랜덤 선택
                 int targetRank = availableRanks[UnityEngine.Random.Range(0, availableRanks.Count)];
                 usedRanks.Add(targetRank); // 사용된 순위로 표시
-                int targetIndex = targetRank - 1;
+                
+                // finalList에서 targetRank를 가진 엔트리 찾기
+                int targetIndex = -1;
+                for (int i = 0; i < finalList.Count; i++)
+                {
+                    if (finalList[i].rank == targetRank)
+                    {
+                        targetIndex = i;
+                        break;
+                    }
+                }
 
                 if (targetIndex >= 0 && targetIndex < finalList.Count)
                 {
                     // 순위 교환
                     RankingEntry targetEntry = finalList[targetIndex];
                     
-                    // 순위만 교환
+                    // 새 순위 기준으로 탈락 여부 재계산
+                    bool iconEliminated = survivalCount > 0 ? targetRank > survivalCount : iconEntry.isEliminated;
+                    bool targetEliminated = survivalCount > 0 ? currentRank > survivalCount : targetEntry.isEliminated;
+
                     finalList[iconIndex] = new RankingEntry(
                         rank: targetRank,
                         characterID: iconEntry.characterID,
                         characterName: iconEntry.characterName,
                         benefit: iconEntry.benefit,
                         isPlayer: iconEntry.isPlayer,
-                        isEliminated: iconEntry.isEliminated
+                        isEliminated: iconEliminated
                     );
 
                     finalList[targetIndex] = new RankingEntry(
@@ -1024,7 +1130,7 @@ public class RankManager
                         characterName: targetEntry.characterName,
                         benefit: targetEntry.benefit,
                         isPlayer: targetEntry.isPlayer,
-                        isEliminated: targetEntry.isEliminated
+                        isEliminated: targetEliminated
                     );
                 }
             }
@@ -1033,6 +1139,13 @@ public class RankManager
                 // 이미 25등 안에 있으면 사용된 순위로 표시
                 usedRanks.Add(currentRank);
             }
+        }
+
+        // 파이널 스테이지(5)에서는 핵심 아이콘 6명(지안/초하/연우/승연/차현/희나)이
+        // 반드시 1~6위 안에 들어가도록 한 번 더 강제 정렬
+        if (stage >= 5)
+        {
+            ForceCoreIconDebutTop6(finalList, survivalCount);
         }
 
         // rank 순으로 다시 정렬
@@ -1074,5 +1187,103 @@ public class RankManager
         }
 
         eliminatedEntries.Add(newEntry);
+    }
+
+    void ForceCoreIconDebutTop6(List<RankingEntry> finalList, int survivalCount)
+    {
+        if (finalList == null || finalList.Count == 0)
+            return;
+
+        // 파이널이 아니면 실행하지 않음
+        int stage = Managers.Game != null ? Managers.Game.Stage : 0;
+        if (stage < 5)
+            return;
+
+        // 핵심 아이콘 캐릭터: IconCharacterNamesKR/EN 기준으로 판별 (데이터 이름 오차 대비)
+        List<int> coreIndices = new List<int>();
+        for (int i = 0; i < finalList.Count; i++)
+        {
+            var e = finalList[i];
+            if (e.isPlayer)
+                continue;
+
+            if (IsIconCharacter(e))
+                coreIndices.Add(i);
+        }
+
+        if (coreIndices.Count == 0)
+            return;
+
+        // 목표 순위: 1~6 (핵심 아이콘 수만큼만 사용)
+        int maxCore = Mathf.Min(coreIndices.Count, 6);
+        for (int idx = 0; idx < maxCore; idx++)
+        {
+            int targetRank = idx + 1; // 1~6
+
+            int coreIndex = coreIndices[idx];
+            if (coreIndex < 0 || coreIndex >= finalList.Count)
+                continue;
+
+            var coreEntry = finalList[coreIndex];
+
+            // 이미 원하는 순위면 탈락 여부만 보정
+            if (coreEntry.rank == targetRank)
+            {
+                bool coreEliminated = survivalCount > 0 ? targetRank > survivalCount : coreEntry.isEliminated;
+                finalList[coreIndex] = new RankingEntry(
+                    rank: targetRank,
+                    characterID: coreEntry.characterID,
+                    characterName: coreEntry.characterName,
+                    benefit: coreEntry.benefit,
+                    isPlayer: coreEntry.isPlayer,
+                    isEliminated: coreEliminated
+                );
+                continue;
+            }
+
+            // targetRank 에 있는 엔트리 찾기
+            int targetIndex = -1;
+            for (int i = 0; i < finalList.Count; i++)
+            {
+                if (finalList[i].rank == targetRank)
+                {
+                    targetIndex = i;
+                    break;
+                }
+            }
+
+            if (targetIndex < 0 || targetIndex >= finalList.Count)
+                continue;
+
+            var targetEntry = finalList[targetIndex];
+
+            // 플레이어 순위는 건드리지 않음
+            if (targetEntry.isPlayer)
+                continue;
+
+            int currentRank = coreEntry.rank;
+
+            bool coreEliminated2 = survivalCount > 0 ? targetRank > survivalCount : coreEntry.isEliminated;
+            bool targetEliminated2 = survivalCount > 0 ? currentRank > survivalCount : targetEntry.isEliminated;
+
+            // 핵심 아이콘을 targetRank 로 올리고, 기존 엔트리는 내려보냄
+            finalList[coreIndex] = new RankingEntry(
+                rank: targetRank,
+                characterID: coreEntry.characterID,
+                characterName: coreEntry.characterName,
+                benefit: coreEntry.benefit,
+                isPlayer: coreEntry.isPlayer,
+                isEliminated: coreEliminated2
+            );
+
+            finalList[targetIndex] = new RankingEntry(
+                rank: currentRank,
+                characterID: targetEntry.characterID,
+                characterName: targetEntry.characterName,
+                benefit: targetEntry.benefit,
+                isPlayer: targetEntry.isPlayer,
+                isEliminated: targetEliminated2
+            );
+        }
     }
 }
