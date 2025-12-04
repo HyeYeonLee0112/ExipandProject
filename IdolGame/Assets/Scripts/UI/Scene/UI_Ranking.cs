@@ -341,6 +341,8 @@ public class UI_Ranking : UI_Scene
                     "Choha", "Jian", "Yeonwoo", "Seungyeon", "Chahyun", "Heena"
                 };
 
+                bool hasIcon = false;
+
                 // 캐릭터 데이터가 있고 해당 캐릭터인 경우에만 아이콘 로드
                 if (charData != null)
                 {
@@ -359,6 +361,7 @@ public class UI_Ranking : UI_Scene
                             if (characterIcon != null)
                             {
                                 characterImage.sprite = characterIcon;
+                                hasIcon = true;
                             }
                         }
                         catch
@@ -366,6 +369,12 @@ public class UI_Ranking : UI_Scene
                             // 에러 발생 시 기본 상태로
                         }
                     }
+                }
+
+                // 아이콘이 없는 경우 스프라이트를 null로 설정하여 이전 아이콘이 남지 않도록 함
+                if (!hasIcon)
+                {
+                    characterImage.sprite = null;
                 }
 
                 // 아이콘 스프라이트는 그대로 두고, 탈락 여부에 따라 색상(밝기)만 조절

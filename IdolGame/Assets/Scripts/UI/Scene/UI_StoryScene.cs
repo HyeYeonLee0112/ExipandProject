@@ -585,13 +585,21 @@ public class UI_StoryScene : UI_Scene
 		if (Managers.Story != null)
 			Managers.Story.ClearHistory();
 		
-        // 데뷔 성공(7001) 또는 최종 탈락(8001) 스토리가 끝나면 바로 타이틀로
+        // 탈락 스토리(1), 데뷔 성공(7001), 최종 탈락(8001) 스토리가 끝나면 바로 타이틀로
         int currentID = Managers.Story != null ? Managers.Story.curID : -1;
+        bool isEliminationStory = Managers.Story != null && Managers.Story.IsEliminationStory; // 탈락 스토리 모드 확인
         bool isDebutOrFinalEliminationStory = currentID == 7001 || currentID == 8001;
         
-        if (isDebutOrFinalEliminationStory)
+        if (isEliminationStory || isDebutOrFinalEliminationStory)
         {
-            Debug.Log($"[UI_StoryScene] 데뷔/최종탈락 스토리 종료 - 바로 타이틀로 이동");
+            if (isEliminationStory)
+            {
+                Debug.Log($"[UI_StoryScene] 중간 탈락 스토리 종료 - 바로 타이틀로 이동 (curID: {currentID})");
+            }
+            else
+            {
+                Debug.Log($"[UI_StoryScene] 데뷔/최종탈락 스토리 종료 - 바로 타이틀로 이동");
+            }
             Managers.UI.CloseSceneUI();
             Managers.UI.ClosePopupUI();
             Managers.UI.ShowSceneUI<UI_TitleScene>();

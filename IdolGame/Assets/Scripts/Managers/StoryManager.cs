@@ -9,6 +9,9 @@ public class StoryManager
     public int curID;
     private int _lastID;
     private bool _isEliminationStory = false;
+    
+    // 탈락 스토리 모드 여부 확인용 프로퍼티
+    public bool IsEliminationStory => _isEliminationStory;
 
     private int lastID
     {
@@ -459,6 +462,22 @@ public class StoryManager
     // 스토리가 끝나면 false 반환 (공통→캐릭터 전환 지원)
     public bool NextLine()
     {
+        // 탈락 스토리 모드일 때는 공통 스토리 전환 로직을 건너뛰고 바로 다음 대사로 진행
+        if (_isEliminationStory)
+        {
+            ++curID;
+            Debug.Log($"[StoryManager] NextLine() - 탈락 스토리 모드, curID 증가: {curID}");
+            
+            // 탈락 스토리 끝 체크
+            if (didStoryEnd == true)
+            {
+                Debug.LogWarning($"탈락 스토리 끝 : {curID}");
+                return false;
+            }
+            
+            return true;
+        }
+        
         int round = Managers.Game != null ? Managers.Game.StoryStage : 1;
         
         // 2회차 이상이고 아직 캐릭터 파트로 전환하지 않았고 캐릭터가 선택되어 있다면
