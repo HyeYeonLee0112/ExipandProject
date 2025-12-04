@@ -30,7 +30,6 @@ public class Managers : MonoBehaviour
     #endregion
 
     [Header("부분 스킵")]
-    public bool 인트로_스킵; //인트로(스타트씬+캐릭터 선택) 생략
     public bool 훈련_화면_클릭_스킵 = true; //트레이닝 개별 클릭 생략
 
     [Header("스케쥴")]
