@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 using TMPro;
+using UnityEngine.UI;
 using UnityEngine.EventSystems;
 
 public class UI_RGResult : UI_Scene
@@ -19,8 +20,17 @@ public class UI_RGResult : UI_Scene
 
     }
 
-    enum Object
+    enum Imgs
     {
+
+        ConceptPhotoImage
+
+    }
+    
+    enum Panels
+    {
+        GameResult,
+        ConceptPhoto,
         NextPanel
     }
     #endregion
@@ -29,16 +39,22 @@ public class UI_RGResult : UI_Scene
     {
 
         Bind<TextMeshProUGUI>(typeof(Texts));
-        Bind<GameObject>(typeof(Object));
+        Bind<Image>(typeof(Imgs));
+        Bind<GameObject>(typeof(Panels));
         AddUIEvent(
-            GetObject((int)Object.NextPanel).gameObject,
+            GetObject((int)Panels.NextPanel).gameObject,
                 (PointerEventData e) =>
                 {
+                    if( 
+                    Managers.Game.MainCharacter.Concept == GameScene.Song.Concept &&
+                    GetObject((int)Panels.ConceptPhoto).gameObject.activeSelf == false)
+                    {
+                        GetObject((int)Panels.GameResult).gameObject.SetActive(false);
+                        GetObject((int)Panels.ConceptPhoto).gameObject.SetActive(true);
 
-                    if (Managers.Instance.리듬게임_테스트 == true)
-                        return;
-
-                    Managers.Game.RoutineExcute();
+                    }
+                    else
+                        Managers.Game.RoutineExcute();
                 }
             );
 
@@ -54,8 +70,14 @@ public class UI_RGResult : UI_Scene
 
         Get<TextMeshProUGUI>((int)Texts.CommentTxt).text = getReactionText();
 
+        GetImage((int)Imgs.ConceptPhotoImage).sprite
+            = Managers.Resource.LoadSprite($"Ilustrates/ConceptPhoto/{Managers.Game.MainCharacter.Name}");
+
+        GetObject((int)Panels.ConceptPhoto).gameObject.SetActive(false);
+
         Debug.Log($"현재 베네핏 {Managers.Game.CurBenefit}\n" +
             $"1차 탈락컷:{Managers.Data.Valance.StageCut[Managers.Game.Stage]}");
+
         return true;
     }
 
