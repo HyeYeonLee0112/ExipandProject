@@ -29,9 +29,7 @@ public class Managers : MonoBehaviour
 
     #endregion
 
-    #region 디버깅 모드 관리
     [Header("부분 스킵")]
-    public bool 인트로_스킵; //인트로(스타트씬+캐릭터 선택) 생략
     public bool 훈련_화면_클릭_스킵 = true; //트레이닝 개별 클릭 생략
 
     [Header("스케쥴")]
@@ -45,7 +43,11 @@ public class Managers : MonoBehaviour
     [Header("주인공")]
     public bool 주인공_테스트 = false;
     public Define.Characters 캐릭터 = Define.Characters.Jian;
-    #endregion
+
+    [Header("플레이어 순위")]
+    public bool 플레이어_순위_강제설정 = false; //플레이어 순위를 강제로 설정할지 여부
+    [Range(1, 66)]
+    public int 플레이어_순위_값 = 1; //1위~66위
 
     static Action init;
     public static string savePath;

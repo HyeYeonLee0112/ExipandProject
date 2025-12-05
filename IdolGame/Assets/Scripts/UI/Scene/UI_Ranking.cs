@@ -174,19 +174,34 @@ public class UI_Ranking : UI_Scene
     /// </summary>
     void InitializeRankingUI()
     {
+        // 현재 스테이지 확인
+        int currentStage = Managers.Game != null ? Managers.Game.Stage : 0;
+        bool isFinalStage = currentStage >= 5; // 마지막 스테이지(데뷔) 확인
+
         // 스테이지 텍스트 표시
         if (GetText((int)Texts.StageText) != null)
         {
-            GetText((int)Texts.StageText).text = $"{Managers.Game.Stage}차 경연 순위";
+            if (isFinalStage)
+                GetText((int)Texts.StageText).text = "최종 데뷔";
+            else
+                GetText((int)Texts.StageText).text = $"{currentStage + 1}차 경연 순위";
         }
 
         if (GetText((int)Texts.RankingTitleText) != null)
         {
-            GetText((int)Texts.RankingTitleText).text = "순위";
+            GetText((int)Texts.RankingTitleText).text = isFinalStage ? "데뷔" : "순위";
         }
 
         // RankManager에서 순위 생성 (rank 1이 앞에 오는 내림차순 구조)
         _allEntries = Managers.Rank.CreateDummyRankingData();
+
+        // 마지막 스테이지(데뷔)일 때는 바로 데뷔 트랜스폼만 표시
+        if (isFinalStage)
+        {
+            _showingDebut = true;
+            ShowDebutTop6();
+            return;
+        }
 
         // OtherTransform에서는 끝에서부터 15명씩 보여주고, 마지막 6명은 DebutTransform에 표시
         // 마지막 순위(최하위)부터 표시하기 위해 끝 인덱스부터 시작
@@ -245,6 +260,13 @@ public class UI_Ranking : UI_Scene
         if (Managers.Data != null && Managers.Data.Characters != null && Managers.Data.Characters.ContainsKey(entry.characterID))
             charData = Managers.Data.Characters[entry.characterID];
 
+        // 탈락 여부에 따른 회색 처리
+        bool isEliminated = entry.isEliminated;
+        Color nameColor = entry.isPlayer
+            ? (ColorUtility.TryParseHtmlString("#9520b6", out var c) ? c : new Color(149f / 255f, 32f / 255f, 182f / 255f, 1f))
+            : Color.black;
+        Color eliminatedColor = Color.gray; // 탈락 시 회색
+
         // 순위 번호 표시: CharacterRank -> Text (TMP)
         GameObject rankObj = Util.FindChild(itemObj, "CharacterRank", true);
         if (rankObj != null)
@@ -253,6 +275,7 @@ public class UI_Ranking : UI_Scene
             if (rankText != null)
             {
                 rankText.text = $"{entry.rank}위";
+                rankText.color = isEliminated ? eliminatedColor : Color.black;
                 rankObj.SetActive(true);
             }
         }
@@ -272,11 +295,15 @@ public class UI_Ranking : UI_Scene
             {
                 nameText.text = entry.characterName;
                 nameText.gameObject.SetActive(true);
-                nameText.color = entry.isPlayer
-                    ? (ColorUtility.TryParseHtmlString("#9520b6", out var c) ? c : new Color(149f / 255f, 32f / 255f, 182f / 255f, 1f))
-                    : Color.black;
+                nameText.color = isEliminated ? eliminatedColor : nameColor;
             }
         }
+
+        // 전체 오브젝트 회색 처리 (CanvasGroup이나 Image의 alpha 조정)
+        CanvasGroup canvasGroup = itemObj.GetComponent<CanvasGroup>();
+        if (canvasGroup == null)
+            canvasGroup = itemObj.AddComponent<CanvasGroup>();
+        canvasGroup.alpha = isEliminated ? 0.5f : 1.0f; // 탈락 시 반투명 처리
 
         // 캐릭터 아이콘 표시: CharacterIcon -> Image
         //GameObject iconObj = Util.FindChild(itemObj, "CharacterIcon", true);
@@ -321,13 +348,36 @@ public class UI_Ranking : UI_Scene
     // 스킵 버튼용: 다음 루틴 강제 진행
     public void OnClickSkip(PointerEventData e)
     {
-        Managers.Game.RoutineExcute();
+        CheckPlayerEliminationAndProceed();
     }
 
     // 아무데나 클릭 시 다음 페이지
     private void OnClickNextPage(PointerEventData e)
     {
         ShowNextPage();
+    }
+
+    /// <summary>
+    /// 플레이어 탈락 확인 후 다음 진행 (탈락했으면 스토리씬, 아니면 루틴 진행)
+    /// </summary>
+    private void CheckPlayerEliminationAndProceed()
+    {
+        // 플레이어 탈락 확인
+        bool isPlayerEliminated = Managers.Rank.IsPlayerEliminated();
+        if (isPlayerEliminated)
+        {
+            Debug.Log("[UI_Ranking] 플레이어가 탈락했습니다. 탈락 스토리를 표시합니다.");
+            // 탈락 스토리 시작 (스토리 ID 1부터)
+            Managers.Story.StartEliminationStory();
+            // 스토리씬 표시
+            Managers.UI.CloseSceneUI();
+            Managers.UI.ShowSceneUI<UI_StoryScene>();
+        }
+        else
+        {
+            // 탈락하지 않았으면 정상적으로 루틴 진행
+            Managers.Game.RoutineExcute();
+        }
     }
 
     // 페이지 전환 로직: 끝 순위부터 15명씩 OtherTransform에, 마지막 6명 DebutTransform에
@@ -339,7 +389,7 @@ public class UI_Ranking : UI_Scene
         // 이미 데뷔 페이지를 보여줬으면 다음 루틴으로
         if (_showingDebut)
         {
-            Managers.Game.RoutineExcute();
+            CheckPlayerEliminationAndProceed();
             return;
         }
 
@@ -356,8 +406,15 @@ public class UI_Ranking : UI_Scene
         int start = _nextExclusiveIndex - take;           // 포함
         int endExclusive = _nextExclusiveIndex;           // 미포함
 
-        // 페이지 내에서 rank 오름차순으로 배치
-        List<RankingEntry> page = _allEntries.GetRange(start, take);
+        // 페이지 내에서 rank 오름차순으로 배치 (탈락된 캐릭터도 포함, 회색으로 표시됨)
+        List<RankingEntry> page = new List<RankingEntry>();
+        for (int i = start; i < endExclusive; i++)
+        {
+            if (i < _allEntries.Count)
+            {
+                page.Add(_allEntries[i]);
+            }
+        }
         page.Sort((a, b) => a.rank.CompareTo(b.rank));
 
         // 컨테이너 활성/비활성 상태 (바인딩 우선 사용)
@@ -403,8 +460,12 @@ public class UI_Ranking : UI_Scene
             return;
         }
 
-        // 상위 6명 (rank 1~6)을 rank 오름차순으로 DebutTransform에 표시
-        List<RankingEntry> top6 = _allEntries.GetRange(0, Mathf.Min(FINAL_DEBUT_COUNT, _allEntries.Count));
+        // 상위 6명 (rank 1~6)을 rank 오름차순으로 DebutTransform에 표시 (탈락자도 포함)
+        List<RankingEntry> top6 = new List<RankingEntry>();
+        for (int i = 0; i < _allEntries.Count && top6.Count < FINAL_DEBUT_COUNT; i++)
+        {
+            top6.Add(_allEntries[i]);
+        }
         top6.Sort((a, b) => a.rank.CompareTo(b.rank));
 
         for (int i = 0; i < debutObjects.Count; i++)

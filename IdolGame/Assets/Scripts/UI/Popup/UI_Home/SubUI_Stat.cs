@@ -43,6 +43,11 @@ public class SubUI_Stat : UI_Popup
     {
         ExitButton
     }
+    enum Imgs
+    {
+        ProfileImg
+    }
+
     #endregion
 
 
@@ -54,6 +59,7 @@ public class SubUI_Stat : UI_Popup
         Bind<Button>(typeof(Btns));
         Bind<Slider>(typeof(Sliders));
         Bind<TextMeshProUGUI>(typeof(Texts));
+        Bind<Image>(typeof(Imgs));
             
         AddUIEvent(GetButton((int)Btns.ExitButton).gameObject, GoToHome);
 
@@ -62,13 +68,6 @@ public class SubUI_Stat : UI_Popup
         return true;
     }
 
-    /*
-        //활성화될때마다 시행됨
-        private void OnEnable()
-        {
-            Reset();
-        }
-    */
     void GoToHome(PointerEventData e)
     {
         UI_Home home = FindObjectOfType<UI_Home>();
@@ -95,6 +94,11 @@ public class SubUI_Stat : UI_Popup
         GetText((int)Texts.Name_Text).text = Managers.Game.MainCharacter.NameKR;
         GetText((int)Texts.Stat1_Text).text = Managers.Game.MainCharacter.Stat1;
         GetText((int)Texts.Benefit_Text).text = $"이전 누적 투표수\n{Managers.Game.PreBenefit:N0} 표";
+
+        //3. 기타 - 프로필 이미지 로드
+        GetImage(0).sprite =
+            Managers.Resource.LoadSprite($"Characters/Profiles/{Managers.Game.MainCharacter.Name}");
+
 
     }
 }

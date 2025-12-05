@@ -8,6 +8,9 @@ public class StoryManager
     public int startID;
     public int curID;
     private int _lastID;
+    private bool _isEliminationStory = false;
+    private List<int> _eliminationStoryIds = new List<int>();
+    private int _eliminationStoryIndex = 0;
 
     private int lastID
     {
@@ -17,6 +20,39 @@ public class StoryManager
 
     // 현재 스테이지에서 공통→캐릭터 전환 여부
     private bool _didSwitchToCharacter;
+
+    // 대사 히스토리 (지금까지 나온 모든 대사 저장)
+    private List<DialogueData> _dialogueHistory = new List<DialogueData>();
+
+    // 대사 히스토리 접근
+    public List<DialogueData> DialogueHistory => _dialogueHistory;
+
+    // 현재 대사를 히스토리에 추가 (중복 방지)
+    public void AddToHistory(DialogueData dialogue)
+    {
+        if (dialogue == null)
+            return;
+            
+        // 같은 DialogueID가 이미 히스토리에 있는지 확인 (중복 방지)
+        // 마지막 대사와 같은 ID면 추가하지 않음 (같은 대사를 다시 보는 경우)
+        if (_dialogueHistory.Count > 0)
+        {
+            var lastDialogue = _dialogueHistory[_dialogueHistory.Count - 1];
+            if (lastDialogue != null && lastDialogue.DialogueID == dialogue.DialogueID)
+            {
+                // 같은 대사면 추가하지 않음 (PrevLine 후 다시 NextLine하는 경우 방지)
+                return;
+            }
+        }
+        
+        _dialogueHistory.Add(dialogue);
+    }
+
+    // 히스토리 초기화 (새 게임 시작 시)
+    public void ClearHistory()
+    {
+        _dialogueHistory.Clear();
+    }
 
     // 이번 라운드의 모든 스토리(공통+캐릭터)가 끝났는지 확인
     public bool IsRoundComplete
@@ -37,33 +73,6 @@ public class StoryManager
         }
     }
 
-    // 스테이지에 따른 시작 ID 계산 (1회차=1001, 2회차 이상=스테이지*1000+1)
-    //public void UpdateStageBasedID()
-    //{
-    //    if (Managers.Game == null)
-    //    {
-    //        Debug.LogWarning("[StoryManager] GameManager가 아직 초기화되지 않았습니다.");
-    //        startID = first;
-    //        curID = first;
-    //        _didSwitchToCharacter = false;
-    //        return;
-    //    }
-
-    //    int stage = Managers.Game.Stage;
-    //    if (stage <= 1)
-    //    {
-    //        startID = first; // 1001
-    //        curID = first;
-    //    }
-    //    else
-    //    {
-    //        startID = stage * 1000 + 1; // 예: 2회차=2001
-    //        curID = startID;
-    //    }
-    //    _didSwitchToCharacter = false;
-    //    Debug.Log($"[StoryManager] 스테이지 {stage} 시작 ID: {startID} (공통 먼저)");
-    //}
-
     // 스토리 라운드(StoryStage)에 따른 시작 ID 계산 (1회차=1001, 2회차=2001 ...)
     public void UpdateRoundBasedID()
     {
@@ -77,6 +86,8 @@ public class StoryManager
         }
 
         int round = Managers.Game.StoryStage;
+        Debug.Log($"[StoryManager] UpdateRoundBasedID() 호출 - StoryStage: {round}");
+        
         if (round <= 1)
         {
             startID = first; // 1001
@@ -88,7 +99,56 @@ public class StoryManager
             curID = startID;
         }
         _didSwitchToCharacter = false;
-        Debug.Log($"[StoryManager] 스토리 라운드 {round} 시작 ID: {startID} (공통 먼저)");
+        Debug.Log($"[StoryManager] 스토리 라운드 {round} 시작 ID: {startID}, curID: {curID} (공통 먼저)");
+    }
+
+    /// <summary>
+    /// 탈락 스토리 시작 (스토리 ID 1부터 시작)
+    /// </summary>
+    public void StartEliminationStory()
+    {
+        // 스토리 ID 1부터 시작 (캐릭터 스토리에서 로드)
+        _isEliminationStory = true;
+        _eliminationStoryIds.Clear();
+        _eliminationStoryIndex = 0;
+        int eliminationStoryID = 1;
+
+        if (Managers.Game == null || Managers.Game.MainCharacter == null)
+        {
+            Debug.LogWarning("[StoryManager] 탈락 스토리를 시작하려면 MainCharacter 정보가 필요합니다.");
+            startID = eliminationStoryID;
+            curID = eliminationStoryID;
+            _didSwitchToCharacter = false;
+            return;
+        }
+
+        string characterName = Managers.Game.MainCharacter.Name;
+        string fileBase = GetCharacterDataFileBase(characterName);
+        if (string.IsNullOrEmpty(fileBase))
+        {
+            Debug.LogWarning($"[StoryManager] 탈락 스토리를 시작할 수 없습니다. 캐릭터({characterName}) 데이터 파일을 찾을 수 없습니다.");
+        }
+        else
+        {
+            LoadEntireCharacterStory(fileBase);
+        }
+
+        if (_eliminationStoryIds.Count > 0)
+        {
+            _eliminationStoryIds.Sort();
+            eliminationStoryID = _eliminationStoryIds[0];
+        }
+
+        startID = eliminationStoryID;
+        curID = eliminationStoryID;
+        _didSwitchToCharacter = false;
+        
+        Debug.Log($"[StoryManager] 탈락 스토리 시작 - ID: {curID} (캐릭터:{characterName})");
+        
+        if (!Managers.Data.Stories.ContainsKey(eliminationStoryID))
+        {
+            Debug.LogWarning($"[StoryManager] 탈락 스토리 ID {eliminationStoryID}이 로드되지 않았습니다. 캐릭터 스토리 파일({fileBase})에 DialogueID=1이 있는지 확인하세요.");
+        }
     }
 
     // 캐릭터 이름 → JSON 파일 베이스명 매핑
@@ -121,7 +181,44 @@ public class StoryManager
         #endregion
     }
 
-    // 캐릭터별 스토리 데이터 로드
+    /// <summary>
+    /// 캐릭터 스토리 전체를 로드 (탈락 스토리 용)
+    /// </summary>
+    private void LoadEntireCharacterStory(string fileBase)
+    {
+        if (Managers.Data == null)
+            return;
+
+        var characterStoryLoader = Managers.Data.LoadData<DialogueDataLoader>(fileBase);
+        if (characterStoryLoader == null || characterStoryLoader.data == null)
+        {
+            Debug.LogWarning($"[StoryManager] {fileBase} 파일을 찾을 수 없거나 데이터가 비었습니다.");
+            return;
+        }
+
+        int loadedCount = 0;
+        foreach (var dialogue in characterStoryLoader.data)
+        {
+            if (dialogue == null)
+                continue;
+
+            if (dialogue.DialogueID < 1000 && dialogue.DialogueID > 0)
+            {
+                _eliminationStoryIds.Add(dialogue.DialogueID);
+            }
+
+            if (Managers.Data.Stories.ContainsKey(dialogue.DialogueID))
+                Managers.Data.Stories[dialogue.DialogueID] = dialogue;
+            else
+                Managers.Data.Stories.Add(dialogue.DialogueID, dialogue);
+
+            loadedCount++;
+        }
+
+        Debug.Log($"[StoryManager] 탈락 스토리용 캐릭터 데이터 로드 완료: {fileBase} ({loadedCount}개 대사)");
+    }
+
+    // 캐릭터별 스토리 데이터 로드 (현재 회차에 해당하는 ID만)
     public void LoadCharacterStory(string characterName)
     {
         if (string.IsNullOrEmpty(characterName))
@@ -137,19 +234,29 @@ public class StoryManager
             return;
         }
 
-        Debug.Log($"[StoryManager] 캐릭터별 스토리 로드 시도: {fileBase}");
+        int round = Managers.Game != null ? Managers.Game.StoryStage : 1;
+        int startID = round <= 1 ? 1001 : round * 1000 + 1;
+        int endID = (round + 1) * 1000; // 다음 회차 시작 전까지
+
+        Debug.Log($"[StoryManager] 캐릭터별 스토리 로드 시도: {fileBase}, 회차: {round}, ID 범위: {startID}~{endID - 1}");
         
         var characterStoryLoader = Managers.Data.LoadData<DialogueDataLoader>(fileBase);
         if (characterStoryLoader != null && characterStoryLoader.data != null)
         {
+            int loadedCount = 0;
             foreach (var dialogue in characterStoryLoader.data)
             {
-                if (Managers.Data.Stories.ContainsKey(dialogue.DialogueID))
-                    Managers.Data.Stories[dialogue.DialogueID] = dialogue;
-                else
-                    Managers.Data.Stories.Add(dialogue.DialogueID, dialogue);
+                // 현재 회차에 해당하는 ID만 로드
+                if (dialogue.DialogueID >= startID && dialogue.DialogueID < endID)
+                {
+                    if (Managers.Data.Stories.ContainsKey(dialogue.DialogueID))
+                        Managers.Data.Stories[dialogue.DialogueID] = dialogue;
+                    else
+                        Managers.Data.Stories.Add(dialogue.DialogueID, dialogue);
+                    loadedCount++;
+                }
             }
-            Debug.Log($"[StoryManager] {characterName} 스토리 데이터 로드 완료: {characterStoryLoader.data.Count}개 대화");
+            Debug.Log($"[StoryManager] {characterName} 스토리 데이터 로드 완료: {loadedCount}개 대화 (회차 {round})");
         }
         else
         {
@@ -163,42 +270,6 @@ public class StoryManager
             curID = startID;
             Debug.Log($"[StoryManager] 초기화 완료 - 시작 ID: {startID}");
         }*/
-
-    // 현재 회차의 공통 스토리만 다시 로드 (캐릭터 스토리 데이터와의 충돌 방지)
-    public void ReloadCommonStoryForCurrentStage()
-    {
-        if (Managers.Game == null || Managers.Data == null)
-            return;
-
-        int stage = Managers.Game.StoryStage;
-        var storyLoader = Managers.Data.LoadData<DialogueDataLoader>("StoryData");
-        
-        if (storyLoader != null && storyLoader.data != null)
-        {
-            int startID = stage <= 1 ? 1001 : stage * 1000 + 1;
-            int endID = (stage + 1) * 1000; // 다음 회차 시작 전까지
-            
-            Debug.Log($"[StoryManager] 공통 스토리 재로드: 스토리 라운드 {stage}, ID 범위 {startID}~{endID}");
-            
-            foreach (var dialogue in storyLoader.data)
-            {
-                // 현재 회차 범위의 공통 스토리만 다시 로드
-                if (dialogue.DialogueID >= startID && dialogue.DialogueID < endID)
-                {
-                    if (Managers.Data.Stories.ContainsKey(dialogue.DialogueID))
-                    {
-                        Managers.Data.Stories[dialogue.DialogueID] = dialogue;
-                    }
-                    else
-                    {
-                        Managers.Data.Stories.Add(dialogue.DialogueID, dialogue);
-                    }
-                }
-            }
-            
-            Debug.Log($"[StoryManager] 공통 스토리 재로드 완료");
-        }
-    }
 
     // 스토리 라운드 기준 공통 스토리만 다시 로드
     public void ReloadCommonStoryForCurrentRound()
@@ -259,30 +330,108 @@ public class StoryManager
         get { return (Managers.Data.Stories.ContainsKey(curID) == false); }
     }
 
+    // 공통 스토리에 특정 ID가 존재하는지 확인 (캐릭터 스토리와 구분)
+    private bool IsCommonStoryID(int dialogueID)
+    {
+        if (Managers.Data == null)
+            return false;
+            
+        int round = Managers.Game != null ? Managers.Game.StoryStage : 1;
+        var storyLoader = Managers.Data.LoadData<DialogueDataLoader>("StoryData");
+        
+        if (storyLoader == null || storyLoader.data == null)
+            return false;
+            
+        int startID = round <= 1 ? 1001 : round * 1000 + 1;
+        int endID = (round + 1) * 1000;
+        
+        // 공통 스토리 범위 내에서만 확인
+        if (dialogueID < startID || dialogueID >= endID)
+            return false;
+            
+        // 공통 스토리 데이터에서 직접 확인
+        foreach (var dialogue in storyLoader.data)
+        {
+            if (dialogue.DialogueID == dialogueID)
+                return true;
+        }
+        
+        return false;
+    }
+
     // 스토리가 끝나면 false 반환 (공통→캐릭터 전환 지원)
     public bool NextLine()
     {
-        ++curID;
-        if (didStoryEnd == true)
+        // 탈락 스토리(캐릭터 스토리 전체 로드, ID < 1000) 처리
+        if (_isEliminationStory)
         {
-            int round = Managers.Game != null ? Managers.Game.StoryStage : 1;
-            // 2회차 이상, 아직 캐릭터 파트로 전환하지 않았고 캐릭터가 선택되어 있다면
-            if (round >= 2 && _didSwitchToCharacter == false && Managers.Game?.MainCharacter != null)
+            if (_eliminationStoryIds.Count == 0)
             {
+                Debug.LogWarning("[StoryManager] 탈락 스토리 ID 목록이 비어있습니다.");
+                return false;
+            }
+
+            if (_eliminationStoryIndex + 1 < _eliminationStoryIds.Count)
+            {
+                _eliminationStoryIndex++;
+                curID = _eliminationStoryIds[_eliminationStoryIndex];
+                return true;
+            }
+            else
+            {
+                Debug.Log("[StoryManager] 탈락 스토리 끝 (등록된 대사 모두 재생)");
+                return false;
+            }
+        }
+
+        int round = Managers.Game != null ? Managers.Game.StoryStage : 1;
+        
+        // 2회차 이상이고 아직 캐릭터 파트로 전환하지 않았고 캐릭터가 선택되어 있다면
+        // 공통 스토리가 끝나는지 확인 (증가 전에 먼저 체크)
+        if (round >= 2 && _didSwitchToCharacter == false && Managers.Game?.MainCharacter != null)
+        {
+            // 다음 ID가 공통 스토리에 있는지 확인 (공통 스토리 데이터만 직접 확인)
+            int nextID = curID + 1;
+            bool nextIDInCommonStory = IsCommonStoryID(nextID);
+            
+            Debug.Log($"[StoryManager] 공통 스토리 체크 - curID: {curID}, nextID: {nextID}, 공통 스토리에 존재: {nextIDInCommonStory}");
+            
+            // 다음 ID가 공통 스토리에 없으면 공통 스토리 종료
+            if (!nextIDInCommonStory)
+            {
+                // 공통 스토리 종료 - 캐릭터 스토리로 전환
+                int targetID = round * 1000 + 1; // 2회차 = 2001
+                Debug.Log($"[StoryManager] 공통 스토리 종료 감지 - curID: {curID}, nextID: {nextID}, 캐릭터 스토리로 전환: {round}회차, 시작 ID: {targetID}");
+                
                 // 캐릭터 스토리를 이 시점에 로드(공통과 ID 충돌 방지: 캐릭터가 덮어쓰게 됨)
                 LoadCharacterStory(Managers.Game.MainCharacter.Name);
-                // 동일 회차 시작 ID로 점프 (예: 2회차 = 2001)
-                curID = round * 1000 + 1;
+                
+                // 캐릭터 스토리 시작 ID로 설정 (증가하지 않고 바로 설정)
+                curID = targetID;
                 _didSwitchToCharacter = true;
+                
+                Debug.Log($"[StoryManager] curID를 {targetID}로 설정 완료, 로드된 데이터 확인 중...");
+                
                 if (Managers.Data.Stories.ContainsKey(curID))
+                {
+                    Debug.Log($"[StoryManager] 캐릭터 스토리 시작 ID {curID} 확인 완료 - 대사: {(Managers.Data.Stories[curID]?.Dialogue ?? "null").Substring(0, Mathf.Min(20, Managers.Data.Stories[curID]?.Dialogue?.Length ?? 0))}...");
                     return true;
+                }
                 else
                 {
-                    Debug.LogWarning($"[StoryManager] 캐릭터 파트 시작 ID가 없음: {curID}");
+                    Debug.LogWarning($"[StoryManager] 캐릭터 파트 시작 ID가 없음: {curID}. 로드된 데이터를 확인하세요.");
                     return false;
                 }
             }
-
+        }
+        
+        // 일반적인 경우: ID 증가
+        ++curID;
+        Debug.Log($"[StoryManager] NextLine() - curID 증가: {curID}");
+        
+        // 일반적인 스토리 끝 체크
+        if (didStoryEnd == true)
+        {
             Debug.LogWarning($"스토리 끝 : {curID}");
             return false;
         }

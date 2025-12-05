@@ -8,6 +8,7 @@ public class RankingEntry
     public string characterName;   // 캐릭터 이름 (한글)
     public int benefit;           // 베네핏 (투표수)
     public bool isPlayer;         // 플레이어인지 여부
+    public bool isEliminated;      // 탈락 여부
 
     public RankingEntry(int rank, int characterID, string characterName, int benefit, bool isPlayer)
     {
@@ -16,6 +17,17 @@ public class RankingEntry
         this.characterName = characterName;
         this.benefit = benefit;
         this.isPlayer = isPlayer;
+        this.isEliminated = false;
+    }
+
+    public RankingEntry(int rank, int characterID, string characterName, int benefit, bool isPlayer, bool isEliminated)
+    {
+        this.rank = rank;
+        this.characterID = characterID;
+        this.characterName = characterName;
+        this.benefit = benefit;
+        this.isPlayer = isPlayer;
+        this.isEliminated = isEliminated;
     }
 }
 
@@ -30,4 +42,5 @@ public class RankingCharacterInfo
 public class RankingData
 {
     public List<RankingCharacterInfo> characters; // 랭킹에 표시될 캐릭터 정보 리스트
+    public List<RankingEntry> eliminatedEntries;
 }
