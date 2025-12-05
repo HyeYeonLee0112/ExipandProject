@@ -528,7 +528,7 @@ public class GameManagerEx
         Managers.UI.CloseSceneUI();
 
         //인트로 스토리 시작
-        Managers.UI.ShowSceneUI<UI_Home>();
+        Managers.UI.ShowSceneUI<UI_StoryScene>();
 
 
     }
