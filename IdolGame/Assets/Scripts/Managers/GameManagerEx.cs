@@ -543,10 +543,7 @@ public class GameManagerEx
         Managers.UI.CloseSceneUI();
 
         //인트로 스토리 시작
-        if(Managers.Instance.인트로_스킵 == false)
-            Managers.UI.ShowSceneUI<UI_StoryScene>();
-        else
-            Managers.UI.ShowSceneUI<UI_Home>();
+        Managers.UI.ShowSceneUI<UI_StoryScene>();
 
 
     }

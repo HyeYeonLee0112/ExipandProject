@@ -376,6 +376,8 @@ public class GameScene : BaseScene
         else
             curComboType = (int)Define.ComboType.Bad;
 
+
+
         ++comboArr[curComboType];
         Score += Managers.Data.Valance.ComboScore[curComboType];
 
