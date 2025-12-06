@@ -333,7 +333,7 @@ public class GameScene : BaseScene
             HandleNoteHit(3);  // 네 번째 레인
         }
 
-        if (Input.GetKeyDown(KeyCode.Space))
+/*        if (Input.GetKeyDown(KeyCode.Space))
         {
             //정지 여부 토글 기능
             if (isPlaying == false)
@@ -342,7 +342,7 @@ public class GameScene : BaseScene
                 isPlaying = false;
 
 
-        }
+        }*/
     }
 
     //노트를 hit했을때, 실행되는 함수 (매개변수 lane )
