@@ -71,7 +71,7 @@ public class UI_RGResult : UI_Scene
         Get<TextMeshProUGUI>((int)Texts.CommentTxt).text = getReactionText();
 
         GetImage((int)Imgs.ConceptPhotoImage).sprite
-            = Managers.Resource.LoadSprite($"Ilustrates/ConceptPhoto/{Managers.Game.MainCharacter.Name}");
+            = Managers.Resource.LoadSprite($"Ilustrates/ConceptPhoto/contest_{Managers.Game.MainCharacter.Name}_");
 
         GetObject((int)Panels.ConceptPhoto).gameObject.SetActive(false);
 
