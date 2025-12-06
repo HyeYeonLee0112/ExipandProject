@@ -1,5 +1,6 @@
 ﻿using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.EventSystems;
 
 public class UI_Training : UI_Scene
@@ -13,12 +14,25 @@ public class UI_Training : UI_Scene
         Thurs_Text,
         Fri_Text,
 
+        Mon_Dialogue,
+        Tues_Dialogue,
+        Wed_Dialogue,
+        Thurs_Dialogue,
+        Fri_Dialogue,
+
+        Mon_Value,
+        Tues_Value,
+        Wed_Value,
+        Thurs_Value,
+        Fri_Value,
     }
 
     enum GameObjects
     {
         BlockPanel,
     }
+
+    Image Character;
 
     #endregion
 
@@ -30,6 +44,10 @@ public class UI_Training : UI_Scene
         Bind<GameObject>(typeof(GameObjects));
 
         AddUIEvent(GetObject((int)GameObjects.BlockPanel), Click);
+        Character = Util.FindChild<Image>(this.gameObject, "Character", true);
+
+        if (Character == null)
+            Debug.LogError($"[UI_Training] Character Image component not found in {gameObject.name}");
 
         Reset();
 
@@ -49,20 +67,62 @@ public class UI_Training : UI_Scene
         if (numsOfChecked ==  5)
             Managers.Game.RoutineExcute();
         else
-            GetText(numsOfChecked++).gameObject.SetActive(true);
+        {
+            var weekText = GetText(numsOfChecked);
+            var dialogueText = GetText(numsOfChecked + 5);
+            var valueText = GetText(numsOfChecked + 10);
+
+            if (weekText != null)
+                weekText.gameObject.SetActive(true);
+            if (dialogueText != null)
+                dialogueText.gameObject.SetActive(true);
+            if (valueText != null)
+                valueText.gameObject.SetActive(true);
+            
+            numsOfChecked++;
+
+        }
 
     }
 
     private void Reset()
     {
-        for(int i = 0; i < 5; i++)
+        for (int i = 0; i < 5; i++)
         {
-            GetText(i).gameObject.SetActive(false);
+
+
             ref int subject = ref Managers.Game.Subjects[i];
-            GetText(i).text = $"{Define.WeekText[i]} : {Define.StatText[subject]} + {Managers.Game.Training(subject)}";
+
+            var weekText = GetText(i);
+            var dialogueText = GetText(i + 5);
+            var valueText = GetText(i + 10);
+
+            weekText.text = $"{Define.WeekText[i]}: ";
+            float efficiency = Managers.Game.Training(subject);
+            valueText.text = $"{Define.StatText[subject]} + {efficiency}";
+
+            if (efficiency == Managers.Data.Valance.statTrainingDeltaMin)
+                dialogueText.text = $"{Define.SubjectAssessmentText[2]}";
+            else if (efficiency < 6)
+                dialogueText.text = $"{Define.SubjectAssessmentText[1]}";
+            else
+                dialogueText.text = $"{Define.SubjectAssessmentText[0]}";
+
+            weekText.gameObject.SetActive(false);
+            dialogueText.gameObject.SetActive(false);
+            valueText.gameObject.SetActive(false);
 
         }
 
+
+        if (Character != null)
+        {
+            var sprite = Managers.Resource.LoadSprite($"Characters/Reaction/{Managers.Game.MainCharacter.NameKR}_P");
+            if (sprite != null)
+                Character.sprite = sprite;
+            else
+                Debug.LogWarning($"[UI_Training] Failed to load sprite: Characters/Reaction/{Managers.Game.MainCharacter.NameKR}_P");
+        }
         #region 디버깅 편의
         if (Managers.Instance.훈련_화면_클릭_스킵 == true)
         {
@@ -70,10 +130,16 @@ public class UI_Training : UI_Scene
                 "\n (Managers인스펙터 창에서 설정 조정 가능)");
 
             for (int i = 0; i < 5; ++i)
-                GetText(i).gameObject.SetActive(true);
+            {
+                var text = GetText(i);
+                if (text != null)
+                    text.gameObject.SetActive(true);
+            }
 
             return;
         }
         #endregion
     }
+
+
 }
