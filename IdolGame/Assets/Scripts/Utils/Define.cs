@@ -160,6 +160,11 @@ public class Define
         "당신의 처참한 실력에 관객들은 안타까워 했다.",
     };
 
+    public static readonly string[] SubjectAssessmentText = {
+        "완벽했어! 이 정도면 다음 무대 센터는 내 거 아냐?",
+        "오늘도 할당량은 채웠다! 내일은 좀 더 집중해 봐야지.",
+        "온몸에 힘이 안 들어가. 오늘은 뭘 해도 안 되는 날이네. ",
+    };
     #endregion
 
 }

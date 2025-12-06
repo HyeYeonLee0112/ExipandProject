@@ -556,6 +556,9 @@ public class GameManagerEx
         PreBenefit = startData.benefit;  // startData에서 benefit 값 가져오기
         CurBenefit = startData.benefit;  // startData에서 benefit 값 가져오기
 
+        // 첫 곡은 내꺼야
+        Managers.Game.SongID = (int)Define.Songs.내꺼야;
+
         // 플레이 가능한 곡 목록 초기화 (크기 6, 숫자 2부터)
         PlayableSong = new List<int>();
         for (int i = 2; i <= 7; i++)
