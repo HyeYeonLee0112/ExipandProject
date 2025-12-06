@@ -59,6 +59,11 @@ public class GameScene : BaseScene
             Managers.Data.Songs.TryGetValue(Managers.Game.SongID , out song);
             return song;
         }
+
+        set
+        {
+
+        }
     }
 
     bool isPlaying = false;
