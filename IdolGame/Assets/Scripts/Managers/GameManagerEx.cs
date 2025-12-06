@@ -291,7 +291,8 @@ public class GameManagerEx
 
 
                 case 3:
-                    Managers.UI.ShowSceneUI<UI_TitleScene>();
+                    //엔딩크레딧
+                    Managers.UI.ShowSceneUI<UI_End>();
                     break;
             }
 
@@ -501,7 +502,38 @@ public class GameManagerEx
 
     public void StartNewGame()
     {
+        Debug.Log("[GameManagerEx] 새 게임 시작 - 모든 데이터 초기화");
+
         DidEnd = false;
+
+        // StoryManager 초기화 (스토리 상태 리셋)
+        if (Managers.Story != null)
+        {
+            Managers.Story.Reset();
+        }
+
+        // MainCharacter 초기화 (캐릭터 선택 초기화)
+        MainCharacter = null;
+
+        // RankManager 초기화 (순위 데이터 리셋)
+        if (Managers.Rank != null)
+        {
+            Managers.Rank.Init();
+        }
+
+        // RankingData 초기화 (탈락자 목록 초기화)
+        if (Managers.Data != null)
+        {
+            Managers.Data.EnsureRankingData();
+            if (Managers.Data.RankingData != null)
+            {
+                if (Managers.Data.RankingData.eliminatedEntries == null)
+                    Managers.Data.RankingData.eliminatedEntries = new List<RankingEntry>();
+                else
+                    Managers.Data.RankingData.eliminatedEntries.Clear();
+                Debug.Log("[GameManagerEx] RankingData 초기화 완료");
+            }
+        }
 
         //게임 로드: 새 게임 데이터로 로드
         StartData startData = Managers.Data.Start;
@@ -533,6 +565,22 @@ public class GameManagerEx
 
         // 온보딩(캐릭터 설정 & 튜토리얼) 완료 여부 초기화
         HasCompletedOnboarding = false;
+
+        // 스토리 데이터 다시 로드 (이전 게임의 스토리 상태 제거)
+        if (Managers.Data != null && Managers.Data.Stories != null)
+        {
+            // 스토리 데이터를 다시 로드하여 이전 게임의 상태 제거
+            var storyLoader = Managers.Data.LoadData<DialogueDataLoader>("StoryData");
+            if (storyLoader != null && storyLoader.data != null)
+            {
+                Managers.Data.Stories.Clear();
+                foreach (var dialogue in storyLoader.data)
+                {
+                    Managers.Data.Stories.Add(dialogue.DialogueID, dialogue);
+                }
+                Debug.Log("[GameManagerEx] 스토리 데이터 다시 로드 완료");
+            }
+        }
 
         //데이터 로드true 될때까지 대기
         Managers.UI.ShowSceneUI<UI_Loading>();
