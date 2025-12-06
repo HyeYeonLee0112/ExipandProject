@@ -250,6 +250,38 @@ public class UI_Ranking : UI_Scene
     }
 
     /// <summary>
+    /// NPC 캐릭터에게 NPC1~NPC6 중 하나의 아이콘 번호를 반환 (일관성 유지)
+    /// </summary>
+    /// <param name="entry">순위 데이터</param>
+    /// <returns>1~6 사이의 NPC 아이콘 번호</returns>
+    int GetNPCIconNumber(RankingEntry entry)
+    {
+        // characterID나 characterName의 해시값을 사용해서 1~6 사이의 숫자 결정
+        // 같은 NPC는 항상 같은 이미지를 사용하도록 일관성 유지
+        int hashValue = 0;
+        
+        if (entry.characterID != -1)
+        {
+            // characterID가 있으면 ID 기반
+            hashValue = entry.characterID;
+        }
+        else if (!string.IsNullOrEmpty(entry.characterName))
+        {
+            // characterName 기반 해시
+            hashValue = entry.characterName.GetHashCode();
+        }
+        else
+        {
+            // 둘 다 없으면 rank 기반
+            hashValue = entry.rank;
+        }
+        
+        // 1~6 사이의 숫자로 변환
+        int npcNumber = (Mathf.Abs(hashValue) % 6) + 1;
+        return npcNumber;
+    }
+
+    /// <summary>
     /// 개별 순위 아이템 UI 업데이트
     /// UI 구조: CharacterObj -> CharacterIcon, CharacterRank/Text (TMP), CharacterName/Text (TMP)
     /// </summary>
@@ -356,11 +388,58 @@ public class UI_Ranking : UI_Scene
                     {
                         try
                         {
-                            // Icon 폴더에서 캐릭터 이름으로 아이콘 로드
-                            Sprite characterIcon = Managers.Resource.LoadSprite($"Icon/{characterName}");
+                            // Rank 폴더에서 캐릭터 이름으로 아이콘 로드
+                            Sprite characterIcon = Managers.Resource.LoadSprite($"Characters/Rank/{characterName}");
                             if (characterIcon != null)
                             {
                                 characterImage.sprite = characterIcon;
+                                hasIcon = true;
+                            }
+                        }
+                        catch
+                        {
+                            // 에러 발생 시 기본 상태로
+                        }
+                    }
+                }
+
+                // NPC 캐릭터인 경우 NPC1~NPC6 이미지 랜덤 배정
+                if (!hasIcon && !isPlayer)
+                {
+                    // NPC인지 확인
+                    // 1. charData가 null이거나 characterID가 -1인 경우
+                    // 2. charData가 있지만 특정 캐릭터 목록에 없는 경우
+                    bool isNPC = false;
+                    
+                    if (charData == null || entry.characterID == -1)
+                    {
+                        isNPC = true;
+                    }
+                    else if (charData != null)
+                    {
+                        // 캐릭터 이름 확인
+                        string characterName = charData.Name;
+                        if (string.IsNullOrEmpty(characterName))
+                            characterName = charData.NameKR;
+                        
+                        // 특정 캐릭터 목록에 없으면 NPC로 간주
+                        if (string.IsNullOrEmpty(characterName) || !iconCharacters.Contains(characterName))
+                        {
+                            isNPC = true;
+                        }
+                    }
+                    
+                    if (isNPC)
+                    {
+                        try
+                        {
+                            // characterID나 characterName의 해시값을 사용해서 NPC1~6 중 하나 결정
+                            // 같은 NPC는 항상 같은 이미지를 사용하도록 일관성 유지
+                            int npcNumber = GetNPCIconNumber(entry);
+                            Sprite npcIcon = Managers.Resource.LoadSprite($"Characters/Rank/NPC{npcNumber}");
+                            if (npcIcon != null)
+                            {
+                                characterImage.sprite = npcIcon;
                                 hasIcon = true;
                             }
                         }

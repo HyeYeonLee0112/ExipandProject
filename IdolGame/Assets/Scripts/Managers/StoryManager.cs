@@ -53,6 +53,18 @@ public class StoryManager
         _dialogueHistory.Clear();
     }
 
+    // 스토리 매니저 완전 초기화 (새 게임 시작 시)
+    public void Reset()
+    {
+        startID = first;
+        curID = first;
+        _lastID = 0;
+        _isEliminationStory = false;
+        _didSwitchToCharacter = false;
+        _dialogueHistory.Clear();
+        Debug.Log("[StoryManager] 스토리 매니저 초기화 완료");
+    }
+
     // 이번 라운드의 모든 스토리(공통+캐릭터)가 끝났는지 확인
     public bool IsRoundComplete
     {
@@ -147,15 +159,44 @@ public class StoryManager
         }
         else
         {
+            // 중간 탈락 스토리: 공통 스토리 없이 캐릭터 스토리만 사용
+            // 현재 라운드의 공통 스토리 데이터 제거 (ID 1000대 이상)
+            int currentRound = Managers.Game.StoryStage;
+            int commonStartID = currentRound <= 1 ? 1001 : currentRound * 1000 + 1;
+            int commonEndID = (currentRound + 1) * 1000;
+            
+            // 공통 스토리 범위의 데이터 제거
+            List<int> keysToRemove = new List<int>();
+            if (Managers.Data != null && Managers.Data.Stories != null)
+            {
+                foreach (var key in Managers.Data.Stories.Keys)
+                {
+                    if (key >= commonStartID && key < commonEndID)
+                    {
+                        keysToRemove.Add(key);
+                    }
+                }
+                
+                foreach (var key in keysToRemove)
+                {
+                    Managers.Data.Stories.Remove(key);
+                }
+                
+                if (keysToRemove.Count > 0)
+                {
+                    Debug.Log($"[StoryManager] 중간 탈락 스토리 모드 - 공통 스토리 데이터 제거 ({keysToRemove.Count}개, ID 범위: {commonStartID}~{commonEndID - 1})");
+                }
+            }
+            
             // ID < 1000인 모든 대사 로드 (1, 2, 3... 연속적으로 사용)
             LoadEntireCharacterStory(fileBase);
         }
 
         startID = eliminationStoryID;
         curID = eliminationStoryID;
-        _didSwitchToCharacter = false;
+        _didSwitchToCharacter = true; // 탈락 스토리는 캐릭터 스토리만 사용하므로 true로 설정
         
-        Debug.Log($"[StoryManager] 탈락 스토리 시작 - ID: {curID} (캐릭터:{characterName})");
+        Debug.Log($"[StoryManager] 중간 탈락 스토리 시작 - ID: {curID} (캐릭터:{characterName}, 공통 스토리 제외)");
         
         if (!Managers.Data.Stories.ContainsKey(eliminationStoryID))
         {
@@ -235,6 +276,10 @@ public class StoryManager
             if (dialogue == null)
                 continue;
 
+            // 중간 탈락 스토리는 ID < 1000인 대사만 로드 (1, 2, 3...)
+            if (dialogue.DialogueID >= 1000)
+                continue;
+
             if (Managers.Data.Stories.ContainsKey(dialogue.DialogueID))
                 Managers.Data.Stories[dialogue.DialogueID] = dialogue;
             else
@@ -243,7 +288,7 @@ public class StoryManager
             loadedCount++;
         }
 
-        Debug.Log($"[StoryManager] 탈락 스토리용 캐릭터 데이터 로드 완료: {fileBase} ({loadedCount}개 대사)");
+        Debug.Log($"[StoryManager] 탈락 스토리용 캐릭터 데이터 로드 완료: {fileBase} (ID < 1000, {loadedCount}개 대사)");
     }
 
     /// <summary>

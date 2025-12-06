@@ -194,13 +194,14 @@ public class UI_StoryScene : UI_Scene
         
         // 탈락 스토리(1) 또는 데뷔/최종탈락 스토리(7001, 8001)인지 확인
         int currentID = Managers.Story.curID;
-        bool isEliminationStory = currentID == 1 && Managers.Story.startID == 1;
+        bool isEliminationStory = Managers.Story != null && Managers.Story.IsEliminationStory; // 탈락 스토리 모드 확인
         bool isDebutOrFinalEliminationStory = currentID == 7001 || currentID == 8001;
         
         if (isEliminationStory)
         {
-            // 탈락 스토리는 이미 StartEliminationStory()에서 설정되었으므로 그대로 사용
-            Debug.Log($"[UI_StoryScene] 탈락 스토리 표시 - startID: {Managers.Story.startID}, curID: {Managers.Story.curID}");
+            // 중간 탈락 스토리: 공통 스토리 없이 캐릭터 스토리만 표시
+            // 이미 StartEliminationStory()에서 캐릭터 스토리만 로드되었으므로 그대로 사용
+            Debug.Log($"[UI_StoryScene] 중간 탈락 스토리 표시 - startID: {Managers.Story.startID}, curID: {Managers.Story.curID} (공통 스토리 제외)");
         }
         else if (isDebutOrFinalEliminationStory)
         {
@@ -342,6 +343,14 @@ public class UI_StoryScene : UI_Scene
 			Debug.Log($"[UI_StoryScene] SetPortraits - LeftChar: '{dialogue.LeftChar}', RightChar: '{dialogue.RightChar}', Character: '{dialogue.Char}'");
 			Debug.Log($"[UI_StoryScene] 파싱된 값 - leftCharInfo: '{leftCharInfo}', rightCharInfo: '{rightCharInfo}'");
 
+			// 화자 이름 파싱 (Character 필드에서)
+			string speakerName = null;
+			if (!string.IsNullOrEmpty(dialogue.Char))
+			{
+				var (parsedName, _) = ParseCharacterInfo(dialogue.Char);
+				speakerName = parsedName;
+			}
+
 			// 왼쪽 캐릭터 이름 파싱 (중복 체크용)
 			string leftCharName = null;
 			if (!string.IsNullOrEmpty(leftCharInfo))
@@ -374,9 +383,12 @@ public class UI_StoryScene : UI_Scene
 					if (leftSprite != null)
 					{
 						_imageLeft.sprite = leftSprite;
-						_imageLeft.color = Color.white;
+						// 나레이션이면 모든 캐릭터 밝게, 화자가 있으면 화자만 밝게
+						bool isSpeaker = string.IsNullOrEmpty(speakerName) || // 나레이션이면 밝게
+						                 charName.Equals(speakerName, System.StringComparison.OrdinalIgnoreCase);
+						_imageLeft.color = isSpeaker ? Color.white : new Color(0.5f, 0.5f, 0.5f, 1f); // 화자가 아니면 어둡게
 						_imageLeft.enabled = true;
-						Debug.Log($"[UI_StoryScene] 왼쪽 캐릭터 표시 성공: {leftCharacter}");
+						Debug.Log($"[UI_StoryScene] 왼쪽 캐릭터 표시 성공: {leftCharacter} (화자: {isSpeaker}, 나레이션: {string.IsNullOrEmpty(speakerName)})");
 					}
 					else
 					{
@@ -444,9 +456,12 @@ public class UI_StoryScene : UI_Scene
 					if (rightSprite != null)
 					{
 						_imageRight.sprite = rightSprite;
-						_imageRight.color = Color.white;
+						// 나레이션이면 모든 캐릭터 밝게, 화자가 있으면 화자만 밝게
+						bool isSpeaker = string.IsNullOrEmpty(speakerName) || // 나레이션이면 밝게
+						                 charName.Equals(speakerName, System.StringComparison.OrdinalIgnoreCase);
+						_imageRight.color = isSpeaker ? Color.white : new Color(0.5f, 0.5f, 0.5f, 1f); // 화자가 아니면 어둡게
 						_imageRight.enabled = true;
-						Debug.Log($"[UI_StoryScene] 오른쪽 캐릭터 표시 성공: {rightCharacter}");
+						Debug.Log($"[UI_StoryScene] 오른쪽 캐릭터 표시 성공: {rightCharacter} (화자: {isSpeaker}, 나레이션: {string.IsNullOrEmpty(speakerName)})");
 					}
 					else
 					{
@@ -567,8 +582,11 @@ public class UI_StoryScene : UI_Scene
     }
     public void OnClickSkip(PointerEventData e)
     {
-		// 스토리 스킵 시 스토리 라운드 증가 후 종료 처리
-		if (Managers.Game != null)
+		// 탈락 스토리 모드일 때는 스토리 라운드 증가하지 않음
+		bool isEliminationStory = Managers.Story != null && Managers.Story.IsEliminationStory;
+		
+		// 스토리 스킵 시 스토리 라운드 증가 후 종료 처리 (탈락 스토리 제외)
+		if (Managers.Game != null && !isEliminationStory)
 			Managers.Game.StoryStage++;
 		
 		// 로그 데이터 초기화
@@ -585,7 +603,7 @@ public class UI_StoryScene : UI_Scene
 		if (Managers.Story != null)
 			Managers.Story.ClearHistory();
 		
-        // 탈락 스토리(1), 데뷔 성공(7001), 최종 탈락(8001) 스토리가 끝나면 바로 타이틀로
+        // 탈락 스토리(1), 데뷔 성공(7001), 최종 탈락(8001) 스토리가 끝나면 크레딧 씬으로
         int currentID = Managers.Story != null ? Managers.Story.curID : -1;
         bool isEliminationStory = Managers.Story != null && Managers.Story.IsEliminationStory; // 탈락 스토리 모드 확인
         bool isDebutOrFinalEliminationStory = currentID == 7001 || currentID == 8001;
@@ -594,15 +612,15 @@ public class UI_StoryScene : UI_Scene
         {
             if (isEliminationStory)
             {
-                Debug.Log($"[UI_StoryScene] 중간 탈락 스토리 종료 - 바로 타이틀로 이동 (curID: {currentID})");
+                Debug.Log($"[UI_StoryScene] 중간 탈락 스토리 종료 - 크레딧 씬으로 이동 (curID: {currentID})");
             }
             else
             {
-                Debug.Log($"[UI_StoryScene] 데뷔/최종탈락 스토리 종료 - 바로 타이틀로 이동");
+                Debug.Log($"[UI_StoryScene] 데뷔/최종탈락 스토리 종료 - 크레딧 씬으로 이동");
             }
             Managers.UI.CloseSceneUI();
             Managers.UI.ClosePopupUI();
-            Managers.UI.ShowSceneUI<UI_TitleScene>();
+            Managers.UI.ShowSceneUI<UI_End>();
             return;
         }
 		
