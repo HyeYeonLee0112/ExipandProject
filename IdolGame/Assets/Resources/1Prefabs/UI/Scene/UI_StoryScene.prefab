@@ -742,15 +742,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.392}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 21300000, guid: 7d7122e436fef2d4c878f3a83b666757, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -1980,7 +1980,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: New Text
+  m_text: "\uB300\uC0AC\uC0CF\uC0AC\uB300\uC0AC\uB300\uC5B4\u3163\u314F\uB7EC\uB529\uB7EC\uB0B4\u3151\uB7FC\uC7AC\u3151\u3139\uB364\uC7C8\u3150\u3137\uB7EC\u3151\u3150\uC5B4\uB798\u3151\u3148\u3141\u3139\uC57C\u3150\u3141\uB110
+    \uD33D\u3137\u3141\uB7B4\u3150\u3147\uB108\uB7B4\u3150\uC815\u3134\uB798\u3163\u3151\u314F\u3153\u3148\u3134\uB9E4\u3163\uB36A\uB798\u3151\uB3C4\u3153\u3148\uB9E4\u3151\u3137\u3139\u3153\u3150\u3137\uB808\uC7C8\u3153\uC81C"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: d00c45a3ca467b747ad614f8379c41d9, type: 2}
   m_sharedMaterial: {fileID: 153425122842007815, guid: d00c45a3ca467b747ad614f8379c41d9, type: 2}
