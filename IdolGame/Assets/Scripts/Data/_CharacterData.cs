@@ -9,7 +9,7 @@ public class _CharacterData
 {
     public int ID;
     public string Name;
-    public string Concept;//필요할까
+    public string Concept;
     public string Stat1;
     public string Stat2;
 
