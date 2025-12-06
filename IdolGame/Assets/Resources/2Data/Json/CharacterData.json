@@ -10,7 +10,7 @@
         "Stat2": "Visual",
         "Info": "청량하고 상큼한 매력의 소유자\n밝고 긍정적인 에너지로 주변을 밝게 만드는 캐릭터",
         "StandingImagePath": "School/Choha",
-        "TraingImagePath": "Trainging/Choha"
+        "TraningImagePath": "Traning/Choha"
     },
     {
         "ID": 2,
@@ -22,7 +22,7 @@
         "Stat2": "Personality",
         "Info": "성숙하고 우아한 매력의 소유자\n차분하고 지적인 분위기로 신뢰감을 주는 캐릭터",
         "StandingImagePath": "School/Jian",
-        "TraingImagePath": "Trainging/Jian"
+        "TraningImagePath": "Traning/Jian"
     },
     {
         "ID": 3,
@@ -34,7 +34,7 @@
         "Stat2": "Expression",
         "Info": "귀엽고 발랄한 매력의 소유자\n사랑스럽고 친근한 매력으로 인기를 끄는 캐릭터",
         "StandingImagePath": "School/Yeonwoo",
-        "TraingImagePath": "Trainging/Yeonwoo"
+        "TraningImagePath": "Traning/Yeonwoo"
     },
     {
         "ID": 4,
@@ -46,7 +46,7 @@
         "Stat2": "Expression",
         "Info": "섹시하고 카리스마 있는 매력의 소유자\n강렬하고 임팩트 있는 무대를 선보이는 캐릭터",
         "StandingImagePath": "School/Seungyeon",
-        "TraingImagePath": "Trainging/Seungyeon"
+        "TraningImagePath": "Traning/Seungyeon"
     },
     {
         "ID": 5,
@@ -58,7 +58,7 @@
         "Stat2": "Personality",
         "Info": "힙합과 걸크러시의 매력의 소유자\n자유분방하고 개성 넘치는 스타일의 캐릭터",
         "StandingImagePath": "School/Chahyun",
-        "TraingImagePath": "Trainging/Chahyun"
+        "TraningImagePath": "Traning/Chahyun"
     },
     {
         "ID": 6,
@@ -70,7 +70,7 @@
         "Stat2": "Visual",
         "Info": "청순하고 몽환적인 매력의 소유자\n순수하고 아름다운 분위기로 매료시키는 캐릭터",
         "StandingImagePath": "School/Heena",
-        "TraingImagePath": "Trainging/Heena"
+        "TraningImagePath": "Traning/Heena"
     },
     {
         "ID": 7,
@@ -126,7 +126,8 @@
         "Stat1": "",
         "Stat2": "",
         "Info": "",
-        "StandingImagePath": "YeSeul"
+        "StandingImagePath": "School/YeSeul",
+        "TraningImagePath": "Traning/YeSeul"
     },
     {
         "ID": 12,
@@ -137,7 +138,8 @@
         "Stat1": "",
         "Stat2": "",
         "Info": "",
-        "StandingImagePath": "GyeongHyeon"
+        "StandingImagePath": "School/GyeongHyeon",
+        "TraningImagePath": "Traning/GyeongHyeon"
     },
     {
         "ID": 13,
@@ -148,7 +150,8 @@
         "Stat1": "",
         "Stat2": "",
         "Info": "",
-        "StandingImagePath": "EunSeo"
+        "StandingImagePath": "School/EunSeo",
+        "TraningImagePath": "Traning/EunSeo"
     }
   ]
 }

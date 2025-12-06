@@ -250,8 +250,11 @@ public class GameManagerEx
             {
                 case 0:
                         ++Routine;
+                        // 5회차 메인스토리 (6001부터 시작, 공통→캐릭터)
+                        // StoryStage = 6일 때 5회차 스토리 (6001부터)
+                        Managers.Story.UpdateRoundBasedID();
+                        Managers.Story.ReloadCommonStoryForCurrentRound();
                         Managers.UI.ShowSceneUI<UI_StoryScene>();
-                        //아이디 지정 필요한가?
                 break;  
 
                 case 1:
@@ -264,14 +267,26 @@ public class GameManagerEx
 
                     }
 
-                    //최종 데뷔
+                    //최종 데뷔 순위발표식
                     Managers.UI.ShowSceneUI<UI_Ranking>();
                 break;
 
                 case 2:
                     ++Routine;
+                    // 순위발표식 후 스토리 (데뷔 성공/실패 분기)
+                    // 탈락: 8001, 데뷔: 7001
+                    bool isDebutSuccess = !Managers.Rank.IsPlayerEliminated();
+                    if (isDebutSuccess)
+                    {
+                        // 데뷔 성공 스토리 (7001)
+                        Managers.Story.StartStoryWithID(7001);
+                    }
+                    else
+                    {
+                        // 데뷔 실패 스토리 (탈락 스토리 8001)
+                        Managers.Story.StartStoryWithID(8001);
+                    }
                     Managers.UI.ShowSceneUI<UI_StoryScene>();
-                    //아이디 지정 필요한가?
                     break;
 
 

@@ -9,8 +9,9 @@ public class StoryManager
     public int curID;
     private int _lastID;
     private bool _isEliminationStory = false;
-    private List<int> _eliminationStoryIds = new List<int>();
-    private int _eliminationStoryIndex = 0;
+    
+    // 탈락 스토리 모드 여부 확인용 프로퍼티
+    public bool IsEliminationStory => _isEliminationStory;
 
     private int lastID
     {
@@ -33,14 +34,12 @@ public class StoryManager
         if (dialogue == null)
             return;
             
-        // 같은 DialogueID가 이미 히스토리에 있는지 확인 (중복 방지)
         // 마지막 대사와 같은 ID면 추가하지 않음 (같은 대사를 다시 보는 경우)
         if (_dialogueHistory.Count > 0)
         {
             var lastDialogue = _dialogueHistory[_dialogueHistory.Count - 1];
             if (lastDialogue != null && lastDialogue.DialogueID == dialogue.DialogueID)
             {
-                // 같은 대사면 추가하지 않음 (PrevLine 후 다시 NextLine하는 경우 방지)
                 return;
             }
         }
@@ -102,17 +101,35 @@ public class StoryManager
         Debug.Log($"[StoryManager] 스토리 라운드 {round} 시작 ID: {startID}, curID: {curID} (공통 먼저)");
     }
 
-    /// <summary>
-    /// 탈락 스토리 시작 (스토리 ID 1부터 시작)
-    /// </summary>
     public void StartEliminationStory()
     {
         // 스토리 ID 1부터 시작 (캐릭터 스토리에서 로드)
-        _isEliminationStory = true;
-        _eliminationStoryIds.Clear();
-        _eliminationStoryIndex = 0;
-        int eliminationStoryID = 1;
+        StartEliminationStoryWithID(1);
+    }
 
+    public void StartEliminationStoryWithID(int storyID = 1)
+    {
+        _isEliminationStory = (storyID == 1); // ID 1일 때만 탈락 스토리 모드
+        int eliminationStoryID = storyID;
+
+        // ID가 8001이면 일반 스토리로 처리 (탈락 스토리 모드 아님)
+        if (storyID == 8001)
+        {
+            _isEliminationStory = false;
+            startID = eliminationStoryID;
+            curID = eliminationStoryID;
+            _didSwitchToCharacter = false;
+            
+            Debug.Log($"[StoryManager] 최종 탈락 스토리 시작 - ID: {curID}");
+            
+            if (!Managers.Data.Stories.ContainsKey(eliminationStoryID))
+            {
+                Debug.LogWarning($"[StoryManager] 탈락 스토리 ID {eliminationStoryID}이 로드되지 않았습니다.");
+            }
+            return;
+        }
+
+        // ID 1인 경우: 캐릭터 스토리에서 ID < 1000인 모든 대사 로드
         if (Managers.Game == null || Managers.Game.MainCharacter == null)
         {
             Debug.LogWarning("[StoryManager] 탈락 스토리를 시작하려면 MainCharacter 정보가 필요합니다.");
@@ -130,13 +147,8 @@ public class StoryManager
         }
         else
         {
+            // ID < 1000인 모든 대사 로드 (1, 2, 3... 연속적으로 사용)
             LoadEntireCharacterStory(fileBase);
-        }
-
-        if (_eliminationStoryIds.Count > 0)
-        {
-            _eliminationStoryIds.Sort();
-            eliminationStoryID = _eliminationStoryIds[0];
         }
 
         startID = eliminationStoryID;
@@ -148,6 +160,30 @@ public class StoryManager
         if (!Managers.Data.Stories.ContainsKey(eliminationStoryID))
         {
             Debug.LogWarning($"[StoryManager] 탈락 스토리 ID {eliminationStoryID}이 로드되지 않았습니다. 캐릭터 스토리 파일({fileBase})에 DialogueID=1이 있는지 확인하세요.");
+        }
+    }
+
+
+    public void StartStoryWithID(int storyID)
+    {
+        _isEliminationStory = false;
+
+        // 엔딩/특수 스토리(7001, 8001 등)는 공통→캐릭터 전환 로직을 타지 않도록
+        // 이미 캐릭터 파트로 전환된 상태로 취급한다.
+        // (NextLine()에서 공통 스토리 체크 분기를 건너뛰게 하기 위함)
+        if (storyID >= 7001 && storyID < 9000)
+            _didSwitchToCharacter = true;
+        else
+            _didSwitchToCharacter = false;
+
+        startID = storyID;
+        curID = storyID;
+
+        Debug.Log($"[StoryManager] 스토리 시작 - ID: {curID}");
+        
+        if (!Managers.Data.Stories.ContainsKey(storyID))
+        {
+            Debug.LogWarning($"[StoryManager] 스토리 ID {storyID}이 로드되지 않았습니다. 스토리 데이터 파일에 해당 ID가 있는지 확인하세요.");
         }
     }
 
@@ -181,9 +217,6 @@ public class StoryManager
         #endregion
     }
 
-    /// <summary>
-    /// 캐릭터 스토리 전체를 로드 (탈락 스토리 용)
-    /// </summary>
     private void LoadEntireCharacterStory(string fileBase)
     {
         if (Managers.Data == null)
@@ -202,11 +235,6 @@ public class StoryManager
             if (dialogue == null)
                 continue;
 
-            if (dialogue.DialogueID < 1000 && dialogue.DialogueID > 0)
-            {
-                _eliminationStoryIds.Add(dialogue.DialogueID);
-            }
-
             if (Managers.Data.Stories.ContainsKey(dialogue.DialogueID))
                 Managers.Data.Stories[dialogue.DialogueID] = dialogue;
             else
@@ -216,6 +244,78 @@ public class StoryManager
         }
 
         Debug.Log($"[StoryManager] 탈락 스토리용 캐릭터 데이터 로드 완료: {fileBase} ({loadedCount}개 대사)");
+    }
+
+    /// <summary>
+    /// 특정 ID부터 연속된 캐릭터 스토리 로드 (데뷔/최종탈락 스토리용)
+    /// </summary>
+    public void LoadCharacterStoryForSpecificID(string characterName, int startStoryID)
+    {
+        if (string.IsNullOrEmpty(characterName))
+        {
+            Debug.LogWarning("[StoryManager] 캐릭터 이름이 비어있습니다.");
+            return;
+        }
+
+        string fileBase = GetCharacterDataFileBase(characterName);
+        if (string.IsNullOrEmpty(fileBase))
+        {
+            Debug.LogWarning($"[StoryManager] 지원되지 않는 캐릭터 이름: {characterName}");
+            return;
+        }
+
+        Debug.Log($"[StoryManager] 연속 ID 캐릭터 스토리 로드 시도: {fileBase}, 시작 ID: {startStoryID}");
+        
+        var characterStoryLoader = Managers.Data.LoadData<DialogueDataLoader>(fileBase);
+        if (characterStoryLoader != null && characterStoryLoader.data != null)
+        {
+            int loadedCount = 0;
+            int maxCharacterID = -1;
+
+            // 1) 캐릭터 스토리 로드 (시작 ID 이후 연속 구간)
+            foreach (var dialogue in characterStoryLoader.data)
+            {
+                // 시작 ID부터 연속된 ID들만 로드 (다음 1000대 시작 전까지, 예: 7001~7999, 8001~8999)
+                int dialogueID = dialogue.DialogueID;
+                int baseID = (startStoryID / 1000) * 1000; // 7001 -> 7000, 8001 -> 8000
+                int nextBaseID = baseID + 1000;           // 8000, 9000
+                
+                if (dialogueID >= startStoryID && dialogueID < nextBaseID)
+                {
+                    if (Managers.Data.Stories.ContainsKey(dialogue.DialogueID))
+                        Managers.Data.Stories[dialogue.DialogueID] = dialogue;
+                    else
+                        Managers.Data.Stories.Add(dialogue.DialogueID, dialogue);
+
+                    if (dialogueID > maxCharacterID)
+                        maxCharacterID = dialogueID;
+
+                    loadedCount++;
+                }
+            }
+
+            // 2) 캐릭터 스토리가 끝난 이후의 공통 스토리는 제거
+            //    → 예: 공통 4004가 남아 있어도, 캐릭터 스토리가 4003에서 끝나면 4004는 보여주지 않도록 제거
+            if (maxCharacterID >= startStoryID)
+            {
+                int baseID = (startStoryID / 1000) * 1000;
+                int nextBaseID = baseID + 1000;
+
+                for (int id = maxCharacterID + 1; id < nextBaseID; id++)
+                {
+                    if (Managers.Data.Stories.ContainsKey(id))
+                    {
+                        Managers.Data.Stories.Remove(id);
+                    }
+                }
+            }
+
+            Debug.Log($"[StoryManager] 연속 ID 캐릭터 스토리 로드 완료: {fileBase} (시작 ID: {startStoryID}, {loadedCount}개 대사, 마지막 ID: {maxCharacterID})");
+        }
+        else
+        {
+            Debug.LogWarning($"[StoryManager] {fileBase} 파일을 찾을 수 없거나 데이터가 비었습니다.");
+        }
     }
 
     // 캐릭터별 스토리 데이터 로드 (현재 회차에 해당하는 ID만)
@@ -362,28 +462,22 @@ public class StoryManager
     // 스토리가 끝나면 false 반환 (공통→캐릭터 전환 지원)
     public bool NextLine()
     {
-        // 탈락 스토리(캐릭터 스토리 전체 로드, ID < 1000) 처리
+        // 탈락 스토리 모드일 때는 공통 스토리 전환 로직을 건너뛰고 바로 다음 대사로 진행
         if (_isEliminationStory)
         {
-            if (_eliminationStoryIds.Count == 0)
+            ++curID;
+            Debug.Log($"[StoryManager] NextLine() - 탈락 스토리 모드, curID 증가: {curID}");
+            
+            // 탈락 스토리 끝 체크
+            if (didStoryEnd == true)
             {
-                Debug.LogWarning("[StoryManager] 탈락 스토리 ID 목록이 비어있습니다.");
+                Debug.LogWarning($"탈락 스토리 끝 : {curID}");
                 return false;
             }
-
-            if (_eliminationStoryIndex + 1 < _eliminationStoryIds.Count)
-            {
-                _eliminationStoryIndex++;
-                curID = _eliminationStoryIds[_eliminationStoryIndex];
-                return true;
-            }
-            else
-            {
-                Debug.Log("[StoryManager] 탈락 스토리 끝 (등록된 대사 모두 재생)");
-                return false;
-            }
+            
+            return true;
         }
-
+        
         int round = Managers.Game != null ? Managers.Game.StoryStage : 1;
         
         // 2회차 이상이고 아직 캐릭터 파트로 전환하지 않았고 캐릭터가 선택되어 있다면
