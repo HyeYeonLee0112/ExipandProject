@@ -21,7 +21,11 @@ public class UI_RythmGameScene : UI_Scene
     }
 
     Slider scoreSlider;
-#endregion
+    Image Character;
+
+    #endregion
+
+    Sprite[] reactionImages = new Sprite[3]; //캐릭터 반응
 
     //1변수: 콤보타입(퍼펙, 미스)
     //2변수: 누적 콤보 개수(퍼펙 * 24)
@@ -33,8 +37,17 @@ public class UI_RythmGameScene : UI_Scene
         Bind<Button>(typeof(Btns));
         Bind<TextMeshProUGUI>(typeof(Texts));
         scoreSlider = Util.FindChild<Slider>(this.gameObject, "Slider", true);
+        Character = Util.FindChild<Image>(this.gameObject, "Character", true);
 
         AddUIEvent(GetButton((int)Btns.Button).gameObject, SkipButtonFunc);
+
+        //리액션 이미지 로드
+        reactionImages[0] = Managers.Resource.LoadSprite($"Characters/Reaction/{Managers.Game.MainCharacter.NameKR}_P");
+        reactionImages[1] = Managers.Resource.LoadSprite($"Characters/Reaction/{Managers.Game.MainCharacter.NameKR}_G");
+        reactionImages[2] = Managers.Resource.LoadSprite($"Characters/Reaction/{Managers.Game.MainCharacter.NameKR}_M");
+
+        if(reactionImages[1] == null)
+            Debug.Log($"널이래");
 
         Reset();
 
@@ -57,6 +70,8 @@ public class UI_RythmGameScene : UI_Scene
         GetText((int)Texts.JudgeText).gameObject.SetActive(false);
 
         scoreSlider.value = 0;
+        Character.sprite 
+            = reactionImages[1];
     }
 
     void UpdateScore(int comboType, int stack)
@@ -72,6 +87,11 @@ public class UI_RythmGameScene : UI_Scene
 
         scoreSlider.value = (float)GameScene.Score / (Managers.Data.Valance.MaxScore);
 
+        //캐릭터 리액션
+        if(comboType == (int)Define.ComboType.Miss)
+            Character.sprite = reactionImages[2];
+        else
+            Character.sprite = reactionImages[comboType];
     }
 
     private void OnDestroy()
