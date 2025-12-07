@@ -78,9 +78,23 @@ public class RankManager
         // 캐릭터 데이터 준비
         var (playerEntry, npcList, guaranteedInfos) = PrepareCharacterData(eliminatedEntries, survivalCount);
         
+        // 순위 발표식은 완료한 경연의 결과를 보여주므로, 완료한 경연의 컷을 사용
+        // Stage 2일 때는 1차 경연 결과를 보여주므로 StageCut[Stage - 2] = StageCut[0] 사용
+        int stageCut = 0;
+        if (Managers.Data?.Valance?.StageCut != null && currentStage > 1)
+        {
+            int cutIndex = currentStage - 2; // 완료한 경연의 컷 인덱스
+            if (cutIndex >= 0 && cutIndex < Managers.Data.Valance.StageCut.Length)
+            {
+                stageCut = Managers.Data.Valance.StageCut[cutIndex];
+            }
+        }
+        
+        Debug.Log($"[RankManager] 순위 산출 - 현재 Stage: {currentStage}, 컷 인덱스: {currentStage - 2}, 컷: {stageCut}, 플레이어 베네핏: {playerEntry?.benefit ?? 0}");
+        
         // 1단계: 플레이어 순위 먼저 결정
         var (playerFinalRank, playerIsEliminated) = DeterminePlayerRank(
-            playerEntry, npcList, guaranteedInfos, survivalCount, GetStageCutForCurrentStage(currentStage));
+            playerEntry, survivalCount, stageCut);
         
         // 플레이어가 이전 스테이지에서 생존했다면, 이전 스테이지의 생존 범위 내에서만 순위 변동 가능
         if (playerEntry != null && !playerIsEliminated && playerFinalRank > 0 && currentStage > 1)
@@ -176,86 +190,45 @@ public class RankManager
     }
 
     private (int rank, bool isEliminated) DeterminePlayerRank(
-        RankingEntry playerEntry, List<RankingEntry> npcList, List<GuaranteedEntryInfo> guaranteedInfos,
-        int survivalCount, int stageCut)
+        RankingEntry playerEntry, int survivalCount, int stageCut)
     {
         if (playerEntry == null) return (-1, false);
         
+        int b = playerEntry.benefit;
+        int c = stageCut;
+        int S = survivalCount;
+        int M = MAX_RANK;
+        
+        // 강제 설정 있으면 그대로 적용
         bool forcePlayerRank = Managers.Instance?.플레이어_순위_강제설정 ?? false;
-        int targetPlayerRank = forcePlayerRank ? (Managers.Instance?.플레이어_순위_값 ?? -1) : -1;
-        
-        // 강제 설정
-        if (forcePlayerRank && targetPlayerRank > 0 && targetPlayerRank <= MAX_RANK)
+        int targetPlayerRank = Managers.Instance?.플레이어_순위_값 ?? -1;
+        if (forcePlayerRank && targetPlayerRank > 0 && targetPlayerRank <= M)
         {
-            Debug.Log($"[RankManager] 플레이어 순위를 {targetPlayerRank}위로 강제 설정했습니다.");
-            return (targetPlayerRank, targetPlayerRank > survivalCount);
+            return (targetPlayerRank, targetPlayerRank > S);
         }
         
-        // 방법 A: 단순 선형 매핑 (Simple Linear Mapping)
-        int b = playerEntry.benefit; // 플레이어 베네핏
-        int c = stageCut; // 스테이지컷
-        int S = survivalCount; // 생존 인원
-        int M = MAX_RANK; // 최대 순위
-        
-        // maxB 계산: 예상 최대 베네핏 (안전값 사용)
-        int maxB = Mathf.Max(c * 2, c + 1);
-        if (npcList.Count > 0)
-        {
-            // NPC들의 최대 베네핏도 고려
-            int maxNPCBenefit = 0;
-            foreach (var npc in npcList)
-            {
-                if (npc.benefit > maxNPCBenefit)
-                    maxNPCBenefit = npc.benefit;
-            }
-            maxB = Mathf.Max(maxB, maxNPCBenefit, b);
-        }
-        else
-        {
-            maxB = Mathf.Max(maxB, b);
-        }
-        
-        // 스테이지컷이 없으면 베네핏 기준으로만 계산
+        // 스테이지 컷 없으면 그냥 1위 처리(혹은 원하는 방식)
         if (c <= 0)
         {
-            // 모든 NPC와 플레이어를 정렬하여 순위 결정
-            List<RankingEntry> tempList = new List<RankingEntry>(npcList) { playerEntry };
-            tempList.Sort((a, b) => b.benefit.CompareTo(a.benefit));
-            
-            int playerIndex = tempList.FindIndex(e => e.isPlayer);
-            if (playerIndex >= 0)
-            {
-                int rank = playerIndex + 1;
-                return (rank, rank > survivalCount);
-            }
-            return (-1, false);
+            return (1, false);
         }
         
-        // 생존 로직: b >= c (스테이지컷을 넘으면 생존)
+        // 컷 통과 → 생존자 구간에서 비례 배정
         if (b >= c)
         {
-            // 정규화: s = clamp((b - c) / (maxB - c), 0, 1)
-            float s = Mathf.Clamp01((float)(b - c) / (maxB - c));
-            
-            // 생존자 순위: 1 + floor((1 - s) * (S - 1))
-            // 높은 베네핏(b) → 높은 s → 낮은 (1-s) → 낮은 순위(1위에 가까움)
-            int rank = 1 + Mathf.FloorToInt((1f - s) * (S - 1));
+            float maxPossible = c * 2f;  // 컷의 두 배를 최대치로 잡음
+            float progress = Mathf.Clamp01((b - c) / (maxPossible - c));
+            int rank = 1 + Mathf.FloorToInt((1f - progress) * (S - 1));
             rank = Mathf.Clamp(rank, 1, S);
-            
-            return (rank, false); // 생존
+            return (rank, false);
         }
-        // 탈락 로직: b < c (스테이지컷 미달 시 탈락)
+        // 컷 미달 → 탈락자 구간에서 비례 배정
         else
         {
-            // 정규화: t = clamp(b / c, 0, 1)
-            float t = Mathf.Clamp01((float)b / c);
-            
-            // 탈락자 순위: S + 1 + floor((1 - t) * (M - S - 1))
-            // 높은 베네핏(b) → 높은 t → 낮은 (1-t) → 낮은 탈락 순위(49위에 가까움)
-            int rank = S + 1 + Mathf.FloorToInt((1f - t) * (M - S - 1));
+            float lack = Mathf.Clamp01((float)b / c);
+            int rank = S + 1 + Mathf.FloorToInt((1f - lack) * (M - S - 1));
             rank = Mathf.Clamp(rank, S + 1, M);
-            
-            return (rank, true); // 탈락
+            return (rank, true);
         }
     }
 

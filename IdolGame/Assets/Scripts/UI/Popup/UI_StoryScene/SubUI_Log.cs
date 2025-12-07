@@ -217,10 +217,36 @@ public class SubUI_Log : UI_Base
             foreach (var text in allTexts)
                 if (text != nameText) { dialogueText = text; break; }
 
+        // 아이콘 이미지 찾기
+        Image iconImage = null;
+        var allImages = item.GetComponentsInChildren<Image>();
+        foreach (var img in allImages)
+        {
+            if (img == null) continue;
+            string name = img.gameObject.name;
+            // Icon, Profile, CharacterIcon 등의 이름을 가진 Image 찾기
+            if (name.Contains("Icon") || name.Contains("Profile") || name.Contains("Character"))
+            {
+                iconImage = img;
+                break;
+            }
+        }
+        
+        // 직접 찾기 시도
+        if (iconImage == null)
+        {
+            var paths = new[] { "Icon", "Profile", "CharacterIcon", "Image" };
+            foreach (var path in paths)
+            {
+                var found = item.transform.Find(path)?.GetComponent<Image>();
+                if (found != null) { iconImage = found; break; }
+            }
+        }
+
         // 데이터 적용
         if (nameText != null)
         {
-            // 캐릭터 이름 한글 변환 (MC, RapM, VocalM, DanceM 제외)
+            // 캐릭터 이름 한글 변환
             string displayName = GetCharacterDisplayName(dialogue.Char);
             nameText.text = displayName ?? "";
         }
@@ -230,6 +256,66 @@ public class SubUI_Log : UI_Base
             dialogueText.text = dialogue.Dialogue ?? "";
             dialogueText.ForceMeshUpdate();
         }
+
+        // 프로필 아이콘 적용
+        if (iconImage != null)
+        {
+            // 나레이션이거나 캐릭터 이름이 없으면 아이콘 숨김
+            if (string.IsNullOrEmpty(dialogue.Char))
+            {
+                iconImage.enabled = false;
+            }
+            else
+            {
+                Sprite profileSprite = GetCharacterProfileIcon(dialogue.Char);
+                if (profileSprite != null)
+                {
+                    iconImage.sprite = profileSprite;
+                    iconImage.color = Color.white;
+                    iconImage.enabled = true;
+                }
+                else
+                {
+                    // 아이콘이 없으면 숨김
+                    iconImage.enabled = false;
+                }
+            }
+        }
+    }
+
+    // 캐릭터 프로필 아이콘 로드
+    Sprite GetCharacterProfileIcon(string characterName)
+    {
+        if (string.IsNullOrEmpty(characterName))
+            return null;
+
+        // T나 S 제거 (의상 타입 정보 제거)
+        string cleanName = characterName;
+        if (characterName.Length > 0)
+        {
+            char lastChar = characterName[characterName.Length - 1];
+            if (lastChar == 'S' || lastChar == 's' || lastChar == 'T' || lastChar == 't')
+            {
+                cleanName = characterName.Substring(0, characterName.Length - 1);
+            }
+        }
+
+        // MC, RapM, VocalM, DanceM은 프로필 아이콘 없음 (또는 별도 처리)
+        if (cleanName == "MC" || cleanName == "RapM" || cleanName == "VocalM" || cleanName == "DanceM")
+        {
+            // 마스터들은 프로필 아이콘 없음
+            return null;
+        }
+
+        // Define.Characters enum으로 파싱 시도
+        if (System.Enum.TryParse(cleanName, true, out Define.Characters character))
+        {
+            // 프로필 아이콘 로드
+            Sprite profileIcon = Managers.Resource.LoadSprite($"Characters/Profiles/{cleanName}");
+            return profileIcon;
+        }
+
+        return null;
     }
 
     void CreateEmptyMessage()
@@ -397,16 +483,23 @@ public class SubUI_Log : UI_Base
         BuildLogItems();
     }
 
-    // 캐릭터 이름을 한글로 변환 (MC, RapM, VocalM, DanceM 제외)
+    // 캐릭터 이름을 한글로 변환
     string GetCharacterDisplayName(string characterName)
     {
         if (string.IsNullOrEmpty(characterName))
             return characterName;
 
-        // MC, RapM, VocalM, DanceM은 영어로 그대로 표시
-        if (characterName == "MC" || characterName == "RapM" || 
-            characterName == "VocalM" || characterName == "DanceM")
+        // MC는 영어로 그대로 표시
+        if (characterName == "MC")
             return characterName;
+
+        // RapM, VocalM, DanceM은 한글로 변환
+        if (characterName == "RapM")
+            return "랩 마스터";
+        if (characterName == "VocalM")
+            return "보컬 마스터";
+        if (characterName == "DanceM")
+            return "댄스 마스터";
 
         // Define.Characters enum으로 파싱 시도
         if (System.Enum.TryParse(characterName, true, out Define.Characters character))
