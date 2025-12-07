@@ -316,8 +316,15 @@ public class GameManagerEx
 
                         ++Routine;
                         PreBenefit = CurBenefit;
-                        Debug.Log($"공개된 나의 베네핏 {PreBenefit}" +
-                            $"\n무대컷{Managers.Data.Valance.StageCut[Managers.Game.Stage - 2]} ");
+                        // 순위 발표식은 현재 완료한 경연의 결과를 보여주므로, 현재 경연의 컷을 표시
+                        // Stage 2일 때는 1차 경연 결과를 보여주므로 StageCut[0] 사용
+                        int completedStage = Managers.Game?.Stage ?? 1;
+                        int cutIndex = completedStage - 2; // 완료한 경연의 컷 인덱스
+                        int completedCut = (cutIndex >= 0 && cutIndex < Managers.Data.Valance.StageCut.Length)
+                            ? Managers.Data.Valance.StageCut[cutIndex] : 0;
+                        
+                        Debug.Log($"공개된 나의 베네핏 {PreBenefit}\n" +
+                            $"{completedStage - 1}차 무대컷: {completedCut}");
                         Managers.UI.ShowSceneUI<UI_Ranking>();
 
                     }

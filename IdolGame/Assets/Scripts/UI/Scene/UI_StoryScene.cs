@@ -515,16 +515,23 @@ public class UI_StoryScene : UI_Scene
 			}
 		}
 
-		// 캐릭터 이름을 한글로 변환 (MC, RapM, VocalM, DanceM 제외)
+		// 캐릭터 이름을 한글로 변환
 		string GetCharacterDisplayName(string characterName)
 		{
 			if (string.IsNullOrEmpty(characterName))
 				return characterName;
 
-			// MC, RapM, VocalM, DanceM은 영어로 그대로 표시
-			if (characterName == "MC" || characterName == "RapM" || 
-			    characterName == "VocalM" || characterName == "DanceM")
+			// MC는 영어로 그대로 표시
+			if (characterName == "MC")
 				return characterName;
+
+			// RapM, VocalM, DanceM은 한글로 변환
+			if (characterName == "RapM")
+				return "랩 마스터";
+			if (characterName == "VocalM")
+				return "보컬 마스터";
+			if (characterName == "DanceM")
+				return "댄스 마스터";
 
 			// T나 S가 붙어있으면 제거 (의상 타입 정보 제거)
 			string cleanName = characterName;
@@ -603,21 +610,26 @@ public class UI_StoryScene : UI_Scene
 		if (Managers.Story != null)
 			Managers.Story.ClearHistory();
 		
-        // 탈락 스토리(1), 데뷔 성공(7001), 최종 탈락(8001) 스토리가 끝나면 크레딧 씬으로
+        // 중간 탈락 스토리(1)는 크레딧 없이 바로 타이틀씬으로
+        // 데뷔 성공(7001), 최종 탈락(8001)만 크레딧 씬으로
         int currentID = Managers.Story != null ? Managers.Story.curID : -1;
-        bool isEliminationStory = Managers.Story != null && Managers.Story.IsEliminationStory; // 탈락 스토리 모드 확인
+        bool isEliminationStory = Managers.Story != null && Managers.Story.IsEliminationStory; // 중간 탈락 스토리 모드 확인
         bool isDebutOrFinalEliminationStory = currentID == 7001 || currentID == 8001;
         
-        if (isEliminationStory || isDebutOrFinalEliminationStory)
+        // 중간 탈락 스토리: 크레딧 없이 바로 타이틀씬으로
+        if (isEliminationStory)
         {
-            if (isEliminationStory)
-            {
-                Debug.Log($"[UI_StoryScene] 중간 탈락 스토리 종료 - 크레딧 씬으로 이동 (curID: {currentID})");
-            }
-            else
-            {
-                Debug.Log($"[UI_StoryScene] 데뷔/최종탈락 스토리 종료 - 크레딧 씬으로 이동");
-            }
+            Debug.Log($"[UI_StoryScene] 중간 탈락 스토리 종료 - 타이틀씬으로 이동 (curID: {currentID})");
+            Managers.UI.CloseSceneUI();
+            Managers.UI.ClosePopupUI();
+            Managers.UI.ShowSceneUI<UI_TitleScene>();
+            return;
+        }
+        
+        // 데뷔 성공/최종 탈락: 크레딧 씬으로
+        if (isDebutOrFinalEliminationStory)
+        {
+            Debug.Log($"[UI_StoryScene] 데뷔/최종탈락 스토리 종료 - 크레딧 씬으로 이동");
             Managers.UI.CloseSceneUI();
             Managers.UI.ClosePopupUI();
             Managers.UI.ShowSceneUI<UI_End>();

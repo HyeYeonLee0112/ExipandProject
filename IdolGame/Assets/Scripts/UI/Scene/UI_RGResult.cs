@@ -75,8 +75,14 @@ public class UI_RGResult : UI_Scene
 
         GetObject((int)Panels.ConceptPhoto).gameObject.SetActive(false);
 
+        // 현재 스테이지의 컷: Stage 1 → StageCut[0], Stage 2 → StageCut[1], ...
+        int currentStage = Managers.Game?.Stage ?? 1;
+        int cutIndex = currentStage - 1;
+        int currentCut = (cutIndex >= 0 && cutIndex < Managers.Data.Valance.StageCut.Length)
+            ? Managers.Data.Valance.StageCut[cutIndex] : 0;
+        
         Debug.Log($"현재 베네핏 {Managers.Game.CurBenefit}\n" +
-            $"1차 탈락컷:{Managers.Data.Valance.StageCut[Managers.Game.Stage]}");
+            $"{currentStage}차 탈락컷:{currentCut}");
 
         return true;
     }
