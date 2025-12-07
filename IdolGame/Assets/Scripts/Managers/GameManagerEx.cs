@@ -250,8 +250,11 @@ public class GameManagerEx
             {
                 case 0:
                         ++Routine;
+                        // 5회차 메인스토리 (6001부터 시작, 공통→캐릭터)
+                        // StoryStage = 6일 때 5회차 스토리 (6001부터)
+                        Managers.Story.UpdateRoundBasedID();
+                        Managers.Story.ReloadCommonStoryForCurrentRound();
                         Managers.UI.ShowSceneUI<UI_StoryScene>();
-                        //아이디 지정 필요한가?
                 break;  
 
                 case 1:
@@ -264,19 +267,32 @@ public class GameManagerEx
 
                     }
 
-                    //최종 데뷔
+                    //최종 데뷔 순위발표식
                     Managers.UI.ShowSceneUI<UI_Ranking>();
                 break;
 
                 case 2:
                     ++Routine;
+                    // 순위발표식 후 스토리 (데뷔 성공/실패 분기)
+                    // 탈락: 8001, 데뷔: 7001
+                    bool isDebutSuccess = !Managers.Rank.IsPlayerEliminated();
+                    if (isDebutSuccess)
+                    {
+                        // 데뷔 성공 스토리 (7001)
+                        Managers.Story.StartStoryWithID(7001);
+                    }
+                    else
+                    {
+                        // 데뷔 실패 스토리 (탈락 스토리 8001)
+                        Managers.Story.StartStoryWithID(8001);
+                    }
                     Managers.UI.ShowSceneUI<UI_StoryScene>();
-                    //아이디 지정 필요한가?
                     break;
 
 
                 case 3:
-                    Managers.UI.ShowSceneUI<UI_TitleScene>();
+                    //엔딩크레딧
+                    Managers.UI.ShowSceneUI<UI_End>();
                     break;
             }
 
@@ -486,7 +502,38 @@ public class GameManagerEx
 
     public void StartNewGame()
     {
+        Debug.Log("[GameManagerEx] 새 게임 시작 - 모든 데이터 초기화");
+
         DidEnd = false;
+
+        // StoryManager 초기화 (스토리 상태 리셋)
+        if (Managers.Story != null)
+        {
+            Managers.Story.Reset();
+        }
+
+        // MainCharacter 초기화 (캐릭터 선택 초기화)
+        MainCharacter = null;
+
+        // RankManager 초기화 (순위 데이터 리셋)
+        if (Managers.Rank != null)
+        {
+            Managers.Rank.Init();
+        }
+
+        // RankingData 초기화 (탈락자 목록 초기화)
+        if (Managers.Data != null)
+        {
+            Managers.Data.EnsureRankingData();
+            if (Managers.Data.RankingData != null)
+            {
+                if (Managers.Data.RankingData.eliminatedEntries == null)
+                    Managers.Data.RankingData.eliminatedEntries = new List<RankingEntry>();
+                else
+                    Managers.Data.RankingData.eliminatedEntries.Clear();
+                Debug.Log("[GameManagerEx] RankingData 초기화 완료");
+            }
+        }
 
         //게임 로드: 새 게임 데이터로 로드
         StartData startData = Managers.Data.Start;
@@ -509,6 +556,9 @@ public class GameManagerEx
         PreBenefit = startData.benefit;  // startData에서 benefit 값 가져오기
         CurBenefit = startData.benefit;  // startData에서 benefit 값 가져오기
 
+        // 첫 곡은 내꺼야
+        Managers.Game.SongID = (int)Define.Songs.내꺼야;
+
         // 플레이 가능한 곡 목록 초기화 (크기 6, 숫자 2부터)
         PlayableSong = new List<int>();
         for (int i = 2; i <= 7; i++)
@@ -518,6 +568,22 @@ public class GameManagerEx
 
         // 온보딩(캐릭터 설정 & 튜토리얼) 완료 여부 초기화
         HasCompletedOnboarding = false;
+
+        // 스토리 데이터 다시 로드 (이전 게임의 스토리 상태 제거)
+        if (Managers.Data != null && Managers.Data.Stories != null)
+        {
+            // 스토리 데이터를 다시 로드하여 이전 게임의 상태 제거
+            var storyLoader = Managers.Data.LoadData<DialogueDataLoader>("StoryData");
+            if (storyLoader != null && storyLoader.data != null)
+            {
+                Managers.Data.Stories.Clear();
+                foreach (var dialogue in storyLoader.data)
+                {
+                    Managers.Data.Stories.Add(dialogue.DialogueID, dialogue);
+                }
+                Debug.Log("[GameManagerEx] 스토리 데이터 다시 로드 완료");
+            }
+        }
 
         //데이터 로드true 될때까지 대기
         Managers.UI.ShowSceneUI<UI_Loading>();

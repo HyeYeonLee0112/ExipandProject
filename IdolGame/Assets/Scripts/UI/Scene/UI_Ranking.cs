@@ -40,6 +40,8 @@ public class UI_Ranking : UI_Scene
     private List<RankingEntry> _allEntries; // 정렬된 전체 순위 (rank 1이 앞)
     private int _nextExclusiveIndex; // 다음에 소비할 상한 인덱스(Other 영역용), [0, _nextExclusiveIndex) 중 아직 표시 안 한 구간
     private bool _showingDebut = false; // 데뷔 6명 표시 중인지
+    private bool _isFinalStage = false; // 최종 스테이지(데뷔)인지
+    private int _finalStagePageIndex = 0; // 최종 스테이지에서 페이지 인덱스 (0: 7~21위, 1: 1~6위, 2: 종료)
 
     public override bool Init()
     {
@@ -178,6 +180,9 @@ public class UI_Ranking : UI_Scene
         int currentStage = Managers.Game != null ? Managers.Game.Stage : 0;
         bool isFinalStage = currentStage >= 5; // 마지막 스테이지(데뷔) 확인
 
+        _isFinalStage = isFinalStage;
+        _finalStagePageIndex = 0;
+
         // 스테이지 텍스트 표시
         if (GetText((int)Texts.StageText) != null)
         {
@@ -195,21 +200,22 @@ public class UI_Ranking : UI_Scene
         // RankManager에서 순위 생성 (rank 1이 앞에 오는 내림차순 구조)
         _allEntries = Managers.Rank.CreateDummyRankingData();
 
-        // 마지막 스테이지(데뷔)일 때는 바로 데뷔 트랜스폼만 표시
         if (isFinalStage)
         {
-            _showingDebut = true;
-            ShowDebutTop6();
-            return;
+            // 최종 스테이지: 7~21위 → 1~6위 순서로 두 페이지만 사용
+            _showingDebut = false;
+            ShowNextPage();
         }
+        else
+        {
+            // OtherTransform에서는 끝에서부터 15명씩 보여주고, 마지막 6명은 DebutTransform에 표시
+            // 마지막 순위(최하위)부터 표시하기 위해 끝 인덱스부터 시작
+            _nextExclusiveIndex = _allEntries.Count; // 전체 끝에서부터 15명씩 소비, 남은 인원이 6 이하면 데뷔 페이지
+            _showingDebut = false;
 
-        // OtherTransform에서는 끝에서부터 15명씩 보여주고, 마지막 6명은 DebutTransform에 표시
-        // 마지막 순위(최하위)부터 표시하기 위해 끝 인덱스부터 시작
-        _nextExclusiveIndex = _allEntries.Count; // 전체 끝에서부터 15명씩 소비, 남은 인원이 6 이하면 데뷔 페이지
-        _showingDebut = false;
-
-        // 첫 페이지 표시
-        ShowNextPage();
+            // 첫 페이지 표시
+            ShowNextPage();
+        }
     }
 
     /// <summary>
@@ -244,6 +250,38 @@ public class UI_Ranking : UI_Scene
     }
 
     /// <summary>
+    /// NPC 캐릭터에게 NPC1~NPC6 중 하나의 아이콘 번호를 반환 (일관성 유지)
+    /// </summary>
+    /// <param name="entry">순위 데이터</param>
+    /// <returns>1~6 사이의 NPC 아이콘 번호</returns>
+    int GetNPCIconNumber(RankingEntry entry)
+    {
+        // characterID나 characterName의 해시값을 사용해서 1~6 사이의 숫자 결정
+        // 같은 NPC는 항상 같은 이미지를 사용하도록 일관성 유지
+        int hashValue = 0;
+        
+        if (entry.characterID != -1)
+        {
+            // characterID가 있으면 ID 기반
+            hashValue = entry.characterID;
+        }
+        else if (!string.IsNullOrEmpty(entry.characterName))
+        {
+            // characterName 기반 해시
+            hashValue = entry.characterName.GetHashCode();
+        }
+        else
+        {
+            // 둘 다 없으면 rank 기반
+            hashValue = entry.rank;
+        }
+        
+        // 1~6 사이의 숫자로 변환
+        int npcNumber = (Mathf.Abs(hashValue) % 6) + 1;
+        return npcNumber;
+    }
+
+    /// <summary>
     /// 개별 순위 아이템 UI 업데이트
     /// UI 구조: CharacterObj -> CharacterIcon, CharacterRank/Text (TMP), CharacterName/Text (TMP)
     /// </summary>
@@ -260,12 +298,13 @@ public class UI_Ranking : UI_Scene
         if (Managers.Data != null && Managers.Data.Characters != null && Managers.Data.Characters.ContainsKey(entry.characterID))
             charData = Managers.Data.Characters[entry.characterID];
 
-        // 탈락 여부에 따른 회색 처리
+        // 탈락 여부에 따른 색상 처리
         bool isEliminated = entry.isEliminated;
-        Color nameColor = entry.isPlayer
+        bool isPlayer = entry.isPlayer;
+        Color nameColor = isPlayer
             ? (ColorUtility.TryParseHtmlString("#9520b6", out var c) ? c : new Color(149f / 255f, 32f / 255f, 182f / 255f, 1f))
             : Color.black;
-        Color eliminatedColor = Color.gray; // 탈락 시 회색
+        Color eliminatedColor = Color.gray; // 탈락 시 회색 (플레이어는 예외적으로 보라색 유지)
 
         // 순위 번호 표시: CharacterRank -> Text (TMP)
         GameObject rankObj = Util.FindChild(itemObj, "CharacterRank", true);
@@ -275,7 +314,8 @@ public class UI_Ranking : UI_Scene
             if (rankText != null)
             {
                 rankText.text = $"{entry.rank}위";
-                rankText.color = isEliminated ? eliminatedColor : Color.black;
+                // 순위 텍스트는 구분 없이 항상 동일한 색상 사용 (가독성 우선)
+                rankText.color = Color.black;
                 rankObj.SetActive(true);
             }
         }
@@ -291,41 +331,147 @@ public class UI_Ranking : UI_Scene
                 Util.FindChild<TextMeshProUGUI>(nameObj, "Text (TMP)", true) ?? Util.FindChild<TextMeshProUGUI>(nameObj, "Text", true) :
                 nameObj.GetComponentInChildren<TextMeshProUGUI>(true);
 
-            if (nameText != null)
+                if (nameText != null)
+                {
+                    nameText.text = entry.characterName;
+                    nameText.gameObject.SetActive(true);
+                    // 플레이어는 탈락해도 보라색 유지, 그 외는 탈락 시 회색
+                    nameText.color = isEliminated && !isPlayer ? eliminatedColor : nameColor;
+                }
+
+            // 이름 패널(배경) 색상: 탈락 시 살짝 회색, 생존 시 흰색
+            Image nameBg = nameObj.GetComponent<Image>() ?? nameObj.GetComponentInChildren<Image>(true);
+            if (nameBg != null)
             {
-                nameText.text = entry.characterName;
-                nameText.gameObject.SetActive(true);
-                nameText.color = isEliminated ? eliminatedColor : nameColor;
+                // 너무 진하지 않게 약간만 어둡게
+                nameBg.color = isEliminated
+                    ? new Color(0.9f, 0.9f, 0.9f, 1f)
+                    : Color.white;
             }
         }
 
-        // 전체 오브젝트 회색 처리 (CanvasGroup이나 Image의 alpha 조정)
+        // 전체 오브젝트 투명도 설정 (현재는 모두 불투명 유지)
         CanvasGroup canvasGroup = itemObj.GetComponent<CanvasGroup>();
         if (canvasGroup == null)
             canvasGroup = itemObj.AddComponent<CanvasGroup>();
-        canvasGroup.alpha = isEliminated ? 0.5f : 1.0f; // 탈락 시 반투명 처리
+        canvasGroup.alpha = 1.0f; // 탈락 여부와 관계없이 항상 불투명
 
         // 캐릭터 아이콘 표시: CharacterIcon -> Image
-        //GameObject iconObj = Util.FindChild(itemObj, "CharacterIcon", true);
-        //if (iconObj != null && charData != null)
-        //{
-        //    Image characterImage = iconObj.GetComponent<Image>();
-        //    if (characterImage == null)
-        //        characterImage = iconObj.GetComponentInChildren<Image>();
-        //    if (characterImage != null)
-        //    {
-        //        try
-        //        {
-        //            Sprite characterSprite = GetCharacter($"School/{charData.Name}");
-        //            if (characterSprite != null)
-        //            {
-        //                characterImage.sprite = characterSprite;
-        //                iconObj.SetActive(true);
-        //            }
-        //        }
-        //        catch { }
-        //    }
-        //}
+        // 특정 캐릭터들만 아이콘 적용 (Choha, Jian, Yeonwoo, Seungyeon, Chahyun, Heena)
+        GameObject iconObj = Util.FindChild(itemObj, "CharacterIcon", true);
+        if (iconObj != null)
+        {
+            Image characterImage = iconObj.GetComponent<Image>();
+            if (characterImage == null)
+                characterImage = iconObj.GetComponentInChildren<Image>();
+            
+            if (characterImage != null)
+            {
+                // 아이콘을 적용할 캐릭터 목록
+                HashSet<string> iconCharacters = new HashSet<string>(System.StringComparer.OrdinalIgnoreCase)
+                {
+                    "Choha", "Jian", "Yeonwoo", "Seungyeon", "Chahyun", "Heena"
+                };
+
+                bool hasIcon = false;
+
+                // 캐릭터 데이터가 있고 해당 캐릭터인 경우에만 아이콘 로드
+                if (charData != null)
+                {
+                    // 캐릭터 이름 확인 (영문 이름 우선)
+                    string characterName = charData.Name;
+                    if (string.IsNullOrEmpty(characterName))
+                        characterName = charData.NameKR;
+
+                    // 해당 캐릭터인 경우에만 아이콘 로드
+                    if (!string.IsNullOrEmpty(characterName) && iconCharacters.Contains(characterName))
+                    {
+                        try
+                        {
+                            // Rank 폴더에서 캐릭터 이름으로 아이콘 로드
+                            Sprite characterIcon = Managers.Resource.LoadSprite($"Characters/Rank/{characterName}");
+                            if (characterIcon != null)
+                            {
+                                characterImage.sprite = characterIcon;
+                                hasIcon = true;
+                            }
+                        }
+                        catch
+                        {
+                            // 에러 발생 시 기본 상태로
+                        }
+                    }
+                }
+
+                // NPC 캐릭터인 경우 NPC1~NPC6 이미지 랜덤 배정
+                if (!hasIcon && !isPlayer)
+                {
+                    // NPC인지 확인
+                    // 1. charData가 null이거나 characterID가 -1인 경우
+                    // 2. charData가 있지만 특정 캐릭터 목록에 없는 경우
+                    bool isNPC = false;
+                    
+                    if (charData == null || entry.characterID == -1)
+                    {
+                        isNPC = true;
+                    }
+                    else if (charData != null)
+                    {
+                        // 캐릭터 이름 확인
+                        string characterName = charData.Name;
+                        if (string.IsNullOrEmpty(characterName))
+                            characterName = charData.NameKR;
+                        
+                        // 특정 캐릭터 목록에 없으면 NPC로 간주
+                        if (string.IsNullOrEmpty(characterName) || !iconCharacters.Contains(characterName))
+                        {
+                            isNPC = true;
+                        }
+                    }
+                    
+                    if (isNPC)
+                    {
+                        try
+                        {
+                            // characterID나 characterName의 해시값을 사용해서 NPC1~6 중 하나 결정
+                            // 같은 NPC는 항상 같은 이미지를 사용하도록 일관성 유지
+                            int npcNumber = GetNPCIconNumber(entry);
+                            Sprite npcIcon = Managers.Resource.LoadSprite($"Characters/Rank/NPC{npcNumber}");
+                            if (npcIcon != null)
+                            {
+                                characterImage.sprite = npcIcon;
+                                hasIcon = true;
+                            }
+                        }
+                        catch
+                        {
+                            // 에러 발생 시 기본 상태로
+                        }
+                    }
+                }
+
+                // 아이콘이 없는 경우 스프라이트를 null로 설정하여 이전 아이콘이 남지 않도록 함
+                if (!hasIcon)
+                {
+                    characterImage.sprite = null;
+                }
+
+                // 아이콘 스프라이트는 그대로 두고, 탈락 여부에 따라 색상(밝기)만 조절
+                if (isEliminated)
+                {
+                    // 탈락자는 약간 어둡게 (회색 톤)
+                    characterImage.color = new Color(0.6f, 0.6f, 0.6f, 1f);
+                }
+                else
+                {
+                    // 생존자는 원래 색상 (흰색)
+                    characterImage.color = Color.white;
+                }
+                
+                // 아이콘 오브젝트는 항상 활성화 상태 유지
+                iconObj.SetActive(true);
+            }
+        }
     }
 
     /// <summary>
@@ -362,7 +508,20 @@ public class UI_Ranking : UI_Scene
     /// </summary>
     private void CheckPlayerEliminationAndProceed()
     {
-        // 플레이어 탈락 확인
+        // 현재 스테이지 확인
+        int currentStage = Managers.Game != null ? Managers.Game.Stage : 0;
+        bool isFinalStage = currentStage >= 5; // 마지막 스테이지(데뷔) 확인
+
+        // 최종 스테이지(데뷔)는 GameManagerEx.RoutineExcute()에서
+        // 데뷔/최종탈락 스토리 분기를 모두 처리하므로 여기서는 그냥 루틴만 진행한다.
+        if (isFinalStage)
+        {
+            Debug.Log("[UI_Ranking] 최종 스테이지 - 데뷔/탈락 분기는 GameManagerEx에서 처리");
+            Managers.Game.RoutineExcute();
+            return;
+        }
+
+        // 중간 스테이지인 경우: 기존 로직 유지
         bool isPlayerEliminated = Managers.Rank.IsPlayerEliminated();
         if (isPlayerEliminated)
         {
@@ -386,7 +545,33 @@ public class UI_Ranking : UI_Scene
         if (_allEntries == null || _allEntries.Count == 0)
             return;
 
-        // 이미 데뷔 페이지를 보여줬으면 다음 루틴으로
+        // 최종 스테이지(데뷔)인 경우: 7~21위 → 1~6위 → 루틴 진행
+        if (_isFinalStage)
+        {
+            if (_finalStagePageIndex == 0)
+            {
+                // 첫 페이지: 7~21위만 표시
+                ShowFinalStageRanking();
+                _finalStagePageIndex = 1;
+                return;
+            }
+            else if (_finalStagePageIndex == 1)
+            {
+                // 두 번째 페이지: 1~6위(데뷔)만 표시
+                ShowDebutTop6();
+                _finalStagePageIndex = 2;
+                _showingDebut = true;
+                return;
+            }
+            else
+            {
+                // 그 이후 클릭: 루틴 진행
+                CheckPlayerEliminationAndProceed();
+                return;
+            }
+        }
+
+        // 이미 데뷔 페이지를 보여줬으면 다음 루틴으로 (중간 스테이지용)
         if (_showingDebut)
         {
             CheckPlayerEliminationAndProceed();
@@ -476,5 +661,46 @@ public class UI_Ranking : UI_Scene
             }
             debutObjects[i].SetActive(i < top6.Count);
         }
+    }
+
+    private void ShowFinalStageRanking()
+    {
+        if (_allEntries == null || _allEntries.Count == 0)
+            return;
+
+        // 7~21위 (최대 15명)
+        List<RankingEntry> next15 = new List<RankingEntry>();
+
+        foreach (var entry in _allEntries)
+        {
+            if (entry.rank >= 7 && entry.rank <= 21)
+                next15.Add(entry);
+        }
+
+        next15.Sort((a, b) => a.rank.CompareTo(b.rank));
+
+        var otherTransform = Get<Transform>((int)Trans.OtherTransform) ?? FindTransformByNames("OtherTransform", "Other");
+        var debutTransform = Get<Transform>((int)Trans.DebutTransform) ?? FindTransformByNames("DebutTransform", "Debut");
+
+        if (otherTransform != null) otherTransform.gameObject.SetActive(true);
+        if (debutTransform != null) debutTransform.gameObject.SetActive(false);
+
+        // OtherTransform: 7~21위 표시
+        for (int i = 0; i < rankingObjects.Count; i++)
+        {
+            if (i < next15.Count)
+            {
+                UpdateRankingItem(rankingObjects[i], next15[i]);
+                rankingObjects[i].SetActive(true);
+            }
+            else
+            {
+                rankingObjects[i].SetActive(false);
+            }
+        }
+
+        // DebutTransform은 이 단계에서는 숨김 (다음 페이지에서 ShowDebutTop6()로 표시)
+        foreach (var go in debutObjects)
+            go.SetActive(false);
     }
 }

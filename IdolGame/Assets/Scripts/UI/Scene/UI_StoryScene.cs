@@ -192,13 +192,26 @@ public class UI_StoryScene : UI_Scene
             yield return null;
         }
         
-        // 탈락 스토리인지 확인 (curID가 1이면 탈락 스토리)
-        bool isEliminationStory = Managers.Story.curID == 1 && Managers.Story.startID == 1;
+        // 탈락 스토리(1) 또는 데뷔/최종탈락 스토리(7001, 8001)인지 확인
+        int currentID = Managers.Story.curID;
+        bool isEliminationStory = Managers.Story != null && Managers.Story.IsEliminationStory; // 탈락 스토리 모드 확인
+        bool isDebutOrFinalEliminationStory = currentID == 7001 || currentID == 8001;
         
         if (isEliminationStory)
         {
-            // 탈락 스토리는 이미 StartEliminationStory()에서 설정되었으므로 그대로 사용
-            Debug.Log($"[UI_StoryScene] 탈락 스토리 표시 - startID: {Managers.Story.startID}, curID: {Managers.Story.curID}");
+            // 중간 탈락 스토리: 공통 스토리 없이 캐릭터 스토리만 표시
+            // 이미 StartEliminationStory()에서 캐릭터 스토리만 로드되었으므로 그대로 사용
+            Debug.Log($"[UI_StoryScene] 중간 탈락 스토리 표시 - startID: {Managers.Story.startID}, curID: {Managers.Story.curID} (공통 스토리 제외)");
+        }
+        else if (isDebutOrFinalEliminationStory)
+        {
+            // 데뷔 성공(7001) 또는 최종 탈락(8001) 스토리: 캐릭터 스토리만 사용 (공통 스토리 로드 안 함)
+            // 캐릭터 스토리 파일에서 해당 ID 로드
+            if (Managers.Game != null && Managers.Game.MainCharacter != null)
+            {
+                Managers.Story.LoadCharacterStoryForSpecificID(Managers.Game.MainCharacter.Name, currentID);
+            }
+            Debug.Log($"[UI_StoryScene] 데뷔/최종탈락 스토리 표시 - startID: {Managers.Story.startID}, curID: {Managers.Story.curID}");
         }
         else
         {
@@ -223,7 +236,9 @@ public class UI_StoryScene : UI_Scene
 
     void ShowCurrentStory()
     {
-        //Debug.Log("[UI_StoryScene] ShowCurrentStory 호출");
+        // 디버그: 현재 스토리 ID 로그
+        if (Managers.Story != null)
+            Debug.Log($"[UI_StoryScene] ShowCurrentStory 호출 - curID: {Managers.Story.curID}");
 
         // StoryManager가 초기화되었는지 확인
         if (Managers.Story == null)
@@ -265,8 +280,8 @@ public class UI_StoryScene : UI_Scene
 					}
 				}
 
-				// 화자 스탠딩 이미지 갱신
-				SetSpeakerPortrait(currentDialogue.Char);
+				// 화자 스탠딩 이미지 갱신 (양쪽 지원)
+				SetPortraits(currentDialogue);
             //Debug.Log($"[UI_StoryScene] 대화 표시: {currentDialogue.Dialogue}");
         }
         else
@@ -279,28 +294,209 @@ public class UI_StoryScene : UI_Scene
         }
     }
 
-		void SetSpeakerPortrait(string speakerName)
+		// 캐릭터 이름과 의상 정보 파싱 (S/T 형식만 지원)
+		private (string characterName, string costumeType) ParseCharacterInfo(string charInfo)
 		{
-			// 현재 화자를 오른쪽에
-			ClearPortraits();
+			if (string.IsNullOrEmpty(charInfo))
+				return (null, null);
 
-			if (string.IsNullOrEmpty(speakerName))
+			string characterName = null;
+			string costumeType = null;
+
+			// 짧은 형식 확인 (예: "ChohaS", "ChohaT")
+			char lastChar = charInfo[charInfo.Length - 1];
+			if (lastChar == 'S' || lastChar == 's')
+			{
+				// 마지막 문자가 S면 School
+				characterName = charInfo.Substring(0, charInfo.Length - 1);
+				costumeType = "School";
+			}
+			else if (lastChar == 'T' || lastChar == 't')
+			{
+				// 마지막 문자가 T면 Training
+				characterName = charInfo.Substring(0, charInfo.Length - 1);
+				costumeType = "Training";
+			}
+			else
+			{
+				// 의상 타입 없음 (기본값)
+				characterName = charInfo;
+				costumeType = null;
+			}
+
+			return (characterName, costumeType);
+		}
+
+		// 양쪽 캐릭터 포트레이트 설정
+		void SetPortraits(DialogueData dialogue)
+		{
+			if (dialogue == null)
+			{
+				ClearPortraits();
 				return;
+			}
 
-        // GetCharacter 메서드를 사용하여 동적으로 이미지 로드
-        Enum.TryParse(speakerName, out Define.Characters character);
-        Sprite sprite = GetCharacter(character);
+			// LeftChar와 RightChar가 있으면 우선 사용, 없으면 기존 Character 사용
+			string leftCharInfo = !string.IsNullOrEmpty(dialogue.LeftChar) ? dialogue.LeftChar : null;
+			string rightCharInfo = !string.IsNullOrEmpty(dialogue.RightChar) ? dialogue.RightChar : dialogue.Char;
 
-        if (sprite != null)
-        {
-            _imageRight.sprite = sprite;
-            _imageRight.color = Color.white;
-            _imageRight.enabled = true;
-        }
-        else
-        {
-            Debug.LogWarning($"[UI_StoryScene] 화자에 대한 스탠딩 이미지 없음: {speakerName}");
-        }
+			Debug.Log($"[UI_StoryScene] SetPortraits - LeftChar: '{dialogue.LeftChar}', RightChar: '{dialogue.RightChar}', Character: '{dialogue.Char}'");
+			Debug.Log($"[UI_StoryScene] 파싱된 값 - leftCharInfo: '{leftCharInfo}', rightCharInfo: '{rightCharInfo}'");
+
+			// 화자 이름 파싱 (Character 필드에서)
+			string speakerName = null;
+			if (!string.IsNullOrEmpty(dialogue.Char))
+			{
+				var (parsedName, _) = ParseCharacterInfo(dialogue.Char);
+				speakerName = parsedName;
+			}
+
+			// 왼쪽 캐릭터 이름 파싱 (중복 체크용)
+			string leftCharName = null;
+			if (!string.IsNullOrEmpty(leftCharInfo))
+			{
+				var (parsedName, _) = ParseCharacterInfo(leftCharInfo);
+				leftCharName = parsedName;
+			}
+
+			// 둘 다 비어있으면 모두 지움
+			if (string.IsNullOrEmpty(leftCharInfo) && string.IsNullOrEmpty(rightCharInfo))
+			{
+				ClearPortraits();
+				return;
+			}
+
+			// 왼쪽 캐릭터 설정
+			if (!string.IsNullOrEmpty(leftCharInfo))
+			{
+				var (charName, costumeType) = ParseCharacterInfo(leftCharInfo);
+				Debug.Log($"[UI_StoryScene] 왼쪽 파싱 결과 - charName: '{charName}', costumeType: '{costumeType}'");
+				
+				if (!string.IsNullOrEmpty(charName) && Enum.TryParse(charName, true, out Define.Characters leftCharacter))
+				{
+					Sprite leftSprite = !string.IsNullOrEmpty(costumeType) 
+						? GetCharacter(leftCharacter, costumeType) 
+						: GetCharacter(leftCharacter);
+					
+					Debug.Log($"[UI_StoryScene] 왼쪽 스프라이트 로드 - character: {leftCharacter}, costumeType: '{costumeType}', sprite: {(leftSprite != null ? "있음" : "없음")}");
+					
+					if (leftSprite != null)
+					{
+						_imageLeft.sprite = leftSprite;
+						// 나레이션이면 모든 캐릭터 밝게, 화자가 있으면 화자만 밝게
+						bool isSpeaker = string.IsNullOrEmpty(speakerName) || // 나레이션이면 밝게
+						                 charName.Equals(speakerName, System.StringComparison.OrdinalIgnoreCase);
+						_imageLeft.color = isSpeaker ? Color.white : new Color(0.5f, 0.5f, 0.5f, 1f); // 화자가 아니면 어둡게
+						_imageLeft.enabled = true;
+						Debug.Log($"[UI_StoryScene] 왼쪽 캐릭터 표시 성공: {leftCharacter} (화자: {isSpeaker}, 나레이션: {string.IsNullOrEmpty(speakerName)})");
+					}
+					else
+					{
+						Debug.LogWarning($"[UI_StoryScene] 왼쪽 캐릭터 스탠딩 이미지 없음: {leftCharInfo}");
+						// 이미지가 없으면 왼쪽 지움
+						if (_imageLeft != null)
+						{
+							_imageLeft.sprite = null;
+							_imageLeft.color = new Color(1, 1, 1, 0);
+							_imageLeft.enabled = false;
+						}
+					}
+				}
+				else
+				{
+					Debug.LogWarning($"[UI_StoryScene] 왼쪽 캐릭터 파싱 실패 - charName: '{charName}'");
+					// 파싱 실패 시 왼쪽 지움
+					if (_imageLeft != null)
+					{
+						_imageLeft.sprite = null;
+						_imageLeft.color = new Color(1, 1, 1, 0);
+						_imageLeft.enabled = false;
+					}
+				}
+			}
+			else
+			{
+				// LeftChar가 비어있으면 왼쪽 지움
+				if (_imageLeft != null)
+				{
+					_imageLeft.sprite = null;
+					_imageLeft.color = new Color(1, 1, 1, 0);
+					_imageLeft.enabled = false;
+				}
+			}
+
+			// 오른쪽 캐릭터 설정
+			if (!string.IsNullOrEmpty(rightCharInfo))
+			{
+				var (charName, costumeType) = ParseCharacterInfo(rightCharInfo);
+				Debug.Log($"[UI_StoryScene] 오른쪽 파싱 결과 - charName: '{charName}', costumeType: '{costumeType}'");
+				
+				// LeftChar와 Character가 같은 캐릭터면 오른쪽에 표시하지 않음
+				if (!string.IsNullOrEmpty(leftCharName) && 
+				    !string.IsNullOrEmpty(charName) && 
+				    leftCharName.Equals(charName, System.StringComparison.OrdinalIgnoreCase))
+				{
+					Debug.Log($"[UI_StoryScene] 왼쪽과 오른쪽이 같은 캐릭터({charName})이므로 오른쪽 표시 안 함");
+					if (_imageRight != null)
+					{
+						_imageRight.sprite = null;
+						_imageRight.color = new Color(1, 1, 1, 0);
+						_imageRight.enabled = false;
+					}
+				}
+				else if (!string.IsNullOrEmpty(charName) && Enum.TryParse(charName, true, out Define.Characters rightCharacter))
+				{
+					Debug.Log($"[UI_StoryScene] 오른쪽 Enum 파싱 성공 - character: {rightCharacter}");
+					Sprite rightSprite = !string.IsNullOrEmpty(costumeType) 
+						? GetCharacter(rightCharacter, costumeType) 
+						: GetCharacter(rightCharacter);
+					
+					Debug.Log($"[UI_StoryScene] 오른쪽 스프라이트 로드 - character: {rightCharacter}, costumeType: '{costumeType}', sprite: {(rightSprite != null ? "있음" : "없음")}");
+					
+					if (rightSprite != null)
+					{
+						_imageRight.sprite = rightSprite;
+						// 나레이션이면 모든 캐릭터 밝게, 화자가 있으면 화자만 밝게
+						bool isSpeaker = string.IsNullOrEmpty(speakerName) || // 나레이션이면 밝게
+						                 charName.Equals(speakerName, System.StringComparison.OrdinalIgnoreCase);
+						_imageRight.color = isSpeaker ? Color.white : new Color(0.5f, 0.5f, 0.5f, 1f); // 화자가 아니면 어둡게
+						_imageRight.enabled = true;
+						Debug.Log($"[UI_StoryScene] 오른쪽 캐릭터 표시 성공: {rightCharacter} (화자: {isSpeaker}, 나레이션: {string.IsNullOrEmpty(speakerName)})");
+					}
+					else
+					{
+						Debug.LogWarning($"[UI_StoryScene] 오른쪽 캐릭터 스탠딩 이미지 없음: {rightCharInfo} (character: {rightCharacter}, costumeType: '{costumeType}')");
+						// 이미지가 없으면 오른쪽 지움
+						if (_imageRight != null)
+						{
+							_imageRight.sprite = null;
+							_imageRight.color = new Color(1, 1, 1, 0);
+							_imageRight.enabled = false;
+						}
+					}
+				}
+				else
+				{
+					Debug.LogWarning($"[UI_StoryScene] 오른쪽 캐릭터 Enum 파싱 실패 - charName: '{charName}'");
+					// 파싱 실패 시 오른쪽 지움
+					if (_imageRight != null)
+					{
+						_imageRight.sprite = null;
+						_imageRight.color = new Color(1, 1, 1, 0);
+						_imageRight.enabled = false;
+					}
+				}
+			}
+			else
+			{
+				// RightChar와 Character가 모두 비어있으면 오른쪽 지움
+				if (_imageRight != null)
+				{
+					_imageRight.sprite = null;
+					_imageRight.color = new Color(1, 1, 1, 0);
+					_imageRight.enabled = false;
+				}
+			}
 		}
 
 		void ClearPortraits()
@@ -330,8 +526,19 @@ public class UI_StoryScene : UI_Scene
 			    characterName == "VocalM" || characterName == "DanceM")
 				return characterName;
 
+			// T나 S가 붙어있으면 제거 (의상 타입 정보 제거)
+			string cleanName = characterName;
+			if (characterName.Length > 0)
+			{
+				char lastChar = characterName[characterName.Length - 1];
+				if (lastChar == 'S' || lastChar == 's' || lastChar == 'T' || lastChar == 't')
+				{
+					cleanName = characterName.Substring(0, characterName.Length - 1);
+				}
+			}
+
 			// Define.Characters enum으로 파싱 시도
-			if (Enum.TryParse(characterName, true, out Define.Characters character))
+			if (Enum.TryParse(cleanName, true, out Define.Characters character))
 			{
 				// CharacterData에서 한글 이름 찾기
 				if (Managers.Data?.Characters != null)
@@ -375,8 +582,11 @@ public class UI_StoryScene : UI_Scene
     }
     public void OnClickSkip(PointerEventData e)
     {
-		// 스토리 스킵 시 스토리 라운드 증가 후 종료 처리
-		if (Managers.Game != null)
+		// 탈락 스토리 모드일 때는 스토리 라운드 증가하지 않음
+		bool isEliminationStory = Managers.Story != null && Managers.Story.IsEliminationStory;
+		
+		// 스토리 스킵 시 스토리 라운드 증가 후 종료 처리 (탈락 스토리 제외)
+		if (Managers.Game != null && !isEliminationStory)
 			Managers.Game.StoryStage++;
 		
 		// 로그 데이터 초기화
@@ -392,6 +602,27 @@ public class UI_StoryScene : UI_Scene
 		// 로그 데이터 초기화 (스토리 종료 시)
 		if (Managers.Story != null)
 			Managers.Story.ClearHistory();
+		
+        // 탈락 스토리(1), 데뷔 성공(7001), 최종 탈락(8001) 스토리가 끝나면 크레딧 씬으로
+        int currentID = Managers.Story != null ? Managers.Story.curID : -1;
+        bool isEliminationStory = Managers.Story != null && Managers.Story.IsEliminationStory; // 탈락 스토리 모드 확인
+        bool isDebutOrFinalEliminationStory = currentID == 7001 || currentID == 8001;
+        
+        if (isEliminationStory || isDebutOrFinalEliminationStory)
+        {
+            if (isEliminationStory)
+            {
+                Debug.Log($"[UI_StoryScene] 중간 탈락 스토리 종료 - 크레딧 씬으로 이동 (curID: {currentID})");
+            }
+            else
+            {
+                Debug.Log($"[UI_StoryScene] 데뷔/최종탈락 스토리 종료 - 크레딧 씬으로 이동");
+            }
+            Managers.UI.CloseSceneUI();
+            Managers.UI.ClosePopupUI();
+            Managers.UI.ShowSceneUI<UI_End>();
+            return;
+        }
 		
         // 스토리 라운드 증가 (온보딩 완료 여부와 관계없이)
         if (Managers.Game != null)

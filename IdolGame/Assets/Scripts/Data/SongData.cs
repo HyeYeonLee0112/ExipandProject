@@ -6,7 +6,7 @@ public class SongData
 {
     public int ID;
     public string Name;
-    public string Concept; //필요할까?
+    public string Concept; 
     public float BPM;
     public string Stat1;
     public string Stat2;

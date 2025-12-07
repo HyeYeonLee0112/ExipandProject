@@ -9,7 +9,7 @@ public class _CharacterData
 {
     public int ID;
     public string Name;
-    public string Concept;//필요할까
+    public string Concept;
     public string Stat1;
     public string Stat2;
 
@@ -19,7 +19,7 @@ public class _CharacterData
     public string Info;
 
     public string StandingImagePath; //경로 (기본)
-    public string TraingImagePath; //경로 2 (훈련)
+    public string TraningImagePath; //경로 2 (훈련)
 
     [NonSerialized] public Define.Characters NameEnum;
     [NonSerialized] public Define.Concept ConceptEnum;
@@ -47,7 +47,7 @@ public class _CharacterData
         }
         else
         {
-            return Managers.Resource.LoadSprite($"Characters/{TraingImagePath}");
+            return Managers.Resource.LoadSprite($"Characters/{TraningImagePath}");
         }
         
     }
