@@ -41,6 +41,7 @@ public class SubUI_Schedule : UI_Popup
         Fri_FieldText,
 
         GoalText,
+        Event_Text,
 
 
     }
@@ -79,6 +80,16 @@ public class SubUI_Schedule : UI_Popup
                     GetText(i).text = $" 어떤 무대를 하게 될까?";
                 else
                     GetText(i).text = $"이번 경연곡: {Managers.Game.SongName}";
+
+            }
+            else if(i == (int)Txts.Event_Text)
+            {
+                if (Managers.Game.Routine == (int)Define.Routine.Week1)
+                    GetText(i).text = "순위발표";
+                else if (Managers.Game.Routine == (int)Define.Routine.Week2)
+                    GetText(i).text = "스토리";
+                else if (Managers.Game.Routine == (int)Define.Routine.Week3)
+                    GetText(i).text = "리듬게임";
 
             }
             else

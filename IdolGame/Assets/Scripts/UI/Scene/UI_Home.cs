@@ -57,7 +57,7 @@ public class UI_Home : UI_Scene
 
         // 스테이지와 주 텍스트는 별도로 할당
         GetText((int)Txts.DateText).text = $"{Managers.Game.Month}월 {Managers.Game.Day}일";
-        GetText((int)Txts.StageText).text = $"Stage {Managers.Game.Stage}";
+        GetText((int)Txts.StageText).text = $"{Managers.Game.Stage}차 경연";
         GetText((int)Txts.DDayText).text = $"D-{Managers.Game.Week * 7}";
         
         GetObject((int)Objects.PlayerImage).GetComponent<Image>().sprite 
