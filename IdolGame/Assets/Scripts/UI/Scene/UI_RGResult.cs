@@ -84,7 +84,7 @@ public class UI_RGResult : UI_Scene
     string getReactionText()
     {
         int grade;
-        if (GameScene.Score >= Managers.Data.Valance.MaxScore)
+        if (GameScene.Score >= Managers.Data.Valance.MaxScore * 0.9)
             grade = (int)Define.StageAssessmentType.Good;
         else if (GameScene.Score >= Managers.Data.Valance.MaxScore*0.4)
             grade = (int)Define.StageAssessmentType.Normal;
