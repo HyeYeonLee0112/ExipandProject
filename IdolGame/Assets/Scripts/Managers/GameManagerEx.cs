@@ -317,7 +317,7 @@ public class GameManagerEx
                         ++Routine;
                         PreBenefit = CurBenefit;
                         Debug.Log($"공개된 나의 베네핏 {PreBenefit}" +
-                            $"\n무대컷{Managers.Data.Valance.StageCut[Managers.Game.Stage - 1]} ");
+                            $"\n무대컷{Managers.Data.Valance.StageCut[Managers.Game.Stage - 2]} ");
                         Managers.UI.ShowSceneUI<UI_Ranking>();
 
                     }
