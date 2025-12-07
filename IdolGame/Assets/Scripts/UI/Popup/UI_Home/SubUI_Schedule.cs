@@ -84,7 +84,8 @@ public class SubUI_Schedule : UI_Popup
             }
             else if(i == (int)Txts.Event_Text)
             {
-                if (Managers.Game.Routine == (int)Define.Routine.Week1)
+                if (Managers.Game.Routine == (int)Define.Routine.Week1 
+                    || Managers.Game.Routine == null )
                     GetText(i).text = "순위발표";
                 else if (Managers.Game.Routine == (int)Define.Routine.Week2)
                     GetText(i).text = "스토리";
