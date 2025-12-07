@@ -50,7 +50,7 @@ public class UI_Ranking : UI_Scene
         // 비활성 트랜스폼까지 탐색
         Bind<Transform>(typeof(Trans), true);
         Bind<TextMeshProUGUI>(typeof(Texts));
-        AddUIEvent(GetButton((int)Btns.SkipButton).gameObject, OnClickSkip);
+        //AddUIEvent(GetButton((int)Btns.SkipButton).gameObject, OnClickSkip);
         // 아무데나 클릭 시 다음 장으로 진행
         AddUIEvent(this.gameObject, OnClickNextPage);
 
