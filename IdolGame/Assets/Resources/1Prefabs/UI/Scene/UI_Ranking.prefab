@@ -312,7 +312,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1284567032843327439}
   m_Layer: 0
-  m_Name: CharacterObj4
+  m_Name: CharacterObj5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -480,7 +480,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6503203876759597071}
   m_Layer: 0
-  m_Name: CharacterObj3
+  m_Name: CharacterObj4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1044,7 +1044,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8507459656024605544}
   m_Layer: 0
-  m_Name: CharacterObj5
+  m_Name: CharacterObj3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4059,9 +4059,9 @@ Transform:
   - {fileID: 5324083137638228327}
   - {fileID: 882230690595053598}
   - {fileID: 1774201437695349641}
+  - {fileID: 8507459656024605544}
   - {fileID: 6503203876759597071}
   - {fileID: 1284567032843327439}
-  - {fileID: 8507459656024605544}
   m_Father: {fileID: 471603786636337373}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8969325227331408351

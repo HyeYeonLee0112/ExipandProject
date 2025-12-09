@@ -150,8 +150,13 @@ public class UI_Ranking : UI_Scene
             }
         }
 
-        // 이름 뒤에 인덱스가 붙은 경우(예: CharacterObj_0~5), 정렬
-        existing.Sort((a, b) => string.CompareOrdinal(a.name, b.name));
+        // 이름 뒤에 인덱스가 붙은 경우(예: CharacterObj_0~5), 숫자 추출하여 정렬
+        existing.Sort((a, b) =>
+        {
+            int indexA = ExtractNumberFromName(a.name);
+            int indexB = ExtractNumberFromName(b.name);
+            return indexA.CompareTo(indexB);
+        });
 
         // 최대 6개만 사용
         for (int i = 0; i < Mathf.Min(FINAL_DEBUT_COUNT, existing.Count); i++)
@@ -159,6 +164,22 @@ public class UI_Ranking : UI_Scene
             existing[i].SetActive(false);
             debutObjects.Add(existing[i]);
         }
+    }
+
+    private int ExtractNumberFromName(string name)
+    {
+        // 이름에서 숫자 추출 (예: "CharacterObj_0" -> 0, "CharacterObj_5" -> 5)
+        int lastUnderscore = name.LastIndexOf('_');
+        if (lastUnderscore >= 0 && lastUnderscore < name.Length - 1)
+        {
+            string numberPart = name.Substring(lastUnderscore + 1);
+            if (int.TryParse(numberPart, out int result))
+            {
+                return result;
+            }
+        }
+        // 숫자를 찾을 수 없으면 이름 전체를 비교 (fallback)
+        return int.MaxValue;
     }
 
     private Transform FindTransformByNames(params string[] names)

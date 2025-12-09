@@ -216,7 +216,7 @@ public class RankManager
         // 컷 통과 → 생존자 구간에서 비례 배정
         if (b >= c)
         {
-            float maxPossible = c * 2f;  // 컷의 두 배를 최대치로 잡음
+            float maxPossible = c * 1.53f;  // 컷의 1.53배를 최대치로 잡음
             float progress = Mathf.Clamp01((b - c) / (maxPossible - c));
             int rank = 1 + Mathf.FloorToInt((1f - progress) * (S - 1));
             rank = Mathf.Clamp(rank, 1, S);
