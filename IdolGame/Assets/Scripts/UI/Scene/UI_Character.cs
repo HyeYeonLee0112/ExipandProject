@@ -1,5 +1,6 @@
 using TMPro;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -43,6 +44,7 @@ public class UI_Character : UI_Scene
 
     private int _selectedCharacterIndex = 0;
     private _CharacterData[] _characters;
+    private _CharacterData[] _playableCharacters; // 플레이어블 캐릭터만 저장
 
     public override bool Init()
     {
@@ -85,6 +87,7 @@ public class UI_Character : UI_Scene
     {
         if (Managers.Data.Characters != null && Managers.Data.Characters.Count > 0)
         {
+            // 모든 캐릭터 로드
             _characters = new _CharacterData[Managers.Data.Characters.Count];
             int index = 0;
             foreach (var character in Managers.Data.Characters.Values)
@@ -92,18 +95,43 @@ public class UI_Character : UI_Scene
                 _characters[index] = character;
                 index++;
             }
+            
+            // 플레이어블 캐릭터만 필터링 (ID 1-6 또는 처음 6개)
+            List<_CharacterData> playableList = new List<_CharacterData>();
+            int maxPlayableCount = Util.GetEnumSize<CharacterIcons>(); // 6개
+            
+            foreach (var character in Managers.Data.Characters.Values)
+            {
+                // ID가 1-6 범위이거나, 처음 6개만 선택
+                if (character.ID >= 1 && character.ID <= maxPlayableCount)
+                {
+                    playableList.Add(character);
+                }
+            }
+            
+            // ID 순서로 정렬
+            playableList.Sort((a, b) => a.ID.CompareTo(b.ID));
+            
+            // 최대 6개만 저장
+            _playableCharacters = new _CharacterData[Mathf.Min(playableList.Count, maxPlayableCount)];
+            for (int i = 0; i < _playableCharacters.Length && i < playableList.Count; i++)
+            {
+                _playableCharacters[i] = playableList[i];
+            }
         }
         else
         {
             _characters = new _CharacterData[6];
+            _playableCharacters = new _CharacterData[6];
         }
     }
 
     private void SetupCharacterIcons()
     {
+        // 플레이어블 캐릭터만 아이콘 표시
         for (int i = 0; i < Util.GetEnumSize<CharacterIcons>(); i++)
         {
-            if (i < _characters.Length && _characters[i] != null)
+            if (i < _playableCharacters.Length && _playableCharacters[i] != null)
             {
                 Transform iconTransform = Get<Transform>(i);
                 if (iconTransform != null)
@@ -111,8 +139,7 @@ public class UI_Character : UI_Scene
                     Image iconImage = iconTransform.GetComponent<Image>();
                     if (iconImage != null)
                     {
-                        Sprite characterIcon = /*GetCharacter(_characters[i].NameEnum);
-                        //Sprite characterSprite =*/ Managers.Resource.LoadSprite($"Characters/Profiles/{_characters[i].NameEnum}");
+                        Sprite characterIcon = Managers.Resource.LoadSprite($"Characters/Profiles/{_playableCharacters[i].NameEnum}");
 
                         if (characterIcon != null)
                         {
@@ -139,7 +166,8 @@ public class UI_Character : UI_Scene
 
     private void OnCharacterIconClick(int characterIndex)
     {
-        if (characterIndex >= 0 && characterIndex < _characters.Length)
+        // 플레이어블 캐릭터 인덱스로 변환
+        if (characterIndex >= 0 && characterIndex < _playableCharacters.Length)
         {
             SelectCharacter(characterIndex);
         }
@@ -147,7 +175,8 @@ public class UI_Character : UI_Scene
 
     private void SelectCharacter(int index)
     {
-        if (index < 0 || index >= _characters.Length)
+        // 플레이어블 캐릭터만 선택 가능
+        if (index < 0 || index >= _playableCharacters.Length)
             return;
 
         _selectedCharacterIndex = index;
@@ -191,22 +220,20 @@ public class UI_Character : UI_Scene
 
     private void UpdateCharacterInfo()
     {
-        if (_characters[_selectedCharacterIndex] != null)
+        if (_playableCharacters != null && _selectedCharacterIndex >= 0 && _selectedCharacterIndex < _playableCharacters.Length && _playableCharacters[_selectedCharacterIndex] != null)
         {
-            GetText((int)Texts.NameText).text = _characters[_selectedCharacterIndex].NameKR;
-            GetText((int)Texts.TypeText).text = $"속성: {_characters[_selectedCharacterIndex].ConceptKR}";
-            GetText((int)Texts.InfoText).text = _characters[_selectedCharacterIndex].Info;
+            GetText((int)Texts.NameText).text = _playableCharacters[_selectedCharacterIndex].NameKR;
+            GetText((int)Texts.TypeText).text = $"속성: {_playableCharacters[_selectedCharacterIndex].ConceptKR}";
+            GetText((int)Texts.InfoText).text = _playableCharacters[_selectedCharacterIndex].Info;
         }
     }
 
     private void UpdateCharacterImage()
     {
-        if (_characters[_selectedCharacterIndex] != null)
+        if (_playableCharacters != null && _selectedCharacterIndex >= 0 && _selectedCharacterIndex < _playableCharacters.Length && _playableCharacters[_selectedCharacterIndex] != null)
         {
-            //Sprite characterSprite = GetCharacter($"School/{_characters[_selectedCharacterIndex].Name}");
-            Sprite characterSprite = GetCharacter(_characters[_selectedCharacterIndex].NameEnum);
+            Sprite characterSprite = GetCharacter(_playableCharacters[_selectedCharacterIndex].NameEnum);
             GetImage((int)Images.CharacterImage).sprite = characterSprite;
-
         }
     }
 
@@ -218,17 +245,21 @@ public class UI_Character : UI_Scene
 
     private void HandleKeyboardInput()
     {
+        // 플레이어블 캐릭터만 순환
+        if (_playableCharacters == null || _playableCharacters.Length == 0)
+            return;
+            
         if (Input.GetKeyDown(KeyCode.LeftArrow))
         {
             int newIndex = _selectedCharacterIndex - 1;
             if (newIndex < 0)
-                newIndex = _characters.Length - 1;
+                newIndex = _playableCharacters.Length - 1;
             SelectCharacter(newIndex);
         }
         else if (Input.GetKeyDown(KeyCode.RightArrow))
         {
             int newIndex = _selectedCharacterIndex + 1;
-            if (newIndex >= _characters.Length)
+            if (newIndex >= _playableCharacters.Length)
                 newIndex = 0;
             SelectCharacter(newIndex);
         }
@@ -236,13 +267,13 @@ public class UI_Character : UI_Scene
 
     public void ConfirmSelection()
     {
-        if (_characters[_selectedCharacterIndex] != null)
+        if (_playableCharacters != null && _selectedCharacterIndex >= 0 && _selectedCharacterIndex < _playableCharacters.Length && _playableCharacters[_selectedCharacterIndex] != null)
         {
-            Managers.Game.MainCharacter = _characters[_selectedCharacterIndex];
-            Debug.Log($"캐릭터 선택 완료: {_characters[_selectedCharacterIndex].Name}");
+            Managers.Game.MainCharacter = _playableCharacters[_selectedCharacterIndex];
+            Debug.Log($"캐릭터 선택 완료: {_playableCharacters[_selectedCharacterIndex].Name}");
             
             // 선택한 캐릭터의 스토리 데이터 로드
-            Managers.Story.LoadCharacterStory(_characters[_selectedCharacterIndex].Name);
+            Managers.Story.LoadCharacterStory(_playableCharacters[_selectedCharacterIndex].Name);
         }
     }
 }
