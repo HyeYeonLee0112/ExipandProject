@@ -119,7 +119,7 @@ public class UI_End : UI_Scene
         }
 
         // 크레딧 이미지 높이 확인
-        float creditImageHeight = 6000;
+        float creditImageHeight = 9397;
         //if (creditImageHeight <= 0)
         //{
         //    // 이미지 높이가 0이면 스프라이트에서 가져오기
