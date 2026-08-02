@@ -56,6 +56,16 @@ ExportedObj/
 # Unity3D generated file on crash reports
 sysinfo.txt
 
+# Local editor settings and Windows standalone build output at this repository root.
+.idea/
+**/.vscode/
+/ExipandProject.exe
+/ExipandProject_Data/
+/ExipandProject_BurstDebugInformation_DoNotShip/
+/MonoBleedingEdge/
+/UnityCrashHandler64.exe
+/UnityPlayer.dll
+
 # Builds
 *.apk
 *.aab
