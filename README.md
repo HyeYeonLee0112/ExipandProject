@@ -1,7 +1,9 @@
 # EXIPAND PROJECT 🎤
 
 <div align="center">
-  <img src="IdolGame/Assets/Resources/4Art/Ilustrates/main_logo.png" alt="EXIPAND PROJECT 로고" width="560" />
+  <a href="https://2025dimiverse.framer.website/projects/exipand-project">
+    <img src="docs/assets/exipand-project-cover.png" alt="EXIPAND PROJECT 대표 이미지" width="720" />
+  </a>
   <br />
   <br />
   <b>연습생을 선택하고 훈련·스토리·리듬 경연을 거쳐 최종 데뷔에 도전하는 아이돌 서바이벌 게임</b>
@@ -15,12 +17,13 @@
 
 | 항목 | 내용 |
 | --- | --- |
-| 개발 형태 | 4인 팀 프로젝트 (커밋 이력 기준) |
+| 개발 형태 | 5인 팀 프로젝트 (디션 1조) |
 | 개발 기간 | 2025.05.02 – 2025.12.09 (주요 개발 커밋 기준) |
 | 장르 | 아이돌 육성 · 스토리 · 리듬 게임 |
 | 플랫폼 | PC |
 | 엔진 | Unity 2022.3.60f1 |
 | 언어 | C# |
+| 전시 페이지 | [2025 DIMIVERSE에서 보기](https://2025dimiverse.framer.website/projects/exipand-project) |
 
 ## 🎮 프로젝트 소개
 
