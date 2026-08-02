@@ -54,12 +54,6 @@
 5. 리듬 게임에서 `D`, `F`, `J`, `K` 키를 판정선에 맞춰 누릅니다.
 6. 경연 결과로 얻은 베네핏과 순위를 확인하고 최종 데뷔에 도전합니다.
 
-## 🖼️ 캐릭터 일러스트
-
-<div align="center">
-  <img src="IdolGame/Assets/Resources/4Art/Backgrounds/Ending.png" alt="EXIPAND PROJECT 연습생 일러스트" width="760" />
-</div>
-
 ## 🛠️ 기술 스택
 
 - **Engine:** Unity 2022.3.60f1
