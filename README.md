@@ -106,3 +106,27 @@ ExipandProject/
 <div align="center">
   훈련과 무대를 거쳐, 마지막 여섯 자리의 주인공이 되어 보세요. ✨
 </div>
+
+<br />
+
+## 🖼️ 전시 이미지
+
+<div align="center">
+  <img src="docs/assets/gallery/exipand-gallery-01.webp" alt="EXIPAND PROJECT 전시 이미지 1" width="900" />
+  <br /><br />
+  <img src="docs/assets/gallery/exipand-gallery-02.webp" alt="EXIPAND PROJECT 전시 이미지 2" width="900" />
+  <br /><br />
+  <img src="docs/assets/gallery/exipand-gallery-03.webp" alt="EXIPAND PROJECT 전시 이미지 3" width="900" />
+  <br /><br />
+  <img src="docs/assets/gallery/exipand-gallery-04.webp" alt="EXIPAND PROJECT 전시 이미지 4" width="900" />
+  <br /><br />
+  <img src="docs/assets/gallery/exipand-gallery-05.webp" alt="EXIPAND PROJECT 전시 이미지 5" width="900" />
+  <br /><br />
+  <img src="docs/assets/gallery/exipand-gallery-06.webp" alt="EXIPAND PROJECT 전시 이미지 6" width="900" />
+  <br /><br />
+  <img src="docs/assets/gallery/exipand-gallery-07.webp" alt="EXIPAND PROJECT 전시 이미지 7" width="900" />
+  <br /><br />
+  <img src="docs/assets/gallery/exipand-gallery-08.webp" alt="EXIPAND PROJECT 전시 이미지 8" width="900" />
+  <br /><br />
+  <img src="docs/assets/gallery/exipand-gallery-09.webp" alt="EXIPAND PROJECT 전시 이미지 9" width="900" />
+</div>
